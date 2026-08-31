@@ -8,6 +8,22 @@ The platform is being designed around verified RVM transactions rather than self
 
 ---
 
+## Why Campus Rewards SA?
+
+RVM manufacturers provide the physical infrastructure for automated collection. Campus Rewards SA is designed to sit above that infrastructure as the **student engagement, rewards and institutional intelligence layer**.
+
+The platform is intended to be:
+
+- **University-focused**, built around the needs of higher education sustainability and operations teams
+- **RVM-enabled**, using the machine as the primary physical verification layer
+- **Hardware-flexible**, with an integration architecture intended to support multiple RVM suppliers over time
+- **Student-centred**, connecting verified recycling behaviour to incentives and personal impact
+- **Data-driven**, turning recycling transactions into useful institutional intelligence
+- **Circular-economy oriented**, with a pathway for recyclers and upcyclers to become part of the recovery ecosystem
+- **South Africa-focused**, while being designed for expansion across campuses and institutions
+
+---
+
 ## The Problem
 
 Universities generate significant volumes of recyclable waste, but recycling systems often struggle with participation, visibility and measurement.
@@ -38,8 +54,58 @@ Instead of asking students to manually report what they recycled, the intended f
 5. Campus Rewards SA processes and records the transaction
 6. The student's rewards and impact data are updated
 7. Universities gain access to aggregated recycling and participation insights
+8. Material can move into downstream recycling or upcycling pathways
 
 This creates a more credible connection between recycling behaviour, rewards and measurable environmental outcomes.
+
+---
+
+## System Architecture
+
+```text
+┌──────────────┐
+│   STUDENT    │
+└──────┬───────┘
+       │ identifies themselves
+       ▼
+┌──────────────────────┐
+│ Campus Rewards SA    │
+│ Student Account      │
+└──────────┬───────────┘
+           │
+           ▼
+┌──────────────────────┐
+│ Reverse Vending      │
+│ Machine (RVM)        │
+│ physical validation  │
+└──────────┬───────────┘
+           │ verified transaction
+           ▼
+┌──────────────────────┐
+│ RVM Supplier API /   │
+│ Webhook / Data Feed  │
+└──────────┬───────────┘
+           │
+           ▼
+┌─────────────────────────────┐
+│ Campus Rewards SA Backend   │
+│ transaction + rewards data │
+└──────┬─────────┬────────────┘
+       │         │
+       ▼         ▼
+┌───────────┐  ┌──────────────────┐
+│ Student   │  │ University       │
+│ Experience│  │ Intelligence     │
+└───────────┘  └────────┬─────────┘
+                         │
+                         ▼
+                ┌─────────────────┐
+                │ Recyclers &     │
+                │ Upcyclers       │
+                └─────────────────┘
+```
+
+The exact integration mechanism will depend on the RVM supplier selected for deployment.
 
 ---
 
@@ -67,15 +133,27 @@ Universities can:
 - Support sustainability and ESG reporting
 - Evaluate recycling campaigns and infrastructure performance
 
-### Circular Economy Partners
+### Recyclers & Upcyclers
 
-Future partners may include recyclers, upcyclers, brands and sustainability organisations that can benefit from:
+The wider recovery ecosystem can potentially benefit from:
 
-- Improved material recovery visibility
-- Verified recycling activity data
-- Student engagement opportunities
-- Circular economy campaigns
-- Measurable environmental impact
+- Better visibility into recovered material volumes
+- Traceability of material recovery pathways where supported
+- More consistent material collection from participating campuses
+- Access to a structured university recycling ecosystem
+- Opportunities to participate in circular economy campaigns
+
+Campus Rewards SA does not assume that every collected material will be upcycled. The intended platform model is to make downstream recovery pathways more visible and measurable where appropriate.
+
+### Brands, Sponsors & Sustainability Partners
+
+Future partners may use the platform to support:
+
+- Student recycling campaigns
+- Partner-funded rewards
+- Verified engagement metrics
+- Circular economy initiatives
+- Sustainability and impact reporting
 
 ---
 
@@ -132,7 +210,7 @@ Campus Rewards SA aims to measure and communicate:
 - Estimated environmental impact
 - Material recovery pathways
 
-Environmental estimates, including CO2e calculations, should use documented methodologies and clearly distinguish verified data from calculated estimates.
+Environmental estimates, including CO2e calculations, should use documented methodologies and clearly distinguish calculated estimates from directly verified transaction data.
 
 ### University Dashboard
 
@@ -146,6 +224,25 @@ University stakeholders will be able to explore:
 - Location-level participation
 - Trends over time
 - Estimated environmental outcomes
+
+---
+
+## Verified Data vs Estimated Impact
+
+Campus Rewards SA should distinguish between what the system directly verifies and what it calculates.
+
+| Data category | Example |
+|---|---|
+| **Verified** | RVM transaction ID |
+| **Verified** | RVM that processed the transaction |
+| **Verified** | Transaction timestamp |
+| **Verified** | Material type recorded by the RVM |
+| **Verified** | Quantity, units or weight where supplied by the RVM |
+| **Calculated** | Estimated CO2e impact |
+| **Calculated** | Estimated waste diversion |
+| **Calculated** | Other environmental impact indicators derived from methodology |
+
+Calculated impact metrics should use documented assumptions and methodologies. They should not be presented as direct measurements when they are estimates.
 
 ---
 
@@ -169,20 +266,61 @@ The MVP does not rely on mandatory GPS verification or manual recycling submissi
 
 ---
 
+## Material Recovery & Upcycling
+
+Collection is only one part of the circular economy.
+
+Where operational partnerships allow, Campus Rewards SA can connect verified collection data with downstream recovery information to help answer:
+
+> **What happened to the material after it was collected?**
+
+Potential downstream pathways include:
+
+**RVM → Collection / Sorting → Recycler → Recycled Material**
+
+or, where suitable:
+
+**RVM → Collection / Sorting → Upcycler → New Product / Application**
+
+This creates an opportunity to move beyond measuring how much material was collected toward understanding how recovered materials contribute to circular value chains.
+
+The platform will only claim downstream recovery or upcycling where that information can be substantiated by the relevant operational partner or data source.
+
+---
+
 ## Material Streams
 
 The exact materials supported will depend on the RVM hardware deployed during the pilot.
 
 Potential streams include:
 
-- PET bottles
+- PET beverage bottles
 - Aluminium cans
-- Glass containers
-- Other eligible beverage packaging
+- Other eligible beverage packaging supported by the selected RVM
 
 Additional material streams may be introduced as the platform and hardware ecosystem expands.
 
 Points and incentives will be configurable according to material value, campaign rules and partner agreements.
+
+---
+
+## Data & Privacy Principles
+
+Campus Rewards SA is expected to process personal information when linking students to their verified recycling activity. The platform will therefore be designed with privacy and responsible data handling in mind.
+
+Key principles include:
+
+- Collect only information needed for the service
+- Keep personal identity data separate from aggregated institutional reporting where practical
+- Give students appropriate visibility into their personal activity
+- Provide universities with appropriate access to institutional information rather than unrestricted personal data
+- Protect personal information through appropriate technical and organisational safeguards
+- Establish retention, access and deletion rules as the product moves toward deployment
+- Distinguish personal data from environmental and operational data
+
+For South African deployment, POPIA compliance requirements will need to be assessed as part of the production implementation. The Information Regulator is responsible for monitoring and enforcing POPIA compliance in South Africa. See the [Information Regulator](https://inforegulator.org.za/) for official guidance.
+
+This README is not legal advice and does not replace a formal privacy or compliance assessment.
 
 ---
 
@@ -228,13 +366,21 @@ See the repository's GitHub Issues and Milestones for the active development roa
 
 ---
 
+## Pilot Context
+
+Campus Rewards SA is being designed for deployment within a South African higher education environment.
+
+The initial MVP is intended to validate whether RVM-enabled recycling, digital incentives and verified impact data can improve recycling participation and provide universities with better sustainability intelligence.
+
+The architecture is designed to support expansion across multiple campuses and, over time, multiple universities and RVM suppliers.
+
+---
+
 ## Project Status
 
 Campus Rewards SA is currently in the MVP development and pilot preparation stage.
 
-The project is being developed to explore how verified recycling infrastructure, digital incentives and impact data can improve recycling participation within higher education.
-
-The initial focus is on building an RVM-enabled model that can support a future campus pilot.
+The current priority is to build the software and integration foundation required to connect students, RVM transactions, rewards and institutional impact reporting.
 
 ---
 
@@ -283,7 +429,7 @@ Contributions, ideas and collaboration opportunities may be considered where the
 
 All rights reserved.
 
-Campus Rewards SA is a proprietary project.
+Campus Rewards SA is a proprietary project developed by SMKSXCVI Pty Ltd.
 
 ---
 
