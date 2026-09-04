@@ -1,0 +1,24 @@
+[
+  {
+    "transactionId": "RVM-DEMO-000001",
+    "rvmId": "RVM-DEMO-UP-001",
+    "studentId": "student_demo_001",
+    "timestamp": "2026-09-04T12:00:00Z",
+    "material": "PET",
+    "quantity": 1,
+    "unit": "item",
+    "validationStatus": "accepted",
+    "status": "verified"
+  },
+  {
+    "transactionId": "RVM-DEMO-000002",
+    "rvmId": "RVM-DEMO-UP-001",
+    "studentId": "student_demo_001",
+    "timestamp": "2026-09-04T12:02:00Z",
+    "material": "ALUMINIUM",
+    "quantity": 2,
+    "unit": "item",
+    "validationStatus": "accepted",
+    "status": "verified"
+  }
+]
