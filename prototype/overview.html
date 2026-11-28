@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview — Campus Rewards SA</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="overview">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+      <div>
+        <div class="crumb">Operations</div>
+        <h1>Overview</h1>
+      </div>
+      <div class="spacer"></div>
+      <span class="freshness"><span class="dot" aria-hidden="true">●</span> Data as of 30 Nov 2026, 18:02 SAST</span>
+      <a class="userchip" href="users.html"><span class="avatar" aria-hidden="true">SO</span> S. Okonkwo · Operations officer</a>
+    </header>
+
+    <main class="content" id="main">
+      <p class="page-intro">Role-filtered summary of verified quantities, outstanding verifications,
+        reconciliation exceptions and data freshness. Exceptions are shown before trend charts.</p>
+
+      <!-- Filters -->
+      <section class="panel" aria-label="Filters">
+        <div class="filters">
+          <div class="field">
+            <label for="f-range">Date range</label>
+            <select id="f-range"><option>1 Nov – 30 Nov 2026</option><option>Last 7 days</option><option>This quarter</option></select>
+          </div>
+          <div class="field">
+            <label for="f-org">Organisation</label>
+            <select id="f-org"><option>University of Cape Town</option><option>All my organisations</option></select>
+          </div>
+          <div class="field">
+            <label for="f-site">Site</label>
+            <select id="f-site"><option>All sites</option><option>Jammie Plaza (UCT-JAM-01)</option><option>Upper Campus bin store (UCT-UPP-04)</option></select>
+          </div>
+          <div class="field">
+            <label for="f-mat">Material</label>
+            <select id="f-mat"><option>All materials</option><option>PET</option><option>Paper &amp; cardboard</option><option>Aluminium</option></select>
+          </div>
+          <div class="field">
+            <label for="f-ckpt">Checkpoint</label>
+            <select id="f-ckpt"><option>Collection site</option><option>Downstream facility</option></select>
+          </div>
+          <button class="btn btn-primary" data-toast="Filters applied. Filter state is shareable via URL — URLs contain no secrets or personal data.">Apply</button>
+        </div>
+      </section>
+
+      <!-- Exceptions first (§7.3) -->
+      <div class="alert alert-bad">
+        <span class="ico" aria-hidden="true">▲</span>
+        <span><strong>2 items need attention</strong>
+        1 transfer discrepancy awaiting receiver confirmation (TR-0091, 18 kg variance) ·
+        4 collection events awaiting verification for more than 48 hours.
+        <a href="transfers.html">Open exceptions</a> · <a href="review-queue.html">Open review queue</a></span>
+      </div>
+
+      <!-- KPIs: 5 primary, each with definition and basis -->
+      <section class="kpi-strip" aria-label="Key figures">
+        <div class="kpi">
+          <div class="label">Submitted <button class="def" title="Sum of submitted quantities for non-draft, non-cancelled events. M1 v1.">definition</button></div>
+          <div class="value">1 842 <span class="unit">kg</span></div>
+          <div class="sub">as submitted at collection site · measured</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Accepted — collection site <button class="def" title="Sum of accepted_quantity at the collection-site checkpoint. Never merged with downstream acceptance. M2 v1.">definition</button></div>
+          <div class="value">1 617 <span class="unit">kg</span></div>
+          <div class="sub">87.8% of submitted · measured</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Downstream confirmed <button class="def" title="Quantities confirmed received by a downstream facility. Never inferred from dispatch. M3 v1.">definition</button></div>
+          <div class="value">1 140 <span class="unit">kg</span></div>
+          <div class="sub">476 kg dispatched, not yet confirmed → <strong>unknown</strong></div>
+        </div>
+        <div class="kpi is-exception">
+          <div class="label">Reconciliation exceptions <button class="def" title="Declared dispatched minus receiver-confirmed, unit-normalised. M5 v1.">definition</button></div>
+          <div class="value">2 <span class="unit">open</span></div>
+          <div class="sub">oldest 3 days · 18 kg total variance</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Chain-of-custody complete <button class="def" title="Share of dispatched quantity with sender, receiver, time and evidence present. Denominator shown. M6 v1.">definition</button></div>
+          <div class="value">94 <span class="unit">%</span></div>
+          <div class="sub">1 616 of 1 716 kg · 200 kg missing evidence</div>
+        </div>
+      </section>
+
+      <!-- Trend table: numbers, not decorative charts -->
+      <section class="panel">
+        <header>
+          <h2>Weekly movement — submitted vs accepted</h2>
+          <div class="spacer"></div>
+          <span class="status status-neutral">measured</span>
+          <a class="btn btn-sm" href="reports.html">Open reports</a>
+        </header>
+        <div class="panel-body flush table-wrap">
+          <table class="data">
+            <caption>kg, collection-site checkpoint · filters above apply</caption>
+            <thead>
+              <tr>
+                <th scope="col">Week</th>
+                <th scope="col" class="num">Submitted</th>
+                <th scope="col" class="num">Accepted</th>
+                <th scope="col" class="num">Rejected</th>
+                <th scope="col" class="num">Downstream confirmed</th>
+                <th scope="col">Data freshness</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>3 – 9 Nov</td><td class="num">412</td><td class="num">361</td><td class="num">14</td><td class="num">318</td><td class="muted">complete</td></tr>
+              <tr><td>10 – 16 Nov</td><td class="num">468</td><td class="num">402</td><td class="num">21</td><td class="num">360</td><td class="muted">complete</td></tr>
+              <tr><td>17 – 23 Nov</td><td class="num">503</td><td class="num">449</td><td class="num">17</td><td class="num">301</td><td class="muted">3 receipts pending → unknown</td></tr>
+              <tr><td>24 – 30 Nov</td><td class="num">459</td><td class="num">405</td><td class="num">19</td><td class="num">161</td><td class="muted">in progress</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="alert alert-info">
+        <span class="ico" aria-hidden="true">ℹ</span>
+        <span><strong>Verified vs provisional</strong> Figures marked <em>measured</em> come from
+        verified records. Derived impact figures (CO₂e etc.) are labelled <em>calculated estimate</em>
+        with the impact-factor version shown — see <a href="reports.html">Reports</a>.</span>
+      </div>
+
+      <details class="states">
+        <summary>Must-have states — overview (Appendix A)</summary>
+        <div class="states-body">
+          <table class="data">
+            <thead><tr><th scope="col">State</th><th scope="col">Behaviour</th></tr></thead>
+            <tbody>
+              <tr><td>No data</td><td>Empty state with “record your first collection” action for authorised roles.</td></tr>
+              <tr><td>Partial data</td><td>Per-KPI freshness line; stale sources labelled.</td></tr>
+              <tr><td>Stale data</td><td>Amber freshness warning when a source has not refreshed within the expected window.</td></tr>
+              <tr><td>Error</td><td>Inline error with retry; last-known figures marked with their as-of time.</td></tr>
+              <tr><td>Filter applied</td><td>Applied filters visible; URL reflects state without secrets or personal data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="page-foot">CRSA Phase 0 wireframe · synthetic data · figures illustrative only</div>
+    </main>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

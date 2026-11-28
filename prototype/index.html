@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — Campus Rewards SA</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="signin">
+
+<div class="auth-page">
+  <main class="auth-card" id="main">
+    <div class="wordmark">Campus Rewards <span class="accent">SA</span></div>
+    <div class="tagline">Recycling operations &amp; impact data · SMKSXCVI (Pty) Ltd</div>
+
+    <h1>Sign in</h1>
+    <p class="sub">Individual accounts only. Administrators and privileged roles require multi-factor authentication.</p>
+
+    <!-- Demo: toggle the invalid-credentials state -->
+    <div class="alert alert-bad" id="errCreds" hidden>
+      <span class="ico" aria-hidden="true">✕</span>
+      <span><strong>We could not sign you in</strong>Check your email and password and try again. After several failed attempts the account is throttled to protect it.</span>
+    </div>
+
+    <form action="overview.html" method="get">
+      <div class="form-field">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="username" value="ops@uct.ac.za" required>
+      </div>
+      <div class="form-field">
+        <label for="pw">Password</label>
+        <input id="pw" name="password" type="password" autocomplete="current-password" value="demo-password" required>
+      </div>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+    </form>
+
+    <div class="auth-links">
+      <a href="#" data-toast="Password reset: a single-use, expiring link is emailed. No token appears in logs." >Forgot password?</a>
+      <a href="#" data-toast="Invitation flow: links expire; expired invitations show a typed error state.">Accept an invitation</a>
+    </div>
+
+    <div class="btn-row" style="margin-top:14px">
+      <button class="btn btn-sm" data-toggle="#errCreds">Show invalid-credentials state</button>
+      <button class="btn btn-sm" data-toast="MFA challenge: six-digit authenticator code, rate-limited, with recovery-code fallback.">Show MFA step</button>
+    </div>
+
+    <div class="auth-foot">
+      Pilot environment · synthetic data only.<br>
+      Privacy notice · PAIA manual · Support contact — linked here in production.
+    </div>
+  </main>
+</div>
+
+<details class="states" style="max-width:400px;margin:0 auto 40px">
+  <summary>Must-have states — sign-in / reset (Appendix A)</summary>
+  <div class="states-body">
+    <table class="data">
+      <caption>States the build must implement and test</caption>
+      <thead><tr><th scope="col">State</th><th scope="col">Behaviour</th></tr></thead>
+      <tbody>
+        <tr><td>Loading</td><td>Button shows progress; form disabled to prevent double submit.</td></tr>
+        <tr><td>Invalid credentials</td><td>Generic error — never reveals whether the account exists (no enumeration).</td></tr>
+        <tr><td>Expired invitation</td><td>Typed error with “request a new invitation” action.</td></tr>
+        <tr><td>Throttled attempts</td><td>Rate-limited after repeated failures; message states wait time.</td></tr>
+        <tr><td>Locked / disabled account</td><td>Distinct message for disabled accounts; support contact shown.</td></tr>
+        <tr><td>MFA challenge</td><td>Required for privileged roles; recovery-code fallback.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

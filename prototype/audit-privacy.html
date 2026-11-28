@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit and privacy — Campus Rewards SA</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="audit">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+      <div>
+        <div class="crumb">Governance</div>
+        <h1>Audit and privacy</h1>
+      </div>
+      <div class="spacer"></div>
+      <a class="userchip" href="users.html"><span class="avatar" aria-hidden="true">CA</span> C. Naidoo · Platform admin</a>
+    </header>
+
+    <main class="content" id="main">
+      <p class="page-intro">Search audit entries, track privacy requests, retention exceptions and
+        incident references. Audit tables are insert-only — the application cannot update or
+        delete them.</p>
+
+      <!-- Privacy requests -->
+      <section class="panel">
+        <header>
+          <h2>Data-subject requests (POPIA)</h2>
+          <div class="spacer"></div>
+          <span class="status status-warn">1 overdue</span>
+          <button class="btn btn-sm" data-toast="New request: type, pseudonymous subject ref, identity verification state, due date, handler.">＋ Log request</button>
+        </header>
+        <div class="panel-body flush table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th scope="col">Received</th><th scope="col">Type</th><th scope="col">Identity check</th>
+                  <th scope="col">Due</th><th scope="col">Status</th><th scope="col">Handler</th><th scope="col"></th></tr>
+            </thead>
+            <tbody>
+              <tr class="is-exception">
+                <td>4 Nov 2026</td><td>Access — “send me my data”</td>
+                <td><span class="status status-ok">Verified</span></td>
+                <td><span class="status status-bad">19 Nov · overdue</span></td>
+                <td><span class="status status-warn">In progress</span></td>
+                <td>Privacy handler</td>
+                <td><button class="btn btn-sm btn-primary" data-toast="Fulfilment packs account data + transaction references; exclusions (audit/legal hold) are explained to the subject.">Fulfil</button></td>
+              </tr>
+              <tr>
+                <td>22 Nov 2026</td><td>Correction — wrong site on my events</td>
+                <td><span class="status status-ok">Verified</span></td>
+                <td>7 Dec 2026</td>
+                <td><span class="status status-info">Open</span></td>
+                <td>Privacy handler</td>
+                <td><button class="btn btn-sm" data-toast="Correction routes into the controlled correction workflow — original values retained.">Process</button></td>
+              </tr>
+              <tr>
+                <td>26 Nov 2026</td><td>Withdrawal of marketing consent</td>
+                <td><span class="status status-ok">Verified</span></td>
+                <td>11 Dec 2026</td>
+                <td><span class="status status-ok">Fulfilled</span></td>
+                <td>Privacy handler</td>
+                <td><button class="btn btn-sm" data-toast="Outcome and evidence recorded on the request row.">View</button></td>
+              </tr>
+              <tr>
+                <td>29 Nov 2026</td><td>Deletion — “delete my account”</td>
+                <td><span class="status status-warn">Pending</span></td>
+                <td>14 Dec 2026</td>
+                <td><span class="status status-neutral">Open</span></td>
+                <td>unassigned</td>
+                <td><button class="btn btn-sm" data-toast="Proportionate identity verification requested through the user's chosen contact channel.">Verify identity</button></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="panel-body">
+            <div class="alert alert-info" style="margin:0">
+              <span class="ico" aria-hidden="true">ℹ</span>
+              <span><strong>Deletion explains its exceptions</strong> Verified transaction history,
+              audit trail and disputed records may be retained under documented exceptions — the
+              response states exactly what was kept, why, and for how long.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Audit log -->
+      <section class="panel">
+        <header>
+          <h2>Audit log</h2>
+          <div class="spacer"></div>
+          <button class="btn btn-sm" data-toast="Audit evidence export: scoped, logged, and delivered as a checksummed file for reviewers.">Export audit evidence</button>
+        </header>
+        <div class="filters">
+          <div class="field grow">
+            <label for="aq">Search</label>
+            <input id="aq" type="search" placeholder="Action, object, actor, correlation ID…" data-table-filter="#audit">
+          </div>
+          <div class="field"><label for="a-act">Action</label><select id="a-act"><option>All actions</option><option>event.*</option><option>transfer.*</option><option>role.*</option><option>export.*</option></select></div>
+          <div class="field"><label for="a-when">Date</label><input id="a-when" type="text" value="Last 7 days"></div>
+        </div>
+        <div class="panel-body flush table-wrap">
+          <table class="data" id="audit">
+            <caption>Insert-only table · protected from ordinary-user edits · high-risk activity alerting enabled</caption>
+            <thead>
+              <tr><th scope="col">When (SAST)</th><th scope="col">Actor</th><th scope="col">Action</th>
+                  <th scope="col">Object</th><th scope="col">Detail</th><th scope="col">Result</th><th scope="col">Correlation</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>30 Nov 18:05:11</td><td>S. Okonkwo</td><td><span class="mono">export.request</span></td><td>RPT-ACCEPTED-COLLECTION</td><td>UCT · Nov · 42 rows</td><td><span class="status status-ok">Success</span></td><td class="muted mono">req-9a11</td></tr>
+              <tr><td>30 Nov 15:10:22</td><td>S. Okonkwo</td><td><span class="mono">transfer.dispatch</span></td><td>TR-0090</td><td>85.0 kg → GreenCycle</td><td><span class="status status-ok">Success</span></td><td class="muted mono">req-8f21</td></tr>
+              <tr><td>30 Nov 14:02:47</td><td>system</td><td><span class="mono">event.conflict</span></td><td>EV-0145</td><td>simultaneous update rejected</td><td><span class="status status-warn">Blocked</span></td><td class="muted mono">req-8e07</td></tr>
+              <tr><td>30 Nov 11:40:05</td><td>S. Okonkwo</td><td><span class="mono">event.partial_accept</span></td><td>EV-0147</td><td>accepted 85.0 / rejected 3.0</td><td><span class="status status-ok">Success</span></td><td class="muted mono">req-7c04</td></tr>
+              <tr><td>30 Nov 09:31:02</td><td>unknown</td><td><span class="mono">auth.login_failed</span></td><td>—</td><td>throttled after repeated attempts</td><td><span class="status status-bad">Failed</span></td><td class="muted mono">req-7102</td></tr>
+              <tr><td>29 Nov 17:12:55</td><td>C. Naidoo</td><td><span class="mono">role.change</span></td><td>user 4f2a…</td><td>site_operator → institution_admin · MFA + reason recorded</td><td><span class="status status-ok">Success</span></td><td class="muted mono">req-6d91</td></tr>
+              <tr><td>29 Nov 16:40:19</td><td>developer-support</td><td><span class="mono">prod.access.request</span></td><td>—</td><td>approved, time-bound, expires in 2 h</td><td><span class="status status-warn">Privileged</span></td><td class="muted mono">req-6c55</td></tr>
+            </tbody>
+          </table>
+          <div class="empty" id="audit-empty" hidden>
+            <span class="ico" aria-hidden="true">☐</span>
+            <h3>No audit entries match this search</h3>
+            <p>Widen the date range or clear the action filter.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="detail-cols">
+        <section class="panel">
+          <header><h2>Retention exceptions &amp; legal holds</h2></header>
+          <div class="panel-body flush table-wrap">
+            <table class="data">
+              <thead><tr><th scope="col">Record set</th><th scope="col">Hold reason</th><th scope="col">Since</th><th scope="col">Review</th></tr></thead>
+              <tbody>
+                <tr><td>EV-0112 … EV-0118</td><td>Carrier dispute — dispute #D-114</td><td>12 Nov 2026</td><td>Quarterly</td></tr>
+                <tr><td>TR-0071 evidence</td><td>Insurance claim</td><td>3 Nov 2026</td><td>Quarterly</td></tr>
+              </tbody>
+            </table>
+            <div class="panel-body">
+              <p class="hint" style="margin:0;color:var(--text-faint);font-size:.8rem">
+                Retention rules run automatically where permitted; holds are documented exceptions
+                with a review date — silent indefinite retention is not allowed.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <header><h2>Incident references</h2></header>
+          <div class="panel-body flush table-wrap">
+            <table class="data">
+              <thead><tr><th scope="col">Ref</th><th scope="col">Summary</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">INC-2026-004</td><td>Credential exposure in staging (synthetic data only)</td><td><span class="status status-ok">Closed · rotated</span></td></tr>
+                <tr><td class="mono">INC-2026-005</td><td>Suspicious export pattern — reviewed, legitimate</td><td><span class="status status-ok">Closed</span></td></tr>
+              </tbody>
+            </table>
+            <div class="panel-body">
+              <p class="hint" style="margin:0;color:var(--text-faint);font-size:.8rem">
+                Breach procedure aligns with POPIA s.22: identify affected personal information,
+                data subjects and subprocessors, then the responsible party assesses notification
+                to the Regulator and affected subjects as soon as reasonably possible where required.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <details class="states">
+        <summary>Must-have states — audit/privacy admin (Appendix A)</summary>
+        <div class="states-body">
+          <table class="data">
+            <thead><tr><th scope="col">State</th><th scope="col">Behaviour</th></tr></thead>
+            <tbody>
+              <tr><td>Restricted access</td><td>Privacy role only; others get a scoped 403 with no record content.</td></tr>
+              <tr><td>Overdue request</td><td>Red status + age; escalates to the Information Officer contact.</td></tr>
+              <tr><td>Legal hold</td><td>Retention paused with reason and review date (shown above).</td></tr>
+              <tr><td>Export of audit evidence</td><td>Permission-gated, logged, checksummed delivery.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="page-foot">CRSA Phase 0 wireframe · synthetic data</div>
+    </main>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

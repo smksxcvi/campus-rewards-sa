@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports — Campus Rewards SA</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="reports">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+      <div>
+        <div class="crumb">Reporting</div>
+        <h1>Reports</h1>
+      </div>
+      <div class="spacer"></div>
+      <span class="freshness"><span class="dot" aria-hidden="true">●</span> Data as of 30 Nov 2026, 18:02 SAST</span>
+      <a class="userchip" href="users.html"><span class="avatar" aria-hidden="true">SO</span> S. Okonkwo · Operations officer</a>
+    </header>
+
+    <main class="content" id="main">
+      <p class="page-intro">Operational summaries, partner reports, methodology notes and exports.
+        Every chart has a definition and a unit; every export carries report ID, generation time,
+        date range, filters, metric definitions and methodology version.</p>
+
+      <section class="panel">
+        <div class="filters">
+          <div class="field grow">
+            <label for="metric">Metric</label>
+            <select id="metric">
+              <option>Accepted material (kg) — collection-site checkpoint</option>
+              <option>Submitted material (kg)</option>
+              <option>Downstream-confirmed recovery (kg)</option>
+              <option>Rejected / contaminated quantity</option>
+              <option>Transfer reconciliation variance</option>
+              <option>Chain-of-custody completeness</option>
+              <option>Material mix</option>
+            </select>
+          </div>
+          <div class="field"><label for="r-range">Period</label><input id="r-range" type="text" value="1 Nov – 30 Nov 2026"></div>
+          <div class="field"><label for="r-org">Organisation</label><select id="r-org"><option>University of Cape Town</option></select></div>
+          <div class="field"><label for="r-site">Site</label><select id="r-site"><option>All sites</option><option>Jammie Plaza</option></select></div>
+          <div class="field"><label for="r-mat">Material</label><select id="r-mat"><option>All materials</option><option>PET</option></select></div>
+          <button class="btn btn-primary" data-toast="Report regenerated with applied filters. The definition version is stamped on the result.">Run</button>
+        </div>
+      </section>
+
+      <!-- Result -->
+      <section class="panel">
+        <header>
+          <h2>Accepted material (kg) — collection-site checkpoint</h2>
+          <div class="spacer"></div>
+          <span class="status status-ok">measured</span>
+          <span class="status status-info">M2 v1</span>
+          <button class="btn btn-sm" data-toast="Export queued. You will be notified when the CSV is ready — the export is logged either way." data-toast-ico="↑">Export CSV</button>
+        </header>
+        <div class="panel-body">
+          <div class="kpi-strip" style="margin-bottom:16px">
+            <div class="kpi">
+              <div class="label">Accepted — collection site</div>
+              <div class="value">1 617 <span class="unit">kg</span></div>
+              <div class="sub">period total · measured</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Of submitted</div>
+              <div class="value">87.8 <span class="unit">%</span></div>
+              <div class="sub">1 617 of 1 842 kg</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Rejected</div>
+              <div class="value">71 <span class="unit">kg</span></div>
+              <div class="sub">reasons: mixed · wet · non-acceptable form</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Downstream confirmed (separate metric)</div>
+              <div class="value">1 140 <span class="unit">kg</span></div>
+              <div class="sub">476 kg unknown → excluded, not zero</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data">
+              <caption>By site · kg · collection-site checkpoint · measured</caption>
+              <thead>
+                <tr><th scope="col">Site</th><th scope="col" class="num">Submitted</th><th scope="col" class="num">Accepted</th><th scope="col" class="num">Rejected</th><th scope="col" class="num">Acceptance rate</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Jammie Plaza (UCT-JAM-01)</td><td class="num">1 102</td><td class="num">968</td><td class="num">44</td><td class="num">87.8%</td></tr>
+                <tr><td>Upper Campus bin store (UCT-UPP-04)</td><td class="num">740</td><td class="num">649</td><td class="num">27</td><td class="num">87.7%</td></tr>
+                <tr><td class="muted">Total</td><td class="num">1 842</td><td class="num">1 617</td><td class="num">71</td><td class="num">87.8%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="section-title">Metric definition (shown with the number)</p>
+          <div class="metric-header">Metric:            Accepted material (kg) — collection-site checkpoint
+Definition:        M2 v1 — sum of accepted_quantity for non-draft, non-cancelled events
+Units:             kg
+Source fields:     event_quantity.accepted_quantity ← collection_event (org/site/material scoped)
+Inclusions:        status ∈ accepted, partially_accepted, transferred, downstream_confirmed
+Exclusions:        draft, cancelled_reversed · rejected-only events contribute 0 accepted
+Checkpoint label:  collection site (NOT downstream acceptance — reported separately)
+Period:            2026-11-01 → 2026-11-30 (Africa/Johannesburg)
+Filters:           org=UCT, site=all, material=all
+Basis:             measured
+Data as of:        2026-11-30 18:02 SAST
+Report:            RPT-ACCEPTED-COLLECTION v1 · generated 2026-11-30 18:05 SAST
+Unknown handling:  downstream-unconfirmed 476 kg shown as unknown, excluded from this basis</div>
+        </div>
+      </section>
+
+      <!-- Estimated metric warning -->
+      <section class="panel">
+        <header>
+          <h2>CO₂e avoided (calculated estimate)</h2>
+          <div class="spacer"></div>
+          <span class="status status-warn">calculated estimate</span>
+        </header>
+        <div class="panel-body">
+          <div class="alert alert-warn">
+            <span class="ico" aria-hidden="true">▲</span>
+            <span><strong>This is a derived estimate, not a measurement</strong>
+            Quantity × impact factor. The factor version, source, geography/process scope and
+            assumptions are shown below — and stored with every calculation row.</span>
+          </div>
+          <dl class="dl">
+            <div><dt>Basis quantity</dt><dd>1 140 kg downstream-confirmed (M3) — <strong>not</strong> submitted quantity</dd></div>
+            <div><dt>Impact factor</dt><dd>CO2e-AVOID-PAPER-ZA <span class="mono">v3</span></dd></div>
+            <div><dt>Value &amp; unit</dt><dd>1.10 kg CO₂e / kg · valid 2026-01-01 → 2026-12-31</dd></div>
+            <div><dt>Source / citation</dt><dd>SA LCA factor register, table 4.2 (approved by CRSA methodology owner)</dd></div>
+            <div><dt>Scope limits</dt><dd>Paper &amp; cardboard · South Africa · kerbside drop-off route only</dd></div>
+            <div><dt>Output</dt><dd><strong>1 254 kg CO₂e</strong> <span class="status status-warn">calculated estimate</span></dd></div>
+            <div><dt>Uncertainty</dt><dd>±18% — route mix varies by region; not applicable to every recycling route</dd></div>
+            <div><dt>Excluded</dt><dd>476 kg without downstream confirmation → shown as unknown, not zero</dd></div>
+          </dl>
+          <div class="btn-row" style="margin-top:14px">
+            <button class="btn btn-sm" data-toast="Methodology note exports alongside every external report; factor version is recorded.">Download methodology note</button>
+            <button class="btn btn-sm" data-toast="A universal CO₂e-per-kg value is never hard-coded — each material/route uses its own approved factor version.">View factor history</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Export history -->
+      <section class="panel">
+        <header><h2>Export history</h2><div class="spacer"></div><span class="status status-neutral">each export is logged</span></header>
+        <div class="panel-body flush table-wrap">
+          <table class="data">
+            <thead><tr><th scope="col">Requested</th><th scope="col">By</th><th scope="col">Report</th><th scope="col">Scope</th><th scope="col" class="num">Rows</th><th scope="col">Link</th></tr></thead>
+            <tbody>
+              <tr><td>30 Nov 18:05</td><td>S. Okonkwo</td><td>RPT-ACCEPTED-COLLECTION v1</td><td>UCT · Nov · all sites</td><td class="num">42</td><td><span class="status status-ok">ready</span> expires in 7 days</td></tr>
+              <tr><td>28 Nov 09:14</td><td>S. Okonkwo</td><td>RPT-MATERIAL-MIX v1</td><td>UCT · Nov · PET only</td><td class="num">18</td><td><span class="status status-neutral">expired</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Restricted export demo -->
+      <section class="panel">
+        <header><h2>Restricted export</h2></header>
+        <div class="panel-body">
+          <div class="restricted" style="margin:0">
+            <span class="ico" aria-hidden="true">⚿</span>
+            <h3>Person-level export is not part of this role</h3>
+            <p>Brand and sponsor roles receive contracted aggregate reports only —
+              with small-cohort suppression applied. Contact lists and raw student records
+              are never included by default.</p>
+            <button class="btn btn-sm" data-toast="Export permission is separately granted, scoped by data category and date range, and re-checked for bulk sizes.">What can I export?</button>
+          </div>
+        </div>
+      </section>
+
+      <details class="states">
+        <summary>Must-have states — reports (Appendix A)</summary>
+        <div class="states-body">
+          <table class="data">
+            <thead><tr><th scope="col">State</th><th scope="col">Behaviour</th></tr></thead>
+            <tbody>
+              <tr><td>No data</td><td>Empty state naming the filters that produced it; no fake zeros.</td></tr>
+              <tr><td>Estimated metric warning</td><td>Persistent badge + factor provenance panel (shown above).</td></tr>
+              <tr><td>Restricted export</td><td>Scoped denial with an explanation of what the role may export.</td></tr>
+              <tr><td>Stale data</td><td>Amber freshness warning with last-refresh timestamp.</td></tr>
+              <tr><td>Export complete</td><td>Notification + expiring link; row count and scope shown; entry in export history.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="page-foot">CRSA Phase 0 wireframe · synthetic data · illustrative figures only</div>
+    </main>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

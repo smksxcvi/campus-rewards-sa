@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organisations and sites — Campus Rewards SA</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="orgs">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+      <div>
+        <div class="crumb">Configuration</div>
+        <h1>Organisations and sites</h1>
+      </div>
+      <div class="spacer"></div>
+      <a class="userchip" href="users.html"><span class="avatar" aria-hidden="true">CA</span> C. Naidoo · Platform admin</a>
+    </header>
+
+    <main class="content" id="main">
+      <p class="page-intro">Manage partner organisations, programmes, site codes, access boundaries
+        and assigned users. Every change writes an audit event with an explicit reason.</p>
+
+      <div class="btn-row" style="margin-bottom:16px">
+        <button class="btn btn-primary" data-toast="New organisation: legal name, type, contract tier and permitted data scopes.">＋ Add organisation</button>
+        <button class="btn" data-toast="New site: code must be unique within the organisation — duplicates are rejected with a typed error.">＋ Add site</button>
+      </div>
+
+      <section class="panel">
+        <header><h2>Organisations</h2><div class="spacer"></div><span class="status status-neutral">4 records</span></header>
+        <div class="panel-body flush table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th scope="col">Organisation</th><th scope="col">Type</th><th scope="col">Contract tier</th>
+                  <th scope="col">Permitted data scopes</th><th scope="col">Sites</th><th scope="col">Status</th><th scope="col"></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="#">University of Cape Town</a></td><td>Institution</td><td>Pilot</td>
+                <td>reports, exports</td><td class="num">6</td>
+                <td><span class="status status-ok">Active</span></td>
+                <td><button class="btn btn-sm" data-toast="Edit form opens with current values; changes require a reason and write an audit event.">Edit</button></td>
+              </tr>
+              <tr>
+                <td><a href="#">GreenCycle Recycling</a></td><td>Recycler</td><td>Pilot</td>
+                <td>transfers_in, receipts</td><td class="num">1</td>
+                <td><span class="status status-ok">Active</span></td>
+                <td><button class="btn btn-sm" data-toast="Edit form opens with current values; changes require a reason and write an audit event.">Edit</button></td>
+              </tr>
+              <tr>
+                <td><a href="#">PaperCo Pulping</a></td><td>Recycler</td><td>Pilot</td>
+                <td>transfers_in, receipts</td><td class="num">1</td>
+                <td><span class="status status-ok">Active</span></td>
+                <td><button class="btn btn-sm" data-toast="Edit form opens with current values; changes require a reason and write an audit event.">Edit</button></td>
+              </tr>
+              <tr>
+                <td><a href="#">Old partner (2025 pilot)</a></td><td>Institution</td><td>Expired</td>
+                <td>reports</td><td class="num">2</td>
+                <td><span class="status status-neutral">Inactive</span></td>
+                <td><button class="btn btn-sm" data-toast="Inactive tenants retain history; their users cannot sign in or create events.">View</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <header><h2>Sites — University of Cape Town</h2><div class="spacer"></div><span class="status status-neutral">6 sites</span></header>
+        <div class="panel-body flush table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th scope="col">Site code</th><th scope="col">Name</th><th scope="col">Type</th>
+                  <th scope="col">Coarse location</th><th scope="col">Responsible operator</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">UCT-JAM-01</td><td><a href="#">Jammie Plaza drop-off</a></td><td>Drop-off</td><td>Upper Campus, Jammie Plaza</td><td>N. Dlamini</td><td><span class="status status-ok">Active</span></td></tr>
+              <tr><td class="mono">UCT-UPP-04</td><td><a href="#">Upper Campus bin store</a></td><td>Back of house</td><td>Upper Campus</td><td>T. Mokoena</td><td><span class="status status-ok">Active</span></td></tr>
+              <tr><td class="mono">UCT-RES-07</td><td><a href="#">Residences collection point</a></td><td>Drop-off</td><td>Lower campus residences</td><td>K. Adams</td><td><span class="status status-ok">Active</span></td></tr>
+              <tr><td class="mono">UCT-JAM-09</td><td><a href="#">Old market stall</a></td><td>Event</td><td>—</td><td class="muted">—</td><td><span class="status status-neutral">Inactive</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <header><h2>Programme &amp; contract boundaries</h2></header>
+        <div class="panel-body">
+          <dl class="dl">
+            <div><dt>Programme</dt><dd>UCT Campus Recycling 2026 · contract <span class="mono">CRSA-UCT-001</span></dd></div>
+            <div><dt>Valid</dt><dd>1 Jan 2026 → 31 Dec 2026</dd></div>
+            <div><dt>Permitted materials</dt><dd>PET · Paper &amp; cardboard · Aluminium · Glass</dd></div>
+            <div><dt>Reporting scope</dt><dd>Own institution only · no personal data in routine reports</dd></div>
+            <div><dt>Assigned users</dt><dd>1 institution admin · 4 site operators</dd></div>
+            <div><dt>Contract tier</dt><dd>Pilot — exports enabled, warehouse feeds disabled</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Duplicate code error demo -->
+      <section class="panel">
+        <header><h2>Validation — duplicate site code</h2></header>
+        <div class="panel-body">
+          <div class="alert alert-bad" style="margin:0">
+            <span class="ico" aria-hidden="true">✕</span>
+            <span><strong>Site code already exists</strong><span class="mono">UCT-JAM-01</span> is in use at
+            “Jammie Plaza drop-off”. Codes must be unique within the organisation so transfers and
+            reports can reference them unambiguously.</span>
+          </div>
+        </div>
+      </section>
+
+      <details class="states">
+        <summary>Must-have states — organisation/site setup (Appendix A)</summary>
+        <div class="states-body">
+          <table class="data">
+            <thead><tr><th scope="col">State</th><th scope="col">Behaviour</th></tr></thead>
+            <tbody>
+              <tr><td>Inactive site</td><td>Not selectable for new events; history retained and visible.</td></tr>
+              <tr><td>Duplicate code</td><td>Typed validation error naming the conflict (shown above).</td></tr>
+              <tr><td>Permission failure</td><td>Non-admins see read-only; attempted changes denied server-side.</td></tr>
+              <tr><td>Audit event on change</td><td>Every create/update writes actor, reason and before/after values.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="page-foot">CRSA Phase 0 wireframe · synthetic data</div>
+    </main>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

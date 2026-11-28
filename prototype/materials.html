@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materials and rules — Campus Rewards SA</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="materials">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+      <div>
+        <div class="crumb">Configuration</div>
+        <h1>Materials and rules</h1>
+      </div>
+      <div class="spacer"></div>
+      <a class="userchip" href="users.html"><span class="avatar" aria-hidden="true">CA</span> C. Naidoo · Platform admin</a>
+    </header>
+
+    <main class="content" id="main">
+      <p class="page-intro">Material taxonomy, accepted forms, quality rules, impact factors and
+        methodologies. Rules are configurable and versioned — never buried in code. Reward rules
+        appear here in Phase 2.</p>
+
+      <div class="btn-row" style="margin-bottom:16px">
+        <button class="btn btn-primary" data-toast="New material version: changes create a new version; historical events keep the version in force at their time.">＋ New material version</button>
+        <button class="btn" data-toast="Impact factors require source, citation, scope, unit, validity and an approver before they can be used.">＋ Add impact factor</button>
+      </div>
+
+      <section class="panel">
+        <header><h2>Material catalogue</h2><div class="spacer"></div><span class="status status-info">versioned</span></header>
+        <div class="panel-body flush table-wrap">
+          <table class="data">
+            <thead>
+              <tr>
+                <th scope="col">Code</th><th scope="col">Label</th><th scope="col">Family</th>
+                <th scope="col">Accepted forms</th><th scope="col">Rejected</th>
+                <th scope="col">Unit</th><th scope="col">Version</th><th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">PET</td><td>PET bottles</td><td>Plastics</td>
+                <td>clean, empty, baled</td><td>contaminated, caps-on mixed</td>
+                <td>kg</td><td>v4 · from 1 Nov 2026</td><td><span class="status status-ok">Active</span></td>
+              </tr>
+              <tr>
+                <td class="mono">PAPER-CORR</td><td>Paper &amp; cardboard</td><td>Fibres</td>
+                <td>dry, flattened, tied</td><td>wet, waxed, plastic-lined</td>
+                <td>kg</td><td>v4 · from 1 Nov 2026</td><td><span class="status status-ok">Active</span></td>
+              </tr>
+              <tr>
+                <td class="mono">ALU</td><td>Aluminium cans</td><td>Metals</td>
+                <td>empty, loose, baled</td><td>aerosols, pressurised</td>
+                <td>kg</td><td>v2 · from 15 Sep 2026</td><td><span class="status status-ok">Active</span></td>
+              </tr>
+              <tr>
+                <td class="mono">GLASS</td><td>Glass containers</td><td>Glass</td>
+                <td>colour-sorted, intact</td><td>baked ware, mirror, ceramic</td>
+                <td>kg</td><td>v1 · from 1 Jan 2026</td><td><span class="status status-ok">Active</span></td>
+              </tr>
+              <tr>
+                <td class="mono">PET</td><td>PET bottles</td><td>Plastics</td>
+                <td>clean, empty</td><td>—</td>
+                <td>kg</td><td>v3 · 1 Jun → 31 Oct 2026</td><td><span class="status status-neutral">Historical</span></td>
+              </tr>
+              <tr>
+                <td class="mono">PHARMA</td><td>Pharma blister packs</td><td>Specialty</td>
+                <td>tbc</td><td>tbc</td>
+                <td>kg</td><td>v1 draft</td><td><span class="status status-warn">Pending approval</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="detail-cols">
+        <section class="panel">
+          <header>
+            <h2>Impact factors &amp; methodologies</h2>
+            <div class="spacer"></div>
+            <span class="status status-warn">derived figures labelled estimate</span>
+          </header>
+          <div class="panel-body flush table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th scope="col">Factor</th><th scope="col">Metric</th><th scope="col">Scope</th>
+                    <th scope="col" class="num">Value</th><th scope="col">Source</th><th scope="col">Valid</th><th scope="col">Status</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">CO2E-PAPER-ZA</td><td>CO₂e avoided</td><td>Paper · ZA · kerbside drop-off</td>
+                  <td class="num">1.10 kg/kg</td><td>SA LCA register t4.2</td><td>2026</td>
+                  <td><span class="status status-ok">Approved v3</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">CO2E-PET-ZA</td><td>CO₂e avoided</td><td>PET · ZA · baled</td>
+                  <td class="num">2.40 kg/kg</td><td>SA LCA register t4.5</td><td>2026</td>
+                  <td><span class="status status-ok">Approved v2</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">LANDFILL-ZA</td><td>Landfill diversion</td><td>All · ZA</td>
+                  <td class="num">1.00 kg/kg</td><td>derived, mass basis</td><td>2026</td>
+                  <td><span class="status status-info">Approved v1</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">CO2E-UNIF</td><td>CO₂e avoided</td><td>“all materials, all routes”</td>
+                  <td class="num">2.00 kg/kg</td><td class="muted">none — proposed universal value</td><td>—</td>
+                  <td><span class="status status-bad">Rejected</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="panel-body">
+              <div class="alert alert-bad" style="margin:0">
+                <span class="ico" aria-hidden="true">✕</span>
+                <span><strong>Universal factor rejected by design</strong>A single CO₂e-per-kg value
+                for every material and recycling route is never hard-coded. Each factor must state
+                material, geography and process applicability, source, version and approver.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <header><h2>Quality &amp; contamination rules</h2></header>
+          <div class="panel-body flush table-wrap">
+            <table class="data">
+              <thead><tr><th scope="col">Material</th><th scope="col">Rule</th><th scope="col">Effect</th></tr></thead>
+              <tbody>
+                <tr><td>PET</td><td>Contamination &gt; 10% → partial accept</td><td>Rejected qty recorded separately</td></tr>
+                <tr><td>Paper</td><td>Wet &gt; 5% → reject with reason</td><td>Reason code <span class="mono">quality:wet</span></td></tr>
+                <tr><td>Glass</td><td>Mixed colour → deduction</td><td>Verifier note required</td></tr>
+                <tr><td>All</td><td>Load &gt; 60 kg requires evidence photo</td><td>Blocks verify until attached</td></tr>
+              </tbody>
+            </table>
+            <div class="panel-body">
+              <p class="hint" style="margin:0;color:var(--text-faint);font-size:.8rem">
+                Reward rules (Phase 2) appear here as versioned <span class="mono">reward_rule_version</span>
+                records with trigger, calculation, funding source and eligibility — configurable, never
+                hard-coded.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <details class="states">
+        <summary>Must-have states — materials/methodologies (Appendix A)</summary>
+        <div class="states-body">
+          <table class="data">
+            <thead><tr><th scope="col">State</th><th scope="col">Behaviour</th></tr></thead>
+            <tbody>
+              <tr><td>Draft</td><td>Not selectable at capture; no impact calculations may reference it.</td></tr>
+              <tr><td>Active</td><td>Default for new events and calculations.</td></tr>
+              <tr><td>Expired / historical</td><td>Still referenced by past events and reports; shown as “historical version used”.</td></tr>
+              <tr><td>Pending approval</td><td>Requires named approver before activation.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="page-foot">CRSA Phase 0 wireframe · synthetic data</div>
+    </main>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

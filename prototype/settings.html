@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings — Campus Rewards SA</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="settings">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+      <div>
+        <div class="crumb">Governance</div>
+        <h1>Settings</h1>
+      </div>
+      <div class="spacer"></div>
+      <a class="userchip" href="users.html"><span class="avatar" aria-hidden="true">CA</span> C. Naidoo · Platform admin</a>
+    </header>
+
+    <main class="content" id="main">
+      <p class="page-intro">System configuration, integrations, notifications, data exports,
+        service status and admin preferences. High-impact changes require an explicit reason
+        and write an audit event.</p>
+
+      <div class="detail-cols">
+        <section class="panel">
+          <header><h2>System</h2></header>
+          <div class="panel-body">
+            <dl class="dl">
+              <div><dt>Timezone (display)</dt><dd>Africa/Johannesburg · stored UTC</dd></div>
+              <div><dt>Default mass unit</dt><dd>kg · explicit conversion shown</dd></div>
+              <div><dt>Currency</dt><dd>ZAR (used when prices/rewards exist)</dd></div>
+              <div><dt>Environment</dt><dd><span class="status status-ok">production</span> · separate dev/staging exist</dd></div>
+              <div><dt>Schema version</dt><dd><span class="mono">2026.11.24-03</span> (forward-only migrations)</dd></div>
+              <div><dt>Data as of</dt><dd>30 Nov 2026, 18:02 SAST</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="panel">
+          <header><h2>Service status &amp; monitoring</h2></header>
+          <div class="panel-body flush table-wrap">
+            <table class="data">
+              <thead><tr><th scope="col">Component</th><th scope="col">Status</th><th scope="col">Last check</th></tr></thead>
+              <tbody>
+                <tr><td>Web application</td><td><span class="status status-ok">Operational</span></td><td class="muted">18:01</td></tr>
+                <tr><td>Database</td><td><span class="status status-ok">Operational</span></td><td class="muted">18:01</td></tr>
+                <tr><td>Object storage (evidence)</td><td><span class="status status-ok">Operational</span></td><td class="muted">18:01</td></tr>
+                <tr><td>Backup job</td><td><span class="status status-ok">Last run 02:00 · RPO target 24 h</span></td><td class="muted">02:03</td></tr>
+                <tr><td>Export job queue</td><td><span class="status status-warn">1 job retrying</span></td><td class="muted">18:00</td></tr>
+              </tbody>
+            </table>
+            <div class="panel-body">
+              <div class="btn-row">
+                <button class="btn btn-sm" data-toast="Restore test runs in staging with synthetic data; outcome is recorded as a launch-gate artefact.">Run restore test (staging)</button>
+                <button class="btn btn-sm" data-toast="Incident plan: named decision owners, containment, evidence preservation, recovery, notification decision process.">Incident response plan</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <header><h2>Integrations &amp; adapters</h2><div class="spacer"></div><span class="status status-neutral">Phase 1 scope</span></header>
+        <div class="panel-body flush table-wrap">
+          <table class="data">
+            <thead><tr><th scope="col">Integration</th><th scope="col">Phase 1 position</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td>CSV import / export</td><td>Required — versioned templates, schema validation, import error report, dedupe</td><td><span class="status status-ok">Enabled</span></td></tr>
+              <tr><td>Weighing devices</td><td>Manual recording with measurement-source field</td><td><span class="status status-neutral">Manual only</span></td></tr>
+              <tr><td>RVM suppliers</td><td>No direct machine control; adapter port reserved</td><td><span class="status status-neutral">Phase 3</span></td></tr>
+              <tr><td>Institution SSO</td><td>Local invited accounts unless a pilot partner requires SSO</td><td><span class="status status-neutral">Local accounts</span></td></tr>
+              <tr><td>Notifications</td><td>Essential system/security messages only</td><td><span class="status status-ok">Email enabled</span></td></tr>
+              <tr><td>Rewards / redemption</td><td>Out of scope — extensible references only</td><td><span class="status status-neutral">Phase 2</span></td></tr>
+              <tr><td>Accounting / payments</td><td>No wallet or stored value</td><td><span class="status status-neutral">Out of scope</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <header><h2>Ownership &amp; handover status (supplier independence)</h2></header>
+        <div class="panel-body">
+          <div class="alert alert-info">
+            <span class="ico" aria-hidden="true">ℹ</span>
+            <span><strong>CRSA must control all of the below</strong> — no developer-owned accounts
+            (brief §8.2). Status at Phase 0:</span>
+          </div>
+          <table class="data">
+            <thead><tr><th scope="col">Asset</th><th scope="col">Owner</th><th scope="col">Backup admin</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td>Source repository</td><td>CRSA/SMKSXCVI org</td><td>1 named</td><td><span class="status status-warn">To be created at project start</span></td></tr>
+              <tr><td>Cloud account &amp; billing</td><td>CRSA</td><td>1 named</td><td><span class="status status-warn">Provider decision pending (ADR-9)</span></td></tr>
+              <tr><td>Domain &amp; DNS</td><td>CRSA</td><td>1 named</td><td><span class="status status-warn">Pending</span></td></tr>
+              <tr><td>Secrets manager</td><td>CRSA</td><td>1 named</td><td><span class="status status-warn">Pending</span></td></tr>
+              <tr><td>Backups</td><td>CRSA</td><td>restricted restore role</td><td><span class="status status-warn">Design agreed, not yet live</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="page-foot">CRSA Phase 0 wireframe · synthetic data</div>
+    </main>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collections — Campus Rewards SA</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="collections">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+      <div>
+        <div class="crumb">Operations</div>
+        <h1>Collections</h1>
+      </div>
+      <div class="spacer"></div>
+      <span class="freshness"><span class="dot" aria-hidden="true">●</span> Data as of 30 Nov 2026, 18:02 SAST</span>
+      <a class="userchip" href="users.html"><span class="avatar" aria-hidden="true">SO</span> S. Okonkwo · Operations officer</a>
+    </header>
+
+    <main class="content" id="main">
+      <p class="page-intro">Search, filter, create and inspect collection events. Every row is scoped to
+        your organisation and sites; status comes from the controlled transition table.</p>
+
+      <div class="btn-row" style="margin-bottom:16px">
+        <a class="btn btn-primary" href="collection-new.html">＋ New collection event</a>
+        <button class="btn" data-toast="Export requested: CSV includes only in-scope fields and rows. The export is logged and the link expires.">Export CSV</button>
+        <span class="status status-info">export permission required</span>
+      </div>
+
+      <section class="panel">
+        <div class="filters">
+          <div class="field grow">
+            <label for="q">Search</label>
+            <input id="q" type="search" placeholder="Event ID, site, material, submitter…" data-table-filter="#events">
+          </div>
+          <div class="field">
+            <label for="f-site">Site</label>
+            <select id="f-site"><option>All sites</option><option>Jammie Plaza</option><option>Upper Campus bin store</option></select>
+          </div>
+          <div class="field">
+            <label for="f-mat">Material</label>
+            <select id="f-mat"><option>All materials</option><option>PET</option><option>Paper &amp; cardboard</option><option>Aluminium</option></select>
+          </div>
+          <div class="field">
+            <label for="f-dates">Date</label>
+            <input id="f-dates" type="text" value="1 Nov – 30 Nov 2026">
+          </div>
+        </div>
+
+        <div class="filters" data-filter-group>
+          <span class="field" style="min-width:auto"><span class="sr-only" id="st-lbl">Filter by status</span></span>
+          <button class="btn btn-sm" data-status-filter="all" data-target="#events" aria-pressed="true">All</button>
+          <button class="btn btn-sm" data-status-filter="submitted" data-target="#events" aria-pressed="false">Submitted</button>
+          <button class="btn btn-sm" data-status-filter="pending" data-target="#events" aria-pressed="false">Pending verification</button>
+          <button class="btn btn-sm" data-status-filter="accepted" data-target="#events" aria-pressed="false">Accepted</button>
+          <button class="btn btn-sm" data-status-filter="transferred" data-target="#events" aria-pressed="false">Transferred</button>
+          <button class="btn btn-sm" data-status-filter="confirmed" data-target="#events" aria-pressed="false">Downstream confirmed</button>
+          <button class="btn btn-sm" data-status-filter="rejected" data-target="#events" aria-pressed="false">Rejected</button>
+          <div class="spacer" style="flex:1"></div>
+          <span class="freshness">Filter state is shareable via URL (no secrets, no personal data)</span>
+        </div>
+
+        <div class="panel-body flush table-wrap">
+          <table class="data" id="events">
+            <caption>12 events · quantities in kg · statuses per controlled transition table</caption>
+            <thead>
+              <tr>
+                <th scope="col">Event</th>
+                <th scope="col">Site</th>
+                <th scope="col">Occurred</th>
+                <th scope="col">Material</th>
+                <th scope="col" class="num">Submitted</th>
+                <th scope="col" class="num">Accepted</th>
+                <th scope="col">Status</th>
+                <th scope="col">Submitter</th>
+                <th scope="col">Verification</th>
+                <th scope="col">Downstream</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="confirmed">
+                <td><a href="collection-detail.html">EV-0148</a></td><td>Jammie Plaza</td><td>30 Nov, 14:20</td><td>PET</td>
+                <td class="num">42.5</td><td class="num">42.5</td>
+                <td><span class="status status-ok">Downstream confirmed</span></td>
+                <td class="muted">N. Dlamini</td><td><span class="status status-ok">Verified</span></td>
+                <td><span class="status status-ok">Confirmed</span></td>
+              </tr>
+              <tr data-status="transferred">
+                <td><a href="collection-detail.html">EV-0147</a></td><td>Jammie Plaza</td><td>30 Nov, 11:05</td><td>Paper &amp; cardboard</td>
+                <td class="num">88.0</td><td class="num">85.0</td>
+                <td><span class="status status-info">Transferred</span></td>
+                <td class="muted">N. Dlamini</td><td><span class="status status-ok">Verified</span></td>
+                <td><span class="status status-warn">Awaiting receipt</span></td>
+              </tr>
+              <tr data-status="accepted">
+                <td><a href="collection-detail.html">EV-0146</a></td><td>Upper Campus bin store</td><td>29 Nov, 16:44</td><td>Aluminium</td>
+                <td class="num">12.4</td><td class="num">12.4</td>
+                <td><span class="status status-info">Accepted</span></td>
+                <td class="muted">T. Mokoena</td><td><span class="status status-ok">Verified</span></td>
+                <td><span class="status status-neutral">Not applicable</span></td>
+              </tr>
+              <tr data-status="pending">
+                <td><a href="collection-detail.html">EV-0145</a></td><td>Jammie Plaza</td><td>29 Nov, 09:12</td><td>PET</td>
+                <td class="num">31.0</td><td class="num muted">—</td>
+                <td><span class="status status-warn">Pending verification</span></td>
+                <td class="muted">N. Dlamini</td><td><span class="status status-warn">Awaiting reviewer</span></td>
+                <td><span class="status status-neutral">—</span></td>
+              </tr>
+              <tr data-status="submitted">
+                <td><a href="collection-detail.html">EV-0144</a></td><td>Upper Campus bin store</td><td>28 Nov, 15:31</td><td>Glass</td>
+                <td class="num">64.2</td><td class="num muted">—</td>
+                <td><span class="status status-neutral">Submitted</span></td>
+                <td class="muted">T. Mokoena</td><td><span class="status status-warn">Awaiting reviewer</span></td>
+                <td><span class="status status-neutral">—</span></td>
+              </tr>
+              <tr data-status="rejected">
+                <td><a href="collection-detail.html">EV-0143</a></td><td>Jammie Plaza</td><td>28 Nov, 10:02</td><td>PET</td>
+                <td class="num">18.0</td><td class="num">0.0</td>
+                <td><span class="status status-bad">Rejected</span></td>
+                <td class="muted">N. Dlamini</td><td><span class="status status-bad">Contaminated</span></td>
+                <td><span class="status status-neutral">—</span></td>
+              </tr>
+              <tr data-status="accepted">
+                <td><a href="collection-detail.html">EV-0142</a></td><td>Jammie Plaza</td><td>27 Nov, 13:55</td><td>Paper &amp; cardboard</td>
+                <td class="num">55.5</td><td class="num">52.0</td>
+                <td><span class="status status-info">Partially accepted</span></td>
+                <td class="muted">K. Adams</td><td><span class="status status-ok">Verified</span></td>
+                <td><span class="status status-neutral">—</span></td>
+              </tr>
+              <tr data-status="confirmed">
+                <td><a href="collection-detail.html">EV-0141</a></td><td>Upper Campus bin store</td><td>26 Nov, 08:47</td><td>Aluminium</td>
+                <td class="num">9.8</td><td class="num">9.8</td>
+                <td><span class="status status-ok">Downstream confirmed</span></td>
+                <td class="muted">T. Mokoena</td><td><span class="status status-ok">Verified</span></td>
+                <td><span class="status status-ok">Confirmed</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="empty" id="events-empty" hidden>
+            <span class="ico" aria-hidden="true">☐</span>
+            <h3>No collection events match these filters</h3>
+            <p>Widen the date range or clear filters. Drafts are excluded from this list’s totals.</p>
+            <button class="btn" onclick="document.getElementById('q').value='';document.getElementById('q').dispatchEvent(new Event('input'))">Clear search</button>
+          </div>
+        </div>
+      </section>
+
+      <details class="states">
+        <summary>Must-have states — collections list (Appendix A)</summary>
+        <div class="states-body">
+          <table class="data">
+            <thead><tr><th scope="col">State</th><th scope="col">Behaviour</th></tr></thead>
+            <tbody>
+              <tr><td>Empty</td><td>First-run empty state with create action.</td></tr>
+              <tr><td>Loading</td><td>Skeleton rows; filters remain usable.</td></tr>
+              <tr><td>No permission</td><td>Rows the caller’s scope excludes are never returned (server-side), not hidden client-side.</td></tr>
+              <tr><td>No results</td><td>Distinct from empty: shows active filters and a clear-filters action.</td></tr>
+              <tr><td>Export processing / failure</td><td>Job status shown; failure message with retry; export appears in the log either way.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="page-foot">CRSA Phase 0 wireframe · synthetic data</div>
+    </main>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

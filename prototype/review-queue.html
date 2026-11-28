@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review queue — Campus Rewards SA</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="review">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+      <div>
+        <div class="crumb">Operations</div>
+        <h1>Review queue</h1>
+      </div>
+      <div class="spacer"></div>
+      <span class="freshness"><span class="dot" aria-hidden="true">●</span> 4 items · oldest 52 h</span>
+      <a class="userchip" href="users.html"><span class="avatar" aria-hidden="true">SO</span> S. Okonkwo · Operations officer</a>
+    </header>
+
+    <main class="content" id="main">
+      <p class="page-intro">Items requiring verification, ordered by age. Approve, partially accept,
+        reject or request evidence — every decision records actor, timestamp and reason.
+        You cannot verify events you submitted yourself where separation of duties is configured.</p>
+
+      <!-- Missing evidence example -->
+      <div class="alert alert-warn">
+        <span class="ico" aria-hidden="true">▲</span>
+        <span><strong>Missing required evidence</strong>EV-0144 requires a photo for loads above 60 kg.
+        Request evidence rather than rejecting outright.</span>
+      </div>
+
+      <section class="panel">
+        <div class="filters" data-filter-group>
+          <button class="btn btn-sm" data-status-filter="all" data-target="#queue" aria-pressed="true">All (4)</button>
+          <button class="btn btn-sm" data-status-filter="pending" data-target="#queue" aria-pressed="false">Pending verification (2)</button>
+          <button class="btn btn-sm" data-status-filter="submitted" data-target="#queue" aria-pressed="false">Submitted (1)</button>
+          <button class="btn btn-sm" data-status-filter="correction" data-target="#queue" aria-pressed="false">Correction requested (1)</button>
+          <div style="flex:1"></div>
+          <div class="field">
+            <label for="sort">Sort</label>
+            <select id="sort"><option>Oldest first</option><option>Newest first</option><option>Largest quantity</option></select>
+          </div>
+        </div>
+
+        <div class="panel-body flush table-wrap">
+          <table class="data" id="queue">
+            <caption>Reviewer actions are permission-checked server-side</caption>
+            <thead>
+              <tr>
+                <th scope="col">Event</th><th scope="col">Site / material</th>
+                <th scope="col" class="num">Submitted</th><th scope="col">Age</th>
+                <th scope="col">Submitter</th><th scope="col">Status</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="pending">
+                <td><a href="collection-detail.html">EV-0145</a></td>
+                <td>Jammie Plaza · PET</td>
+                <td class="num">31.0 kg</td>
+                <td><span class="status status-warn">52 h</span></td>
+                <td class="muted">N. Dlamini</td>
+                <td><span class="status status-warn">Pending verification</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="btn btn-sm btn-primary" data-reveal="#act-0145">Verify</button>
+                    <button class="btn btn-sm" data-reveal="#act-0145">Partial</button>
+                    <button class="btn btn-sm" data-reveal="#act-0145">Reject</button>
+                    <button class="btn btn-sm" data-toast="Evidence requested from submitter; event stays pending with reason code evidence_missing.">Request evidence</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="submitted">
+                <td><a href="collection-detail.html">EV-0144</a></td>
+                <td>Upper Campus · Glass</td>
+                <td class="num">64.2 kg</td>
+                <td><span class="status status-warn">41 h</span></td>
+                <td class="muted">T. Mokoena</td>
+                <td><span class="status status-neutral">Submitted</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="btn btn-sm btn-primary" data-reveal="#act-0145">Verify</button>
+                    <button class="btn btn-sm" data-reveal="#act-0145">Partial</button>
+                    <button class="btn btn-sm" data-reveal="#act-0145">Reject</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="correction">
+                <td><a href="collection-detail.html">EV-0139</a></td>
+                <td>Jammie Plaza · Paper</td>
+                <td class="num">22.0 kg</td>
+                <td><span class="muted">18 h</span></td>
+                <td class="muted">K. Adams</td>
+                <td><span class="status status-info">Correction requested</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="btn btn-sm" data-reveal="#act-0145">Review correction</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="pending">
+                <td><a href="collection-detail.html">EV-0138</a></td>
+                <td>Upper Campus · Aluminium</td>
+                <td class="num">7.6 kg</td>
+                <td><span class="muted">6 h</span></td>
+                <td class="muted">T. Mokoena</td>
+                <td><span class="status status-warn">Pending verification</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="btn btn-sm btn-primary" data-reveal="#act-0145">Verify</button>
+                    <button class="btn btn-sm" data-reveal="#act-0145">Partial</button>
+                    <button class="btn btn-sm" data-reveal="#act-0145">Reject</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="empty" id="queue-empty" hidden>
+            <span class="ico" aria-hidden="true">✓</span>
+            <h3>Nothing awaiting review</h3>
+            <p>All submitted events in your scope have been handled.</p>
+          </div>
+
+          <!-- Shared inline decision form -->
+          <div class="inline-action" id="act-0145" hidden style="margin:16px">
+            <h4>Decision — recorded with actor, timestamp and reason</h4>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="d-outcome">Outcome</label>
+                <select id="d-outcome">
+                  <option>Verify (accept submitted quantity)</option>
+                  <option>Partially accept</option>
+                  <option>Reject</option>
+                  <option>Request correction</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="d-qty">Accepted quantity</label>
+                <div class="unit-row">
+                  <input id="d-qty" type="text" value="31.0">
+                  <select aria-label="Unit"><option>kg</option></select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="d-reason">Reason code</label>
+                <select id="d-reason"><option>quality:clean</option><option>quality:mixed</option><option>evidence_missing</option><option>plausible_weight_override</option></select>
+              </div>
+            </div>
+            <div class="form-field" style="margin-top:10px">
+              <label for="d-note">Note <span class="opt">(required for material changes)</span></label>
+              <textarea id="d-note" rows="2"></textarea>
+            </div>
+            <div class="btn-row" style="margin-top:10px">
+              <button class="btn btn-primary btn-sm" data-toast="Decision recorded: status history + audit event written. Accepted quantity enters official totals." data-toast-ico="✓">Record decision</button>
+              <button class="btn btn-sm" data-reveal="#act-0145">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Conflict state demo -->
+      <section class="panel">
+        <header><h2>Conflict / simultaneous update</h2></header>
+        <div class="panel-body">
+          <div class="alert alert-bad" style="margin:0">
+            <span class="ico" aria-hidden="true">✕</span>
+            <span><strong>This record changed while you were reviewing it</strong>
+            Another reviewer recorded a decision at 14:02. Your values were not applied —
+            nothing was overwritten. <button class="btn-link" data-toast="Reloads the latest record version for re-review.">Reload latest</button> and decide again.</span>
+          </div>
+          <p class="hint" style="margin-top:10px;color:var(--text-faint);font-size:.8rem">
+            Optimistic concurrency via record version — simultaneous updates produce a typed conflict,
+            never a silent last-write-wins.</p>
+        </div>
+      </section>
+
+      <!-- Insufficient permission demo -->
+      <section class="panel">
+        <header><h2>Insufficient permission</h2></header>
+        <div class="panel-body">
+          <div class="restricted" style="margin:0">
+            <span class="ico" aria-hidden="true">⚿</span>
+            <h3>You do not have verification permission for this site</h3>
+            <p>Scoped to: University of Cape Town — Jammie Plaza only.
+              Verification rights are granted per site and reviewed periodically.</p>
+            <button class="btn btn-sm" data-toast="Access review request sent to the CRSA platform administrator.">Request access</button>
+          </div>
+        </div>
+      </section>
+
+      <details class="states">
+        <summary>Must-have states — review queue (Appendix A)</summary>
+        <div class="states-body">
+          <table class="data">
+            <thead><tr><th scope="col">State</th><th scope="col">Behaviour</th></tr></thead>
+            <tbody>
+              <tr><td>Insufficient permission</td><td>Scoped message; no record content leaks. Server returns 403 without data.</td></tr>
+              <tr><td>Conflict / simultaneous update</td><td>Typed conflict; previous values preserved; reload action.</td></tr>
+              <tr><td>Missing required evidence</td><td>Blocks verify for threshold loads; “request evidence” path offered.</td></tr>
+              <tr><td>Empty queue</td><td>Positive empty state (“nothing awaiting review”).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="page-foot">CRSA Phase 0 wireframe · synthetic data</div>
+    </main>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

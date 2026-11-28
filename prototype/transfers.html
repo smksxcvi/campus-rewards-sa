@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfers — Campus Rewards SA</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="transfers">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+      <div>
+        <div class="crumb">Operations</div>
+        <h1>Transfers &amp; reconciliation</h1>
+      </div>
+      <div class="spacer"></div>
+      <span class="freshness"><span class="dot" aria-hidden="true">●</span> Data as of 30 Nov 2026, 18:02 SAST</span>
+      <a class="userchip" href="users.html"><span class="avatar" aria-hidden="true">SO</span> S. Okonkwo · Operations officer</a>
+    </header>
+
+    <main class="content" id="main">
+      <p class="page-intro">Dispatch batches, receiver confirmations, quantity variance and unresolved
+        delivery exceptions. Dispatch and receipt are separate facts — a batch is never shown as
+        recovered just because it left the site.</p>
+
+      <div class="btn-row" style="margin-bottom:16px">
+        <button class="btn btn-primary" data-toast="New transfer: select accepted events, declare quantities, name receiver, attach proof.">＋ Dispatch batch</button>
+        <button class="btn" data-toast="Receiver view: confirm receipt, enter received weight and quality, or reject the load with a reason.">Record receipt (receiver)</button>
+        <span class="status status-info">receiver-scoped view</span>
+      </div>
+
+      <!-- Open exception first -->
+      <section class="panel">
+        <header>
+          <h2>Open reconciliation exceptions</h2>
+          <div class="spacer"></div>
+          <span class="status status-bad">2 open</span>
+        </header>
+        <div class="panel-body flush table-wrap">
+          <table class="data">
+            <thead>
+              <tr>
+                <th scope="col">Transfer</th><th scope="col">Receiver</th>
+                <th scope="col" class="num">Declared</th><th scope="col" class="num">Received</th>
+                <th scope="col" class="num">Variance</th><th scope="col">Age</th>
+                <th scope="col">Status</th><th scope="col">Action required</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-exception">
+                <td><a href="#">TR-0091</a></td><td>GreenCycle Recycling</td>
+                <td class="num">120.0 kg</td><td class="num">102.0 kg</td>
+                <td class="num"><strong>−18.0 kg</strong></td>
+                <td><span class="status status-bad">3 days</span></td>
+                <td><span class="status status-bad">Open</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="btn btn-sm" data-reveal="#exc-1">Investigate</button>
+                    <button class="btn btn-sm" data-toast="Receiver contacted; exception moves to investigating with a note.">Contact receiver</button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="is-exception">
+                <td><a href="#">TR-0088</a></td><td>PaperCo Pulping</td>
+                <td class="num">64.0 kg</td><td class="num">61.5 kg</td>
+                <td class="num"><strong>−2.5 kg</strong></td>
+                <td><span class="status status-warn">1 day</span></td>
+                <td><span class="status status-warn">Investigating</span></td>
+                <td><button class="btn btn-sm" data-reveal="#exc-1">Resolve</button></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="inline-action" id="exc-1" hidden style="margin:16px">
+            <h4>Resolve exception — resolution is recorded, not a silent edit</h4>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="x-out">Outcome</label>
+                <select id="x-out"><option>Explained — moisture loss on transit</option><option>Receiver recount</option><option>Written off (approved)</option><option>Carrier dispute raised</option></select>
+              </div>
+              <div class="form-field">
+                <label for="x-note">Resolution note</label>
+                <input id="x-note" type="text" placeholder="what was checked and agreed">
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:10px">
+              <button class="btn btn-primary btn-sm" data-toast="Exception resolved. Both original quantities remain; resolution written as an adjustment event." data-toast-ico="✓">Record resolution</button>
+              <button class="btn btn-sm" data-reveal="#exc-1">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Split view: dispatch vs receipt -->
+      <section class="panel">
+        <header>
+          <h2>TR-0090 · Jammie Plaza → GreenCycle Recycling</h2>
+          <div class="spacer"></div>
+          <span class="status status-warn">Awaiting receiver</span>
+        </header>
+        <div class="panel-body">
+          <div class="split">
+            <div>
+              <h3>Dispatch (sender)</h3>
+              <div class="qty-line"><span>Dispatched at</span><span class="v">30 Nov, 15:10 SAST</span></div>
+              <div class="qty-line"><span>Declared quantity</span><span class="v">85.0 kg</span></div>
+              <div class="qty-line"><span>Material</span><span class="v">Paper &amp; cardboard</span></div>
+              <div class="qty-line"><span>Batch lines</span><span class="v">EV-0147 (85.0 kg)</span></div>
+              <div class="qty-line"><span>Proof of transfer</span><span class="v">POT-4412</span></div>
+              <div class="qty-line total"><span>Dispatched by</span><span class="v">S. Okonkwo</span></div>
+            </div>
+            <div>
+              <h3>Receipt (receiver)</h3>
+              <div class="qty-line"><span>Received weight</span><span class="v" style="color:var(--amber)">unknown</span></div>
+              <div class="qty-line"><span>Accepted / rejected</span><span class="v" style="color:var(--amber)">pending</span></div>
+              <div class="qty-line"><span>Quality / contamination</span><span class="v muted">not recorded</span></div>
+              <div class="qty-line"><span>Proof reference</span><span class="v muted">—</span></div>
+              <div class="qty-line"><span>Confirmed at</span><span class="v muted">—</span></div>
+              <div class="qty-line total"><span>Variance</span><span class="v" style="color:var(--amber)">cannot compute yet</span></div>
+            </div>
+          </div>
+
+          <div class="alert alert-info" style="margin-top:14px;margin-bottom:0">
+            <span class="ico" aria-hidden="true">ℹ</span>
+            <span><strong>Unknown is not zero</strong> Until the receiver confirms, reports show this
+            quantity as <em>unknown / pending</em>. It is excluded from downstream-confirmed recovery
+            and counted in chain-of-custody completeness as incomplete.</span>
+          </div>
+
+          <div class="btn-row" style="margin-top:14px">
+            <button class="btn btn-sm" data-toast="Reminder sent to receiver organisation — notification only, no personal data in the message.">Chase confirmation</button>
+            <button class="btn btn-sm" data-toast="Receiver view opens with received weight, quality and accept/reject controls, scoped to GreenCycle's account.">Open receiver view</button>
+            <button class="btn btn-danger btn-sm" data-toast="Load rejected by receiver: rejected quantity and reason recorded; sender sees an exception.">Reject load</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Transfer list -->
+      <section class="panel">
+        <header>
+          <h2>All transfers</h2>
+          <div class="spacer"></div>
+          <button class="btn btn-sm" data-toast="Export scoped to transfers you are party to (sender or receiver), logged with row count.">Export CSV</button>
+        </header>
+        <div class="panel-body flush table-wrap">
+          <table class="data">
+            <caption>Sender and receiver see only transfers addressed to their organisation</caption>
+            <thead>
+              <tr>
+                <th scope="col">Transfer</th><th scope="col">Route</th><th scope="col">Dispatched</th>
+                <th scope="col" class="num">Declared</th><th scope="col" class="num">Received</th>
+                <th scope="col">Status</th><th scope="col">Receiver confirmation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="#">TR-0090</a></td><td>Jammie Plaza → GreenCycle</td><td>30 Nov 15:10</td>
+                <td class="num">85.0</td><td class="num muted">unknown</td>
+                <td><span class="status status-warn">Awaiting receipt</span></td>
+                <td class="muted">pending</td>
+              </tr>
+              <tr>
+                <td><a href="#">TR-0089</a></td><td>Upper Campus → PaperCo</td><td>29 Nov 16:20</td>
+                <td class="num">46.0</td><td class="num">46.0</td>
+                <td><span class="status status-ok">Confirmed</span></td>
+                <td><span class="status status-ok">Confirmed 29 Nov 18:02</span></td>
+              </tr>
+              <tr>
+                <td><a href="#">TR-0087</a></td><td>Jammie Plaza → MetalWorks</td><td>27 Nov 09:40</td>
+                <td class="num">12.4</td><td class="num">12.4</td>
+                <td><span class="status status-ok">Confirmed</span></td>
+                <td><span class="status status-ok">Confirmed 27 Nov 13:15</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <details class="states">
+        <summary>Must-have states — transfers &amp; reconciliation (Appendix A)</summary>
+        <div class="states-body">
+          <table class="data">
+            <thead><tr><th scope="col">State</th><th scope="col">Behaviour</th></tr></thead>
+            <tbody>
+              <tr><td>Awaiting receiver</td><td>Received side shows unknown/pending; no zero-filling.</td></tr>
+              <tr><td>Discrepancy</td><td>Split view with variance, exception row, and resolution workflow.</td></tr>
+              <tr><td>Rejected load</td><td>Rejected quantity + reason recorded; original dispatch retained.</td></tr>
+              <tr><td>Confirmed close</td><td>Batch closable; further downstream transfer allowed.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="page-foot">CRSA Phase 0 wireframe · synthetic data</div>
+    </main>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

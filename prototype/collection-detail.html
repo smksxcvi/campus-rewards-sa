@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection EV-0147 — Campus Rewards SA</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="collections">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+      <div>
+        <div class="crumb">Operations / Collections / EV-0147</div>
+        <h1>Collection event EV-0147</h1>
+      </div>
+      <div class="spacer"></div>
+      <span class="status status-info">Transferred</span>
+      <a class="userchip" href="users.html"><span class="avatar" aria-hidden="true">SO</span> S. Okonkwo · Operations officer</a>
+    </header>
+
+    <main class="content" id="main">
+
+      <!-- Summary -->
+      <section class="panel">
+        <header>
+          <h2>Summary</h2>
+          <div class="spacer"></div>
+          <button class="btn btn-sm" data-toast="Record version 4 — concurrent edits are rejected with a conflict state, never silently overwritten.">Copy event link</button>
+          <button class="btn btn-sm" data-reveal="#correction">Correct record</button>
+        </header>
+        <div class="panel-body">
+          <dl class="dl">
+            <div><dt>Event ID</dt><dd><span class="mono">0f9a2c7e-…-b147</span> · EV-0147</dd></div>
+            <div><dt>Occurred at</dt><dd>30 Nov 2026, 11:05 SAST <span class="muted">(stored UTC)</span></dd></div>
+            <div><dt>Site</dt><dd>Jammie Plaza (UCT-JAM-01) · UCT</dd></div>
+            <div><dt>Material</dt><dd>Paper &amp; cardboard · catalogue v4</dd></div>
+            <div><dt>Measurement</dt><dd>Manual · entered by hand</dd></div>
+            <div><dt>Submitted by</dt><dd>N. Dlamini (site operator) · 30 Nov 11:07</dd></div>
+            <div><dt>Verified by</dt><dd>S. Okonkwo (operations officer) · 30 Nov 11:40</dd></div>
+            <div><dt>Source / idempotency</dt><dd><span class="mono">manual · key 7c1f…</span></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Quantities: the four chain-of-custody numbers kept apart -->
+      <section class="panel">
+        <header>
+          <h2>Quantities — chain of custody</h2>
+          <div class="spacer"></div>
+          <span class="status status-neutral">measured</span>
+        </header>
+        <div class="panel-body">
+          <div class="split">
+            <div>
+              <h3>At the collection site</h3>
+              <div class="qty-line"><span>Submitted</span><span class="v">88.0 kg</span></div>
+              <div class="qty-line"><span>Accepted</span><span class="v">85.0 kg</span></div>
+              <div class="qty-line"><span>Rejected (wet/contaminated)</span><span class="v">3.0 kg</span></div>
+              <div class="qty-line total"><span>Rejected reason</span><span class="v">quality: mixed</span></div>
+              <p class="hint" style="font-size:.78rem;color:var(--text-faint);margin:8px 0 0">
+                Accepted + rejected = submitted. Rejected quantity is retained, never removed from the record.</p>
+            </div>
+            <div>
+              <h3>Transfer TR-0090 → downstream</h3>
+              <div class="qty-line"><span>Declared at dispatch</span><span class="v">85.0 kg</span></div>
+              <div class="qty-line"><span>Receiver confirmed</span><span class="v" style="color:var(--amber)">unknown</span></div>
+              <div class="qty-line"><span>Variance</span><span class="v" style="color:var(--amber)">pending</span></div>
+              <div class="qty-line total"><span>Status</span><span class="v">awaiting receipt</span></div>
+              <p class="hint" style="font-size:.78rem;margin:8px 0 0;color:var(--text-faint)">
+                Missing receiver data is shown as <strong>unknown</strong>, never as zero. This batch is
+                <em>not</em> labelled recovered merely because it left the site.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="detail-cols">
+
+        <!-- Timeline -->
+        <section class="panel">
+          <header><h2>Status timeline</h2></header>
+          <div class="panel-body">
+            <ol class="timeline">
+              <li class="done">
+                <div class="t-title">Submitted</div>
+                <div class="t-meta">30 Nov 11:07 · N. Dlamini · validation passed</div>
+              </li>
+              <li class="done">
+                <div class="t-title">Pending verification</div>
+                <div class="t-meta">30 Nov 11:07 · queued for reviewer</div>
+              </li>
+              <li class="done">
+                <div class="t-title">Accepted — 85.0 kg, 3.0 kg rejected</div>
+                <div class="t-meta">30 Nov 11:40 · S. Okonkwo · reason <span class="mono">quality:mixed</span></div>
+                <div class="t-note">Partial acceptance recorded accepted and rejected quantities separately.</div>
+              </li>
+              <li class="current">
+                <div class="t-title">Transferred — TR-0090 to GreenCycle Recycling</div>
+                <div class="t-meta">30 Nov 15:10 · dispatched by S. Okonkwo · proof ref <span class="mono">POT-4412</span></div>
+                <div class="t-note">Awaiting receiver confirmation → next: confirm, or record an exception.</div>
+              </li>
+              <li>
+                <div class="t-title">Downstream confirmed</div>
+                <div class="t-meta">not yet reached</div>
+              </li>
+            </ol>
+            <div class="btn-row" style="margin-top:6px">
+              <button class="btn btn-sm" data-toast="Transition check: this action is validated against the controlled transition table server-side.">Simulate receiver confirmation</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Evidence + linked records -->
+        <div>
+          <section class="panel">
+            <header><h2>Evidence</h2></header>
+            <div class="panel-body">
+              <div class="evidence-list">
+                <div class="evidence">
+                  <div class="thumb" aria-hidden="true">🖼</div>
+                  <div class="meta"><div class="name">bale-01.jpg</div>
+                    <div class="sub">clean · EXIF stripped · 1.2 MB</div>
+                    <div class="sub">retention: 30 Nov 2027</div></div>
+                </div>
+                <div class="evidence">
+                  <div class="thumb" aria-hidden="true">🧾</div>
+                  <div class="meta"><div class="name">weighbridge.pdf</div>
+                    <div class="sub">clean · 240 KB</div>
+                    <div class="sub">checksum recorded</div></div>
+                </div>
+              </div>
+              <p class="hint" style="margin-top:10px;font-size:.78rem;color:var(--text-faint)">
+                Private storage · random object names · short-lived signed links after permission check ·
+                photos show materials only, never faces or ID documents.</p>
+            </div>
+          </section>
+
+          <section class="panel">
+            <header><h2>Linked records</h2></header>
+            <div class="panel-body flush">
+              <table class="data">
+                <tbody>
+                  <tr><td>Transfer</td><td><a href="transfers.html">TR-0090</a> <span class="status status-warn">awaiting receipt</span></td></tr>
+                  <tr><td>Receiver confirmation</td><td class="muted">not yet created → unknown</td></tr>
+                  <tr><td>Exception</td><td class="muted">none</td></tr>
+                  <tr><td>Report appearances</td><td><a href="reports.html">RPT-MATERIAL-MIX v1</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Correction (controlled, append-only) -->
+      <div class="inline-action" id="correction" hidden>
+        <h4>Controlled correction — original values are retained</h4>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="c-field">Field</label>
+            <select id="c-field"><option>Accepted quantity</option><option>Rejected quantity</option><option>Event time</option><option>Material</option></select>
+          </div>
+          <div class="form-field">
+            <label for="c-old">Current value</label>
+            <input id="c-old" type="text" value="85.0 kg" readonly>
+          </div>
+          <div class="form-field">
+            <label for="c-new">New value</label>
+            <input id="c-new" type="text" placeholder="e.g. 84.5">
+          </div>
+        </div>
+        <div class="form-field" style="margin-top:10px">
+          <label for="c-reason">Reason (required)</label>
+          <textarea id="c-reason" rows="2" placeholder="Why the change is being made — recorded with actor, timestamp and old/new values."></textarea>
+        </div>
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn btn-primary btn-sm" data-toast="Correction written as a new record: old value, new value, actor, time, reason. History remains reviewable." data-toast-ico="✓">Submit correction</button>
+          <button class="btn btn-sm" data-reveal="#correction">Cancel</button>
+          <span class="freshness">High-risk changes need a second approver where separation of duties is configured</span>
+        </div>
+      </div>
+
+      <!-- Audit events -->
+      <section class="panel">
+        <header>
+          <h2>Audit events for this record</h2>
+          <div class="spacer"></div>
+          <a class="btn btn-sm" href="audit-privacy.html">Open full audit log</a>
+        </header>
+        <div class="panel-body flush table-wrap">
+          <table class="data">
+            <thead><tr><th scope="col">When</th><th scope="col">Actor</th><th scope="col">Action</th><th scope="col">Detail</th><th scope="col">Correlation</th></tr></thead>
+            <tbody>
+              <tr><td>30 Nov 15:10:22</td><td>S. Okonkwo</td><td><span class="mono">transfer.dispatch</span></td><td>TR-0090 created · 85.0 kg declared</td><td class="muted mono">req-8f21</td></tr>
+              <tr><td>30 Nov 11:40:05</td><td>S. Okonkwo</td><td><span class="mono">event.partial_accept</span></td><td>accepted 85.0 / rejected 3.0 · reason quality:mixed</td><td class="muted mono">req-7c04</td></tr>
+              <tr><td>30 Nov 11:07:11</td><td>N. Dlamini</td><td><span class="mono">event.submit</span></td><td>status draft → submitted</td><td class="muted mono">req-7bff</td></tr>
+              <tr><td>30 Nov 11:06:58</td><td>N. Dlamini</td><td><span class="mono">event.create_draft</span></td><td>site UCT-JAM-01 · material PAPER-CORR</td><td class="muted mono">req-7bfe</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <details class="states">
+        <summary>Must-have states — collection detail (Appendix A)</summary>
+        <div class="states-body">
+          <table class="data">
+            <thead><tr><th scope="col">State</th><th scope="col">Behaviour</th></tr></thead>
+            <tbody>
+              <tr><td>Pending review</td><td>Reviewer actions visible only to authorised roles; submitter sees read-only status.</td></tr>
+              <tr><td>Partially accepted</td><td>Accepted and rejected quantities shown separately with reasons.</td></tr>
+              <tr><td>Rejected</td><td>Reason required; appeal/review path depends on policy.</td></tr>
+              <tr><td>Reversed</td><td>Original row retained; reversal row linked with reason; both visible.</td></tr>
+              <tr><td>Corrected</td><td>Correction shown in timeline with old → new values and approver.</td></tr>
+              <tr><td>Downstream pending</td><td>Receiver confirmation displayed as unknown/pending, never zero.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="page-foot">CRSA Phase 0 wireframe · synthetic data</div>
+    </main>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

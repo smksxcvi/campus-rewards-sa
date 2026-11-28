@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New collection event — Campus Rewards SA</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="collections">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+      <div>
+        <div class="crumb">Operations / Collections</div>
+        <h1>New collection event</h1>
+      </div>
+      <div class="spacer"></div>
+      <span class="freshness"><span class="dot" aria-hidden="true">●</span> Draft saved 14:31 SAST</span>
+      <a class="userchip" href="users.html"><span class="avatar" aria-hidden="true">SO</span> S. Okonkwo · Operations officer</a>
+    </header>
+
+    <main class="content" id="main">
+      <p class="page-intro">Short form for on-site capture. Progress is preserved if the connection drops;
+        submitted events are <strong>not</strong> accepted material until a reviewer verifies them.</p>
+
+      <ol class="steps">
+        <li class="done"><span class="n" aria-hidden="true">✓</span> Site &amp; material</li>
+        <li aria-current="step"><span class="n">2</span> Quantity &amp; measurement</li>
+        <li><span class="n">3</span> Evidence &amp; submit</li>
+      </ol>
+
+      <!-- Duplicate warning (§4.1 step 3, §7.3) -->
+      <div class="alert alert-warn">
+        <span class="ico" aria-hidden="true">▲</span>
+        <span><strong>Possible duplicate</strong>A similar submission exists:
+        <a href="collection-detail.html">EV-0145</a> — PET, 31.0 kg, same site, today 09:12.
+        Submit anyway only if this is a genuinely separate load. Duplicates are flagged for review,
+        not auto-rejected.</span>
+      </div>
+
+      <form action="collection-detail.html" method="get">
+        <section class="panel">
+          <header><h2>Step 2 · Quantity and measurement</h2></header>
+          <div class="panel-body">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="site">Site</label>
+                <select id="site" required>
+                  <option>Jammie Plaza (UCT-JAM-01)</option>
+                  <option>Upper Campus bin store (UCT-UPP-04)</option>
+                </select>
+                <span class="hint">Defaulted from your assigned site. <span class="opt">change requires site permission</span></span>
+              </div>
+
+              <div class="form-field">
+                <label for="material">Material</label>
+                <input id="material" type="search" placeholder="Search catalogue — e.g. PET, cardboard" value="PET — bottles" required>
+                <span class="hint">Only active catalogue versions are selectable</span>
+              </div>
+
+              <div class="form-field has-error">
+                <label for="net">Net weight</label>
+                <div class="unit-row">
+                  <input id="net" type="text" inputmode="decimal" value="125" aria-describedby="net-err" required>
+                  <select aria-label="Unit"><option>kg</option><option>g</option><option>litre</option></select>
+                </div>
+                <span class="err" id="net-err"><span aria-hidden="true">✕</span> Plausible-weight check: 125 kg is above the usual single-load range for this site (max 90 kg). Enter an override reason to continue.</span>
+              </div>
+
+              <div class="form-field">
+                <label for="gross">Gross / tare <span class="opt">(optional)</span></label>
+                <div class="unit-row">
+                  <input id="gross" type="text" inputmode="decimal" placeholder="gross">
+                  <input id="tare" type="text" inputmode="decimal" placeholder="tare" aria-label="Tare weight">
+                </div>
+                <span class="hint">Net = gross − tare where both apply; readings and derived value both stored</span>
+              </div>
+
+              <div class="form-field">
+                <label for="method">Measurement source</label>
+                <select id="method">
+                  <option>Manual (entered by hand)</option>
+                  <option>Scale / device — ID captured</option>
+                  <option>Imported (CSV)</option>
+                  <option>API / integration</option>
+                </select>
+                <span class="hint">Manual measurements are labelled <strong>manual</strong> in reports</span>
+              </div>
+
+              <div class="form-field">
+                <label for="device">Device / scale ID <span class="opt">(if used)</span></label>
+                <input id="device" type="text" placeholder="e.g. SCALE-LOT7">
+                <span class="hint">Calibration &amp; maintenance metadata stored with the device</span>
+              </div>
+
+              <div class="form-field">
+                <label for="when">Event time</label>
+                <input id="when" type="datetime-local" value="2026-11-30T14:20">
+                <span class="hint">Stored in UTC, shown in Africa/Johannesburg</span>
+              </div>
+
+              <div class="form-field">
+                <label for="channel">Source channel</label>
+                <select id="channel"><option>Manual — web form</option><option>CSV import</option><option>Approved API</option></select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <header><h2>Step 3 · Evidence and submit</h2></header>
+          <div class="panel-body">
+            <fieldset>
+              <legend>Evidence (optional)</legend>
+              <div class="check-row">
+                <input type="checkbox" id="photo">
+                <label for="photo">Attach photo of the load — materials only, no faces or identity documents.
+                  EXIF metadata is stripped on upload; files are stored privately and scanned.</label>
+              </div>
+              <div class="btn-row" style="margin-top:10px">
+                <button class="btn btn-sm" type="button" data-toast="File picker would open here. Allowed types are allowlisted; size limits enforced.">Choose file</button>
+                <span class="freshness">max 10 MB · jpg/png/pdf</span>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Attribution</legend>
+              <div class="check-row">
+                <input type="checkbox" id="self" checked>
+                <label for="self">I am submitting this event (<strong>N. Dlamini</strong>, site operator).
+                  A different reviewer must verify it — separation of duties.</label>
+              </div>
+            </fieldset>
+
+            <div class="form-field">
+              <label for="notes">Notes <span class="opt">(optional)</span></label>
+              <textarea id="notes" rows="2" placeholder="Free text is never used for structured facts — quantities, quality and reasons have their own fields."></textarea>
+            </div>
+
+            <div class="btn-row" style="margin-top:14px">
+              <button class="btn btn-primary" type="submit">Submit for verification</button>
+              <button class="btn" type="button" data-toast="Draft saved. Drafts are not part of official totals and can be resumed on any device.">Save draft</button>
+              <button class="btn" type="button" data-toast="Discard requires confirmation; nothing is written to official totals.">Discard</button>
+            </div>
+
+            <p class="form-note">Submitting sets status <strong>Submitted</strong> → validation passed,
+              awaiting review. It is <em>not</em> accepted material and <em>not</em> an earned reward.
+              Retries use an idempotency key, so a dropped connection never creates a duplicate.</p>
+          </div>
+        </section>
+      </form>
+
+      <details class="states">
+        <summary>Must-have states — create/edit collection (Appendix A)</summary>
+        <div class="states-body">
+          <table class="data">
+            <thead><tr><th scope="col">State</th><th scope="col">Behaviour</th></tr></thead>
+            <tbody>
+              <tr><td>Validation error</td><td>Field-level, adjacent to input, with corrective guidance (shown above on net weight).</td></tr>
+              <tr><td>Duplicate warning</td><td>Warns with a link to the suspected duplicate; allows override with reason; flags for human review.</td></tr>
+              <tr><td>Offline / dropped network</td><td>Draft persisted locally; submission resumes with the same idempotency key.</td></tr>
+              <tr><td>Saved draft</td><td>Visible in the list as <em>draft</em>, excluded from official totals.</td></tr>
+              <tr><td>Submitted</td><td>Confirmation with event ID, status timeline link, and expected next step.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="page-foot">CRSA Phase 0 wireframe · synthetic data</div>
+    </main>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

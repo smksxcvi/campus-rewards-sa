@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Users and access — Campus Rewards SA</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="users">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+      <div>
+        <div class="crumb">Configuration</div>
+        <h1>Users and access</h1>
+      </div>
+      <div class="spacer"></div>
+      <a class="userchip" href="users.html"><span class="avatar" aria-hidden="true">CA</span> C. Naidoo · Platform admin</a>
+    </header>
+
+    <main class="content" id="main">
+      <p class="page-intro">Invites, roles, tenant/site permissions, MFA status and access review.
+        Individual accounts only — no shared administrator accounts. Deny by default; grants are additive.</p>
+
+      <div class="btn-row" style="margin-bottom:16px">
+        <button class="btn btn-primary" data-toast="Invitation sent with an expiring, single-use link. Expired invitations show a typed error state.">＋ Invite user</button>
+        <button class="btn" data-toast="Access review: periodic confirmation that each user still needs their assigned permissions.">Run access review</button>
+        <span class="status status-warn">2 invitations expire in 24 h</span>
+      </div>
+
+      <section class="panel">
+        <header><h2>Users</h2><div class="spacer"></div><span class="status status-neutral">9 accounts</span></header>
+        <div class="panel-body flush table-wrap">
+          <table class="data">
+            <thead>
+              <tr>
+                <th scope="col">User</th><th scope="col">Role</th><th scope="col">Scope</th>
+                <th scope="col">MFA</th><th scope="col">Status</th><th scope="col">Last sign-in</th><th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>C. Naidoo<br><span class="muted">c.naidoo@crsa.co.za</span></td>
+                <td><span class="status status-info">CRSA platform admin</span></td>
+                <td>Platform-wide</td>
+                <td><span class="status status-ok">Enabled</span></td>
+                <td><span class="status status-ok">Active</span></td>
+                <td class="muted">30 Nov 17:44</td>
+                <td><button class="btn btn-sm" data-toast="Role change requires MFA + an audit reason; self-escalation is blocked.">Change role</button></td>
+              </tr>
+              <tr>
+                <td>S. Okonkwo<br><span class="muted">s.okonkwo@crsa.co.za</span></td>
+                <td><span class="status status-info">Operations officer</span></td>
+                <td>UCT · all sites</td>
+                <td><span class="status status-ok">Enabled</span></td>
+                <td><span class="status status-ok">Active</span></td>
+                <td class="muted">30 Nov 18:01</td>
+                <td><button class="btn btn-sm" data-toast="Role change requires MFA + an audit reason; self-escalation is blocked.">Change role</button></td>
+              </tr>
+              <tr>
+                <td>Prof. J. Molefe<br><span class="muted">j.molefe@uct.ac.za</span></td>
+                <td><span class="status status-neutral">Institution admin</span></td>
+                <td>UCT only</td>
+                <td><span class="status status-warn">Not enrolled</span></td>
+                <td><span class="status status-ok">Active</span></td>
+                <td class="muted">29 Nov 08:12</td>
+                <td><button class="btn btn-sm" data-toast="MFA enrolment is required for this role at next sign-in.">Enforce MFA</button></td>
+              </tr>
+              <tr>
+                <td>N. Dlamini<br><span class="muted">n.dlamini@uct.ac.za</span></td>
+                <td><span class="status status-neutral">Site operator</span></td>
+                <td>UCT-JAM-01</td>
+                <td><span class="status status-ok">Enabled</span></td>
+                <td><span class="status status-ok">Active</span></td>
+                <td class="muted">30 Nov 14:31</td>
+                <td><button class="btn btn-sm" data-toast="Offboarding: sessions revoked immediately, invitation/access records retained for audit.">Deactivate</button></td>
+              </tr>
+              <tr>
+                <td>GreenCycle receiving desk<br><span class="muted">receives@greencycle.co.za</span></td>
+                <td><span class="status status-neutral">Partner receiver</span></td>
+                <td>Transfers addressed to GreenCycle</td>
+                <td><span class="status status-ok">Enabled</span></td>
+                <td><span class="status status-ok">Active</span></td>
+                <td class="muted">30 Nov 16:02</td>
+                <td><button class="btn btn-sm" data-toast="Offboarding: sessions revoked immediately, invitation/access records retained for audit.">Deactivate</button></td>
+              </tr>
+              <tr>
+                <td>Invite pending — brand analyst<br><span class="muted">analyst@sponsor.co.za</span></td>
+                <td><span class="status status-neutral">Brand analyst</span></td>
+                <td>Aggregate reports only</td>
+                <td><span class="status status-neutral">—</span></td>
+                <td><span class="status status-warn">Invited · expires in 18 h</span></td>
+                <td class="muted">never</td>
+                <td><button class="btn btn-sm" data-toast="Invitation resent; the previous link is invalidated.">Resend</button></td>
+              </tr>
+              <tr>
+                <td>Invite expired — contractor<br><span class="muted">temp@contractor.co.za</span></td>
+                <td><span class="status status-neutral">Developer support</span></td>
+                <td>Synthetic environments only</td>
+                <td><span class="status status-neutral">—</span></td>
+                <td><span class="status status-bad">Invitation expired</span></td>
+                <td class="muted">never</td>
+                <td><button class="btn btn-sm" data-toast="New single-use invitation issued; the expired link cannot be redeemed.">Re-invite</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="detail-cols">
+        <section class="panel">
+          <header><h2>Role → scope matrix (summary)</h2></header>
+          <div class="panel-body flush table-wrap">
+            <table class="data">
+              <thead><tr><th scope="col">Role</th><th scope="col">Can</th><th scope="col">Cannot</th></tr></thead>
+              <tbody>
+                <tr><td>CRSA platform admin</td><td>Settings, orgs, sites, catalogue, roles, exports</td><td>— (MFA + reason required)</td></tr>
+                <tr><td>Operations officer</td><td>Verify, adjust, reconcile, exceptions</td><td>Production secrets, security settings</td></tr>
+                <tr><td>Institution admin</td><td>Own institution’s sites, programme data, local users</td><td>Other institutions, participant profiles</td></tr>
+                <tr><td>Site operator</td><td>Create events for assigned sites, own queue</td><td>Approve own high-risk transactions</td></tr>
+                <tr><td>Partner receiver</td><td>Incoming transfers, record receipt</td><td>Unrelated sites, other buyers’ commercial data</td></tr>
+                <tr><td>Brand analyst</td><td>Contracted aggregate reports</td><td>Names, contacts, student IDs, person-level export</td></tr>
+                <tr><td>Auditor</td><td>Time-limited read of a defined scope</td><td>Any create/edit/delete</td></tr>
+                <tr><td>Developer support</td><td>Synthetic data in non-production</td><td>Routine production personal data</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div>
+          <section class="panel">
+            <header><h2>Role escalation prevented</h2></header>
+            <div class="panel-body">
+              <div class="alert alert-bad" style="margin:0">
+                <span class="ico" aria-hidden="true">✕</span>
+                <span><strong>Escalation blocked</strong>You cannot grant yourself the platform-admin
+                role. Role changes require an authorised, MFA-reauthenticated administrator and are
+                recorded with a reason.</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <header><h2>Access review (periodic)</h2></header>
+            <div class="panel-body">
+              <table class="data">
+                <thead><tr><th scope="col">User</th><th scope="col">Grant</th><th scope="col">Reviewer decision</th></tr></thead>
+                <tbody>
+                  <tr><td>K. Adams</td><td>Site operator · UCT-RES-07</td><td>
+                    <div class="row-actions">
+                      <button class="btn btn-sm" data-toast="Grant confirmed for another 90 days.">Keep</button>
+                      <button class="btn btn-sm btn-danger" data-toast="Grant revoked; sessions revoked; audit event written.">Revoke</button>
+                    </div></td></tr>
+                  <tr><td>Temp contractor</td><td>Developer support · staging</td><td>
+                    <div class="row-actions">
+                      <button class="btn btn-sm" data-toast="Grant confirmed for another 90 days.">Keep</button>
+                      <button class="btn btn-sm btn-danger" data-toast="Grant revoked; sessions revoked; audit event written.">Revoke</button>
+                    </div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <details class="states">
+        <summary>Must-have states — users/roles (Appendix A)</summary>
+        <div class="states-body">
+          <table class="data">
+            <thead><tr><th scope="col">State</th><th scope="col">Behaviour</th></tr></thead>
+            <tbody>
+              <tr><td>Expired invite</td><td>Typed state with re-invite action; old link invalid (shown in table).</td></tr>
+              <tr><td>Role escalation prevented</td><td>Server-side denial + explanation (shown beside).</td></tr>
+              <tr><td>User offboarding</td><td>Immediate session revocation; history retained; audit event.</td></tr>
+              <tr><td>MFA status</td><td>Visible per user; enforceable for privileged roles.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="page-foot">CRSA Phase 0 wireframe · synthetic data</div>
+    </main>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
