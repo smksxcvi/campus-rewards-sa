@@ -1,7 +1,11 @@
 # 03 — Entity Relationship Diagram
 
-**Project:** CRSA · **Phase:** 0 · **Source:** Brief §5 (data specification), Appendix B
+**Project:** CRSA · **Phase:** 0 → extended for Phase 1 MVP
+**Source:** Brief §5 (data specification), Appendix B · **extended per** November 2026 brief
+§7 (three ledgers), §8 (chain of custody), §9 (devices/weights), §10 (rewards), §14 (commercial)
 **Status:** Proposed — feeds `04-data-dictionary.md`, `05-data-classification.md`, `06-data-flow-diagrams.md`
+**Deltas:** §2a (three ledgers), §2b (chain-of-custody stages) — full change list in
+[`14-brief-delta-and-plan.md`](14-brief-delta-and-plan.md)
 
 ## 1. Design rules
 
@@ -65,6 +69,39 @@ erDiagram
     PARTICIPANT_PROFILE ||--o{ REWARD_LEDGER_ENTRY : "credited"
     REWARD_RULE_VERSION ||--o{ REWARD_LEDGER_ENTRY : "governs"
     ORGANISATION ||--o{ REWARD_LEDGER_ENTRY : "funds"
+
+    SITE ||--o{ COLLECTION_ROUND : "deposits received at"
+    COLLECTION_ROUND ||--o{ COLLECTION_EVENT : "contains"
+    COLLECTION_ROUND ||--o{ MATERIAL_BATCH : "consolidated into"
+    MATERIAL_BATCH ||--o{ SORTING_GRADING : "graded by"
+    MATERIAL_BATCH ||--o{ INVENTORY_MOVEMENT : "moves via"
+    MATERIAL_BATCH ||--o{ TRANSFER_LINE : "dispatched as"
+    TRANSFER ||--o{ RECOVERY_CONFIRMATION : "outcome confirmed by"
+    DEVICE ||--o{ COLLECTION_EVENT : "recorded by"
+    DEVICE ||--o{ WEIGHT_RECORD : "produced"
+    COLLECTION_EVENT ||--o{ WEIGHT_RECORD : "measured by"
+    MATERIAL_BATCH ||--o{ WEIGHT_RECORD : "measured by"
+    TRANSFER ||--o{ WEIGHT_RECORD : "measured by"
+    RECEIPT_CONFIRMATION ||--o{ WEIGHT_RECORD : "measured by"
+
+    PARTICIPANT_PROFILE ||--o{ REWARD_CATALOGUE : "browses"
+    REWARD_CATALOGUE ||--o{ REDEMPTION : "redeemed as"
+    REWARD_LEDGER_ENTRY ||--o{ REDEMPTION : "funded by"
+    ORGANISATION ||--o{ REWARD_CATALOGUE : "sponsors"
+
+    ORGANISATION ||--o{ CUSTOMER_ACCOUNT : "is CRSA customer"
+    CUSTOMER_ACCOUNT ||--o{ CONTRACT : "governed by"
+    CONTRACT ||--o{ SUBSCRIPTION : "covers"
+    CONTRACT ||--o{ INVOICE : "bills under"
+    SUBSCRIPTION ||--o{ INVOICE : "bills for"
+    INVOICE ||--o{ PAYMENT : "settled by"
+    ORGANISATION ||--o{ FUNDING_COMMITMENT : "commits funds (PRO/brand)"
+    FUNDING_COMMITMENT ||--o{ PROGRAMME : "funds"
+    FUNDING_COMMITMENT ||--o{ BUDGET_ALLOCATION : "allocates"
+    BUDGET_ALLOCATION ||--o{ EXPENDITURE : "spent via"
+    ORGANISATION ||--o{ SPONSORSHIP : "sponsors"
+    SPONSORSHIP ||--o{ CAMPAIGN : "funds"
+    CAMPAIGN ||--o{ REWARD_CATALOGUE : "sponsors rewards"
 
     ORGANISATION {
         uuid id PK
@@ -143,6 +180,7 @@ erDiagram
         uuid id PK
         uuid org_id FK "tenant boundary"
         uuid site_id FK
+        uuid collection_round_id FK "nullable, operator collection"
         uuid programme_id FK
         uuid material_version_id FK
         timestamptz occurred_at "when activity happened"
@@ -236,6 +274,7 @@ erDiagram
         uuid id PK
         uuid transfer_id FK
         uuid collection_event_id FK "chain of custody"
+        uuid batch_id FK "nullable, new-brief §8"
         uuid material_version_id FK
         numeric declared_quantity
         string unit
@@ -413,11 +452,304 @@ erDiagram
         uuid reversal_of_id FK "self-ref"
         string reason "nullable"
     }
+    COLLECTION_ROUND {
+        uuid id PK
+        uuid org_id FK "tenant boundary"
+        uuid site_id FK
+        timestamptz occurred_at
+        uuid collected_by FK "operator ref"
+        numeric recorded_weight "operator-recorded"
+        string weight_unit
+        string source_channel "manual|csv|api"
+        string status "recorded|consolidated|cancelled"
+        string idempotency_key "unique where not null"
+        timestamptz created_at
+    }
+    MATERIAL_BATCH {
+        uuid id PK
+        uuid org_id FK "tenant boundary"
+        uuid site_id FK
+        string batch_code "unique per org"
+        uuid material_version_id FK
+        numeric initial_weight
+        string weight_unit
+        string status "open|sorted|consolidated|dispatched|closed"
+        timestamptz created_at
+        uuid created_by FK
+    }
+    SORTING_GRADING {
+        uuid id PK
+        uuid batch_id FK
+        uuid org_id FK
+        timestamptz performed_at
+        uuid performed_by FK
+        numeric accepted_amount
+        numeric rejected_amount
+        string weight_unit
+        string quality_grade "controlled enum"
+        string contamination_category "nullable"
+        numeric contamination_pct "nullable"
+        string reason_code "for rejections"
+        uuid evidence_id FK "nullable"
+        string note "no PII"
+    }
+    INVENTORY_MOVEMENT {
+        uuid id PK
+        uuid org_id FK "tenant boundary"
+        uuid site_id FK
+        uuid batch_id FK "nullable"
+        string movement_type "in|out|adjustment|write_off"
+        numeric quantity
+        string weight_unit
+        string reason_code
+        uuid actor_id FK
+        timestamptz occurred_at
+        uuid reference_id "round/transfer/batch ref"
+    }
+    RECOVERY_CONFIRMATION {
+        uuid id PK
+        uuid transfer_id FK
+        uuid org_id FK "confirming partner org"
+        string outcome "accepted|processed|recycled|rejected|unknown"
+        numeric confirmed_amount "nullable if unknown"
+        string weight_unit
+        string proof_reference "weighbridge/receiving doc"
+        uuid confirmed_by FK
+        timestamptz confirmed_at
+        string note "evidence-based, no assumption"
+    }
+    DEVICE {
+        uuid id PK
+        uuid org_id FK
+        string device_code "unique, external ref prefix"
+        string device_type "rvm|scale|manual_terminal|other"
+        string supplier_name
+        string integration_mode "manual_import|csv|api|webhook"
+        string status "active|disabled|retired"
+        date registered_at
+        string external_reference_root "unique device txn refs"
+    }
+    WEIGHT_RECORD {
+        uuid id PK
+        uuid org_id FK
+        string subject_type "collection_event|batch|transfer|receipt"
+        uuid subject_id FK
+        string measurement_source "device|operator|estimated|reconciled"
+        numeric gross_weight "nullable"
+        numeric tare_weight "nullable"
+        numeric net_weight "nullable"
+        string weight_unit
+        string external_reference "unique per device source"
+        uuid device_id FK "nullable"
+        uuid recorded_by FK "nullable for device"
+        timestamptz measured_at
+        string verification_status "pending|verified|superseded"
+        uuid superseded_by_id FK "self-ref for reconciled"
+    }
+    REWARD_CATALOGUE {
+        uuid id PK
+        uuid org_id FK "sponsoring org, null = CRSA-funded"
+        string reward_code "unique per version"
+        int version
+        string title
+        string description
+        string reward_type "practical|experiential|partner_funded"
+        int points_cost "NOT a rand value"
+        int stock_quantity
+        int redemption_limit_per_participant "nullable"
+        date valid_from
+        date valid_to
+        string status "draft|active|retired"
+    }
+    REDEMPTION {
+        uuid id PK
+        uuid org_id FK
+        uuid participant_ref FK
+        uuid reward_catalogue_id FK
+        uuid ledger_entry_id FK "points debited (append-only)"
+        int points_spent
+        string status "requested|fulfilled|cancelled|expired"
+        uuid fulfilled_by FK "nullable"
+        timestamptz requested_at
+        timestamptz fulfilled_at
+        string fulfilment_note "no PII"
+    }
+    CUSTOMER_ACCOUNT {
+        uuid id PK
+        uuid institution_org_id FK "the university as org"
+        uuid crsa_owner_id FK "CRSA account manager"
+        string account_status "prospect|onboarding|active|suspended|churned"
+        date onboarded_at
+        string implementation_ref "one-off onboarding fee ref"
+        timestamptz created_at
+    }
+    CONTRACT {
+        uuid id PK
+        uuid customer_account_id FK
+        uuid org_id FK "CRSA counterparty scope"
+        string contract_type "onboarding|subscription|service|programme"
+        string contract_ref "unique"
+        numeric contract_value
+        string currency "ZAR"
+        date valid_from
+        date valid_to
+        string status "draft|active|expired|terminated"
+        string[] service_entitlements "jsonb list"
+        string document_object_key "private bucket"
+        uuid approved_by FK
+        timestamptz created_at
+    }
+    SUBSCRIPTION {
+        uuid id PK
+        uuid contract_id FK
+        uuid customer_account_id FK
+        string plan_tier "controlled enum"
+        int campus_count
+        string billing_cycle "monthly|annual"
+        numeric recurring_amount
+        string currency
+        date current_period_from
+        date current_period_to
+        date renewal_date
+        string status "active|past_due|cancelled"
+        uuid site_scope[] "covered campuses"
+    }
+    INVOICE {
+        uuid id PK
+        uuid contract_id FK "nullable"
+        uuid subscription_id FK "nullable"
+        uuid customer_account_id FK
+        string invoice_number "unique"
+        numeric amount
+        string currency
+        date issued_at
+        date due_at
+        string status "draft|issued|paid|partially_paid|overdue|void"
+        numeric amount_paid "default 0"
+        string document_object_key
+    }
+    PAYMENT {
+        uuid id PK
+        uuid invoice_id FK
+        numeric amount
+        string currency
+        string method "bank_transfer|card|other"
+        timestamptz received_at
+        string reference "bank ref, no PII"
+        uuid recorded_by FK
+    }
+    FUNDING_COMMITMENT {
+        uuid id PK
+        uuid funder_org_id FK "PRO or brand"
+        uuid programme_id FK "nullable if unassigned"
+        string commitment_ref "unique"
+        numeric committed_amount
+        string currency
+        string restriction "restricted_programme|restricted_rewards|unrestricted"
+        string status "pledged|allocated|partially_spent|spent|released"
+        date committed_at
+        date valid_to
+        string agreement_object_key
+    }
+    BUDGET_ALLOCATION {
+        uuid id PK
+        uuid funding_commitment_id FK
+        uuid org_id FK "CRSA scope"
+        string allocation_type "programme|reward_catalogue|campaign|operations"
+        uuid target_ref_id "programme/campaign/catalogue id"
+        numeric allocated_amount
+        string currency
+        string status "allocated|frozen|spent|released"
+        timestamptz allocated_at
+        uuid approved_by FK
+    }
+    EXPENDITURE {
+        uuid id PK
+        uuid budget_allocation_id FK
+        uuid org_id FK
+        numeric amount
+        string currency
+        string category "controlled enum"
+        date spent_at
+        string description "no PII"
+        string evidence_object_key "invoice/receipt"
+        uuid recorded_by FK
+        uuid invoice_id FK "nullable, commercial income side"
+    }
+    SPONSORSHIP {
+        uuid id PK
+        uuid sponsor_org_id FK
+        string sponsorship_ref "unique"
+        string sponsorship_type "rewards|campaign|collection_drive|activation"
+        numeric agreed_amount
+        string currency
+        date valid_from
+        date valid_to
+        string[] agreed_recognition "deliverables"
+        string status "proposed|active|completed|cancelled"
+        string agreement_object_key
+    }
+    CAMPAIGN {
+        uuid id PK
+        uuid org_id FK "CRSA scope"
+        uuid sponsorship_id FK "nullable if CRSA-funded"
+        string campaign_code "unique"
+        string name
+        string objective
+        date starts_at
+        date ends_at
+        uuid site_scope[] "participating campuses"
+        numeric budget_amount "nullable"
+        string currency
+        string status "draft|active|completed|cancelled"
+        timestamptz created_at
+    }
 ```
 
-> **Phase note:** `PARTICIPANT_PROFILE`, `REWARD_RULE_VERSION` and `REWARD_LEDGER_ENTRY`
-> are **Phase 2** and are shown dashed-in-scope here only so Phase 1 does not paint the
-> data model into a corner. Phase 1 creates no participant personal data.
+> **Phase note (updated for the November 2026 brief):**
+> - `PARTICIPANT_PROFILE`, `REWARD_RULE_VERSION`, `REWARD_LEDGER_ENTRY`,
+>   `REWARD_CATALOGUE`, `REDEMPTION` are **Phase 1** (new brief §15: student portal, points
+>   ledger, reward catalogue and redemption). Phase 1 creates participant personal data only
+>   when the student portal goes live — privacy gates in `docs/legal/` apply first.
+> - `CUSTOMER_ACCOUNT` … `CAMPAIGN` (commercial/funding ledger) are **Phase 1 data
+>   structures** (new brief §15: "core commercial records for university customers",
+>   "PRO programme and sponsorship data structures"); the full PRO/brand **portals** are
+>   Phase 2.
+> - `COLLECTION_ROUND`, `MATERIAL_BATCH`, `SORTING_GRADING`, `INVENTORY_MOVEMENT`,
+>   `RECOVERY_CONFIRMATION`, `DEVICE`, `WEIGHT_RECORD` are **Phase 1** (new brief §2.2/§8/§9
+>   chain of custody and measurement-source rules).
+
+## 2a. Three ledgers (new brief §7.1 — architectural rule)
+
+| Ledger | Entities | Rule |
+|---|---|---|
+| **A. Physical material** | `collection_round`, `collection_event`, `event_quantity`, `weight_record`, `material_batch`, `sorting_grading`, `inventory_movement`, `transfer`, `transfer_line`, `receipt_confirmation`, `recovery_confirmation`, `reconciliation_exception` | Quantities only; every stage recorded separately; never merged with money |
+| **B. Student rewards** | `participant_profile`, `reward_rule_version`, `reward_ledger_entry` (append-only), `reward_catalogue`, `redemption` | Points traceable to the verified transaction that earned them; points have **no rand value**; never implies revenue |
+| **C. Financial & funding** | `customer_account`, `contract`, `subscription`, `invoice`, `payment`, `funding_commitment`, `budget_allocation`, `expenditure`, `sponsorship`, `campaign` | Distinguishes commercial income vs **restricted** programme/reward funding; committed ≠ allocated ≠ spent ≠ remaining |
+
+**Connection, never merge:** ledgers reference each other only by id
+(`reward_ledger_entry.source_event_id` → material ledger;
+`reward_ledger_entry.funding_source_ref` / `expenditure.invoice_id` → financial ledger).
+A redemption never creates an invoice; an invoice never creates kilograms; funding
+attribution (e.g. 60% PRO / 40% brand) is a **labelled allocation of the same physical
+kg** — physical material is counted once (new brief §8).
+
+## 2b. Chain-of-custody stages (new brief §2.2)
+
+Status/enum vocabulary the implementation must distinguish (never collapse):
+
+```
+deposited → verified → collected (operator round) → sorted_and_accepted
+→ consolidated (batch) → dispatched (transfer) → received_by_partner
+→ accepted_by_partner → confirmed_recycled_or_recovered
+```
+
+Each stage has its **own record, weight and evidence** (`weight_record` per subject, with
+`measurement_source` ∈ device | operator | estimated | reconciled). Reports label the stage
+they measure; **"recycled" is only reported from `recovery_confirmation.outcome`, never
+inferred from deposit or collection.** Missing downstream data renders as **unknown, not
+zero**. Device imports carry a unique `external_reference` per transaction so re-imports
+deduplicate and RVM suppliers can be swapped without losing history (new brief §9).
 
 ## 3. Entity notes (what the diagram alone doesn't say)
 
@@ -425,7 +757,13 @@ erDiagram
 - `org_id` appears on: `site`, `programme`, `user_account`, `org_scope_grant`,
   `collection_event`, `event_quantity`, `evidence_attachment`, `transfer`,
   `reconciliation_exception`, `report_generation`, `report_export`, `audit_event`,
-  `privacy_request`, `consent_record`, `reward_ledger_entry`.
+  `privacy_request`, `consent_record`, `reward_ledger_entry`,
+  **plus the new-brief tables:** `collection_round`, `material_batch`,
+  `sorting_grading`, `inventory_movement`, `recovery_confirmation`, `device`,
+  `weight_record`, `reward_catalogue`, `redemption`, `contract`, `budget_allocation`,
+  `expenditure`, `campaign` (and the customer/commercial tables via their
+  `customer_account` / `contract` chain — commercial reads are scoped to the CRSA
+  counterparty scope plus the customer's own view).
 - `transfer` carries **both** `org_id` (sender) and `receiver_org_id` — a receiver sees
   the transfer because it is addressed to them, not because of an org join; sender
   commercial fields are hidden from receivers and vice versa (§6.3 data boundary).
@@ -443,15 +781,22 @@ erDiagram
 - High-risk corrections require a **different approver** than the actor where separation
   of duties is configured (submitter ≠ verifier rule, §3.1 permission rules).
 
-### 3.3 Chain of custody (submitted → accepted → transferred → confirmed)
-Four distinct quantities, four distinct sources of truth:
-1. `event_quantity.submitted_quantity` — set at submission.
+### 3.3 Chain of custody (deposited → verified → collected → sorted → batched → dispatched → received → accepted → confirmed)
+Nine stages, nine separate records (new brief §2.2 — see §2b above). The core distinct
+quantities:
+1. `event_quantity.submitted_quantity` — set at submission (deposit).
 2. `event_quantity.accepted_quantity` / `rejected_quantity` — set by verification.
-3. `transfer_line.declared_quantity` — set at dispatch.
-4. `receipt_confirmation.received_weight` / `accepted_amount` — set by the receiver.
+3. `collection_round.recorded_weight` — operator's collection from the point.
+4. `sorting_grading` accepted/rejected — sorting & grading outcome per batch.
+5. `transfer_line.declared_quantity` — set at dispatch.
+6. `receipt_confirmation.received_weight` / `accepted_amount` — set by the receiver.
+7. `recovery_confirmation.confirmed_amount` / `outcome` — downstream recycling/recovery.
 
-`reconciliation_exception` computes `declared − received` (unit-normalised) and drives
-the exception queue. Reports must show these separately and render missing receiver data
+`reconciliation_exception` computes stage-to-stage deltas (unit-normalised) and drives
+the exception queue. Every comparison the new brief names (deposit↔collection,
+collection↔dispatch, dispatch↔received, recorded↔rejected/contaminated/unaccounted) is a
+saved variance with optional reason + evidence + authorised adjustment — original rows are
+never overwritten. Reports must show these separately and render missing receiver data
 as **unknown**, never as zero (§6.1).
 
 ### 3.4 Immutability boundaries
@@ -460,6 +805,8 @@ as **unknown**, never as zero (§6.1).
 | `audit_event`, `event_status_history`, `event_correction`, `reward_ledger_entry` | **Insert-only** — no UPDATE/DELETE grants at all (DB role permission, not just convention) |
 | `collection_event`, `event_quantity` | Mutable only through controlled service methods that write history rows |
 | `material_version`, `impact_factor_version`, `report_definition`, `reward_rule_version` | New version on change; old rows stay valid-dated, never edited in place |
+| `weight_record` | Append-only: a reconciled weight is a **new** row with `measurement_source = reconciled` superseding the prior row (`superseded_by_id`); originals stay |
+| `reward_ledger_entry`, `expenditure`, `payment`, `invoice` (status history) | Insert-only for amounts; status transitions written to history/audit — money movement is never silently edited |
 | `user_account.contact_details` | Editable; changes write an audit event |
 
 ### 3.5 Key indexes (tenant isolation + hot paths)
@@ -467,12 +814,21 @@ as **unknown**, never as zero (§6.1).
 collection_event (org_id, occurred_at DESC)          -- list/scope queries
 collection_event (org_id, status)                    -- review queue
 collection_event (idempotency_key) UNIQUE WHERE NOT NULL
+collection_round (org_id, site_id, occurred_at DESC)
+material_batch (org_id, batch_code) UNIQUE
+weight_record (subject_type, subject_id)             -- per-subject history
+weight_record (external_reference) UNIQUE WHERE NOT NULL   -- device dedup
 transfer (org_id, status, dispatched_at)             -- sender views
 transfer (receiver_org_id, status)                   -- receiver inbox
 audit_event (org_id, occurred_at DESC)               -- scoped audit search
 audit_event (object_type, object_id)                 -- record history
 evidence_attachment (event_id) / (transfer_id)
 report_export (org_id, requested_at DESC)
+reward_ledger_entry (participant_ref, occurred_at DESC)
+redemption (org_id, status)
+invoice (customer_account_id, status) / (invoice_number) UNIQUE
+funding_commitment (funder_org_id, status)
+budget_allocation (funding_commitment_id)
 ```
 Cross-tenant lookups by primary key (`WHERE id = $1`) **must** still filter on
 `org_id` — the "change the UUID in the URL" attack from the §13 acceptance criteria.

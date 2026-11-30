@@ -19,10 +19,11 @@ this machine; none contains a working product:
 
 | # | Artifact | What it actually is | Verdict |
 |---|---|---|---|
-| 1 | `Desktop\campus-rewards-sa` | GitHub repository stub: a marketing README + 2 issue templates. **No `src/`, no `package.json`, no code, not even a local git clone.** | Retain assets, rewrite README; no code to reuse |
-| 2 | `Campus Rewards\` (Flutter) | 5-file Flutter/Firebase demo: email login, a dashboard, a QR scanner that adds a **flat +10 points** counter in Firestore | **Demo/prototype grade** — archive, do not build on |
-| 3 | `CRSA\` (this repo) | Phase 0 documentation set + static HTML wireframe prototype, 1 commit, no remote | The real asset — extend with MVP code |
-| — | `C:\.git` (drive root) | Accidental git repository initialised at `C:\` with `worktree = C:/` | **Hygiene/security issue — remove (founder-approved)** |
+| 1 | **GitHub `smksxcvi/campus-rewards-sa`** (repository of record) | `main`: README-only lineage (4 commits). **`feat/mvp-foundation` (PR #9): Next.js 14 + Firebase scaffold** — `package.json`, strict `tsconfig`, `.env.example`, `.gitignore`, `types/domain.ts` (10 domain types), `data/mock-rvm-transactions.json` (2 synthetic UP-tagged records), `docs/architecture.md` (RVM-primary flow) | **Preserved as-is** (branch + PR untouched); useful pieces mined during Priority 2 scaffold — see §12.1a |
+| 2 | `Desktop\campus-rewards-sa` (local copy) | Stale snapshot of `main`'s README + issue templates — **no code, not a git clone** | Superseded by the GitHub repo; archive/delete at founder's discretion |
+| 3 | `Campus Rewards\` (Flutter) | 5-file Flutter/Firebase demo: email login, a dashboard, a QR scanner that adds a **flat +10 points** counter in Firestore | **Demo/prototype grade** — archive, do not build on |
+| 4 | `CRSA\` (this repo) | Phase 0 documentation set + static HTML wireframe prototype — **history now merged with GitHub `main`** | The real asset — extend with MVP code |
+| — | `C:\.git` (drive root) | Accidental git repository initialised at `C:\` with `worktree = C:/` | ✅ **Removed** (empty, founder-approved, 2026-11-30) |
 
 The declared stack in the transferred README (Next.js + Firebase + Resend + Maps + PostHog +
 Sentry + PayFast) exists **only as prose**. None of those integrations is present in any code.
@@ -30,34 +31,65 @@ The Flutter demo's actual dependencies are `firebase_core`, `firebase_auth`,
 `cloud_firestore`, `mobile_scanner` — nothing else.
 
 **Recommendation (§12): keep the approved TypeScript monorepo (NestJS + React + PostgreSQL +
-Drizzle, ADR-2) and GCP hosting (ADR-9).** The audit found no existing code whose preservation
-would justify the two conflicting alternatives (continuing on Firebase, or extending Flutter):
-the existing work is a scaffold, and Firebase as system of record conflicts directly with the
-new brief's data-ownership requirement (§2.1) and three-ledger model (§7.1). Preserve the
-*ideas and flows*, archive the code, and record the founder's decision on the Firebase project.
+Drizzle, ADR-2) and GCP hosting (ADR-9).** The audit found no existing *application* whose
+preservation would justify the two conflicting alternatives (continuing on Firebase, or
+extending Flutter): the existing work is a **scaffold** — a Next.js package manifest, ten
+domain type definitions, two mock records and an RVM-centric architecture note. It is
+genuinely useful as a starting reference (and is preserved untouched on its branch), but it
+contains no running application, no tests, no data model with integrity, and its
+Firestore-as-system-of-record direction conflicts with the new brief's data-ownership
+requirement (§2.1) and three-ledger model (§7.1). Preserve the *ideas and flows*, keep the
+branch, and record the founder's decision on the Firebase project.
 
 ---
 
 ## 1. Existing frontend structure and implemented pages
 
-### 1.1 `Desktop\campus-rewards-sa` (the "transferred repository")
+### 1.1 GitHub repository `smksxcvi/campus-rewards-sa` (repository of record)
+
+Verified live during the audit (fetched, read-only inspection of both branches):
 
 ```
-campus-rewards-sa/
-├── README.md                      # 172-line marketing/planning README (detailed below)
-└── .github/ISSUE_TEMPLATE/
-    ├── bug_report.md              # usable template, CRSA-labelled
-    └── feature_request.md         # usable template, CRSA-labelled
+main (4 commits)                      feat/mvp-foundation (PR #9, 9 commits)
+├── README.md  ← RVM-based MVP        ├── README.md (same as main)
+│   rewrite + ecosystem positioning   ├── package.json   Next 14 / React 18 / Firebase 10
+│   (archived to                     ├── tsconfig.json  strict mode
+│   docs/archive/github-main-readme   ├── next-env.d.ts
+│   .md in this repo)                 ├── .env.example   Firebase placeholders + note:
+│                                     │                    "RVM integration values will be
+│                                     │                    be added when a supplier is chosen"
+│                                     ├── .gitignore     node/next/env hygiene (good)
+│                                     ├── types/domain.ts  77 lines, 10 types: UserRole,
+│                                     │                    MaterialType, TransactionStatus,
+│                                     │                    Student, University, Campus, RVM,
+│                                     │                    MaterialStream, RVMTransaction,
+│                                     │                    RewardTransaction
+│                                     ├── data/mock-rvm-transactions.json  2 synthetic
+│                                     │                    records (RVM-DEMO-UP-001)
+│                                     └── docs/architecture.md  RVM-primary flow +
+│                                         adapter-layer principle + security principle
 ```
 
-- **Not a git repository locally** (no `.git`) — it is a download/copy of the GitHub repo's
-  current contents, which contain no source code.
-- README's "Project Structure" section claims `src/`, `public/`, `package.json` — **these do
-  not exist** (documented-as-built gap; §19: "Do not claim that a feature is functional until
-  it has been implemented and tested").
-- README claims stack: Next.js, React, Tailwind, shadcn/ui + Firebase suite + Resend +
-  Google Maps + PostHog + Sentry + PayFast. **Zero of these appear in any code.**
-- README roadmap items are all unchecked (`[ ]`), i.e. self-described as not started.
+- **No `src/`, no components, no pages, no tests** — the Next.js scaffold never grew an
+  application (no `app/` or `pages/` directory exists).
+- `docs/architecture.md` on the branch is **RVM-primary**: "The RVM is the primary physical
+  verification layer… CRSA should not require students to manually report recycling as the
+  normal path." The new brief (§15 Phase 1) is the opposite: **manual intake first, do not
+  wait for RVM**, and RVM data is *imported* — never the master record. Its **adapter-layer
+  integration principle is correct and retained**; its flow must be re-sequenced.
+- Domain types are a reasonable sketch but have **no tenancy (`org_id`), no weight chain,
+  no audit model** — superseded by [`03-erd.md`](03-erd.md) (kept as cross-reference).
+- Mock data is properly labelled synthetic (`RVM-DEMO-*`) — reusable as a fixture seed.
+- **Disposition: `feat/mvp-foundation` and PR #9 left untouched on GitHub** (preserved,
+  zero risk). Integration decision recorded in §12.1a.
+
+**Desktop copy (`Desktop\campus-rewards-sa`):** a stale, non-git snapshot of `main`'s
+README + the two issue templates (`bug_report.md`, `feature_request.md` — both usable,
+CRSA-labelled, **retained**). Its README claims a full stack (Next.js, Tailwind, shadcn,
+Resend, Maps, PostHog, Sentry, PayFast) and an 8-step journey; roadmap items are all
+unchecked (`[ ]`) — self-described as not started, and superseded by the archived
+[`archive/github-main-readme.md`](archive/github-main-readme.md). The folder is not a clone
+and is safe to delete or archive at the founder's discretion.
 
 ### 1.2 `Campus Rewards\` (Flutter demo) — every source file
 
@@ -169,13 +201,15 @@ code style is clean; it is the *scope* that is demo-grade.
 **Actual `pubspec.yaml` dependencies:** `firebase_core`, `firebase_auth`, `cloud_firestore`,
 `mobile_scanner` + Flutter SDK. No API keys beyond Firebase's client config (see §8).
 
-**Connected services inventory (as far as verifiable from this machine):**
-1. **Firebase project `campus-rewards-sa`** — live, holds the demo data. *Billing tier,
-   auth providers enabled, and security-rules state: founder must verify in console.*
-2. **GitHub repository `campus-rewards-sa`** — referenced as transferred to SMKSXCVI;
-   contents match the Desktop stub (README + issue templates). **No remote configured in this
-   working copy** (see §12 R-02 reconciliation).
-3. No other third-party services found anywhere (no `.env`, no config files, no keys).
+**Connected services inventory (verified during this audit):**
+1. **GitHub repository `smksxcvi/campus-rewards-sa`** — ✅ accessible; branches `main`
+   (README lineage) and `feat/mvp-foundation` (scaffold, PR #9). **Now the configured
+   `origin` of this working copy; history unified** (see §12.4). No other remotes.
+2. **Firebase project `campus-rewards-sa`** — live, holds the Flutter demo data. *Billing
+   tier, auth providers enabled, and security-rules state: founder must verify in console
+   (finding S-1). Founder decision: keep as labelled sandbox.*
+3. No other third-party services found anywhere (no `.env`, no config files, no keys;
+   Resend/PostHog/Sentry/PayFast/Maps claimed in READMEs but present in no code).
 
 ---
 
@@ -184,12 +218,18 @@ code style is clean; it is the *scope* that is demo-grade.
 Complete and current schema of everything that exists:
 
 ```
-Cloud Firestore (project campus-rewards-sa)
+Cloud Firestore (project campus-rewards-sa)          ← Flutter demo
 └── users/{uid}
       ├── email: string              # personal information — no consent record, no privacy notice linkage
       ├── points: number             # mutable counter (client-writable if rules permit)
       └── last_scanned_bin: string   # last QR payload, overwritten each scan
 ```
+
+Plus, on `feat/mvp-foundation` (code, not a database): `types/domain.ts` defines
+`Student`, `University`, `Campus`, `RVM`, `MaterialStream`, `RVMTransaction`,
+`RewardTransaction` and three enums — **TypeScript interfaces with no persistence, no
+tenancy, no constraints**. Superseded as a design by [`03-erd.md`](03-erd.md); retained as
+a cross-reference during scaffold integration.
 
 - **No** materials, transactions, weights, evidence, orgs, sites, batches, transfers,
   rewards-ledger, commercial, or audit structures.
@@ -223,6 +263,8 @@ Cloud Firestore (project campus-rewards-sa)
 
 | Feature / component | Classification | Retain / improve / replace |
 |---|---|---|
+| GitHub `feat/mvp-foundation` scaffold (Next.js config, types, mock data, architecture note) | **Partially implemented** (config + types only; no app, no tests) | **Preserve branch untouched**; mine useful pieces (mock fixtures, adapter principle, `.gitignore`/`.env.example` discipline) into the monorepo — §12.1a |
+| RVM-primary flow in feat `docs/architecture.md` | **Requires redesign** | Re-sequence per new brief §15 (manual first, RVM later as importer); keep the adapter-layer principle |
 | Email/password sign-in (Flutter) | **Partially implemented** | Replace (ADR-3 auth) — reuse flow concept only |
 | QR scan → record | **Static/demonstrational** | Replace (scan-as-intake-intent is a good idea; flat +10 logic is not) |
 | Points counter | **Requires redesign** | Replace with append-only points ledger (§7.1B) |
@@ -251,7 +293,7 @@ static/demo: 3 · not implemented: 10+ · requires redesign: 3 · broken: 1.
 | Item | State | Cost |
 |---|---|---|
 | Firebase project `campus-rewards-sa` | Exists; **billing tier unknown (founder to check Spark vs Blaze)** | $0 on Spark; usage-based on Blaze |
-| GitHub repo `campus-rewards-sa` | Exists, transferred to SMKSXCVI; contents = README + issue templates | Free tier presumed (verify) |
+| GitHub repo `smksxcvi/campus-rewards-sa` | ✅ repository of record; `main` (docs) + `feat/mvp-foundation` (scaffold, PR #9); now the remote of this working copy | Free tier presumed (verify) |
 | Flutter demo hosting | **None** (no Firebase Hosting config, no deployment) | $0 |
 | Public website | **None found**; web search unavailable at audit time — *if a site exists on an external builder (Wix etc.), founder must provide the URL and its monthly cost* | Unknown |
 | Proposed production (ADR-9 Option B) | Cloud Run + Cloud SQL, `africa-south1` | ≈ US$13–19/month — **founder approval required before any billing** |
@@ -288,21 +330,30 @@ No paid services are active in any code. Nothing has been provisioned by this pr
 ## 12. Recommendations before major architectural changes (brief §3 closing requirement)
 
 1. **Proceed on the approved stack (ADR-2: NestJS + React + PostgreSQL + Drizzle monorepo;
-   ADR-9: GCP).** The audit found no substantial existing code to preserve; the Flutter/Firebase
-   demo cannot satisfy §2.1 (data independence from any single supplier — a Firebase-only
-   backend makes Google the system-of-record operator) or §7.1 (three separate ledgers).
-   Re-auditing the stack question against actual code is complete: **the answer is unchanged,
-   now with evidence.**
-2. **Verify the Firebase console immediately (founder-only):** security rules (test-mode?),
+   ADR-9: GCP).** The audit found no substantial existing *application* to preserve; neither
+   the Flutter/Firebase demo nor the Next.js scaffold can satisfy §2.1 (data independence
+   from any single supplier — a Firebase-only system of record makes Google the
+   system-of-record operator) or §7.1 (three separate ledgers). Re-auditing the stack
+   question against actual code is complete: **the answer is unchanged, now with evidence.**
+   1. **a. `feat/mvp-foundation` integration (recommendation):** leave the branch and PR #9
+       open and untouched until the Priority 2 scaffold exists; then cherry-pick the
+       useful, conflict-free pieces — `data/mock-rvm-transactions.json` → synthetic test
+       fixtures, the **adapter-layer integration principle** → `system-architecture.md` §6,
+       `.gitignore`/`.env.example` discipline → already matched. Close PR #9 with a
+       comment pointing at the integrated equivalents (or merge it first if the founder
+       prefers the history visible on `main`). *No branch is deleted either way.*
+2. **Verify the Firebase console (founder-only):** security rules (test-mode?),
    auth providers, billing tier, list of users. If test-mode rules are live, treat existing
    Firestore data as potentially exposed (it contains only demo emails/points — low impact,
    but the finding must be closed).
-3. **Decide the Firebase project's fate:** keep as labelled prototype sandbox, or decommission
-   after the MVP is up (no action taken either way — documented in ADR-9 §8).
-4. **Repository reconciliation (no duplicates):** ✅ *founder decision 2026-11* — this working
-   repository's `origin` now points at the transferred GitHub `campus-rewards-sa` repository;
-   push + branch protection steps are the founder's, documented in
-   [`handover-and-repository.md`](handover-and-repository.md). One repository only.
+3. **Firebase project fate:** ✅ *decided — keep as labelled prototype sandbox*
+   (ADR-9 §8); console check in item 2 still outstanding.
+4. **Repository reconciliation (no duplicates):** ✅ *founder decision 2026-11* — `origin`
+   points at `smksxcvi/campus-rewards-sa`; **history unified with `origin/main`** (merge
+   `fd3be47`, this repo's README kept as the index, theirs archived at
+   `docs/archive/github-main-readme.md`); local branch renamed `master` → `main`.
+   Branch protection + PR workflow: [`handover-and-repository.md`](handover-and-repository.md).
+   One repository only.
 5. **Remove `C:\.git`** with the stated reason (hygiene; prevents accidental whole-drive
    commits). ✅ *done 2026-11-30 with founder approval, after verifying it was empty.*
 6. **Adopt the scope deltas** in [`14-brief-delta-and-plan.md`](14-brief-delta-and-plan.md)
