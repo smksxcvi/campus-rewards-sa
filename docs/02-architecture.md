@@ -2,11 +2,22 @@
 
 **Project:** Campus Rewards SA (CRSA) · **Phase:** 0
 **Source:** Brief §8 (technical architecture and ownership), §9 (security), §11 (integrations), §12 (non-functional)
-**Status:** Proposed — CRSA approval required before committing to a vendor-specific design
+**Status:** Approved in principle — **ADR-3 and ADR-9 have been superseded by approved,
+founder-signed decision records** (see below). Remaining ADRs (1, 2, 4–8, 10) stand as
+proposed and are carried into implementation.
 
 Format: each decision states context, options, decision, and consequences. These are
 ADRs in a single document for review convenience; if approved they may be split into
 one file per decision later.
+
+> **Superseded decisions (November 2026):**
+> - **ADR-3 (authentication)** → see [`decisions/ADR-3-authentication.md`](decisions/ADR-3-authentication.md)
+>   — *embedded NestJS auth with TOTP MFA, no external IdP in the MVP.*
+> - **ADR-9 (hosting)** → see [`decisions/ADR-9-hosting.md`](decisions/ADR-9-hosting.md)
+>   — *Google Cloud Platform, `africa-south1` for production, free tier for
+>   non-production/synthetic data only, no paid resources without founder approval.*
+>
+> The options analysis in this document is retained as decision history.
 
 ---
 
@@ -73,6 +84,11 @@ choice, not a capability one.
 format or supplier-owned runtime. Vendor-specific code is confined to adapter modules.
 
 ## ADR-3: Identity and authentication
+
+> **Superseded (approved):** see [`decisions/ADR-3-authentication.md`](decisions/ADR-3-authentication.md)
+> — embedded NestJS auth (`@nestjs/jwt` + passport), Argon2id, TOTP MFA for privileged roles,
+> rotating refresh tokens, server-side default-deny RBAC with org/site scoping. No external IdP
+> in the MVP; university SSO path kept open. Options analysis below retained as history.
 
 **Context.** Brief §8.1: "Secure managed identity provider or a well-maintained
 authentication implementation. MFA for privileged users; avoid custom cryptography."
@@ -190,6 +206,12 @@ Brief §8.1, §9.1, §12.
 
 ## ADR-9: Hosting and deployment options (decision deferred — options covered)
 
+> **Superseded (approved):** see [`decisions/ADR-9-hosting.md`](decisions/ADR-9-hosting.md)
+> — **Google Cloud Platform**, `africa-south1` (Johannesburg) for production, always-free
+> `e2-micro` US tier for development/staging **with synthetic data only**, Cloud Run + Cloud SQL
+> recommended (≈ USD 13–19/month pilot production), no billing activation or paid resources
+> without explicit founder approval. Options table below retained as decision history.
+
 Brief §8.2: production resources in a cloud account **owned and controlled by
 SMKSXCVI/CRSA**. Brief §10.1: maintain a list of hosting locations; review any transfer
 of personal information outside South Africa against **POPIA §72**. CRSA has not yet
@@ -241,11 +263,11 @@ Brief §8.2, §8.3, §14.2.
 |---|---|---|
 | 1 | Modular monolith with enforced module boundaries | Proposed |
 | 2 | TypeScript monorepo: NestJS + React/Vite + PostgreSQL + Drizzle (Django fallback if team is Python-first) | Proposed |
-| 3 | Embedded well-maintained auth lib + MFA; IdP-swappable user model; Keycloak only if pilot requires SSO | Proposed |
+| 3 | Embedded NestJS auth + TOTP MFA; rotating refresh tokens; IdP-swappable user model; no Keycloak in MVP | **Approved** → [`decisions/ADR-3-authentication.md`](decisions/ADR-3-authentication.md) |
 | 4 | 3 environments, secrets manager, forward-only migrations, tested backups (RPO 24h / RTO 2 BD) | Proposed |
 | 5 | Governed versioned SQL metric definitions; CSV exports with methodology header; unknown ≠ zero | Proposed |
 | 6 | Port/adapter integration layer; manual + CSV only in Phase 1 | Proposed |
 | 7 | Private bucket, scan, checksums, presigned expiring links, EXIF strip | Proposed |
 | 8 | Structured logs + metrics + alerts; audit lives in the database, not logs | Proposed |
-| 9 | Hosting: options A–E compared; production choice owned by CRSA (C or A recommended) | **Decision deferred to CRSA** |
+| 9 | Hosting: **Google Cloud Platform**; `africa-south1` production; free tier non-prod/synthetic only; no paid resources without founder approval | **Approved** → [`decisions/ADR-9-hosting.md`](decisions/ADR-9-hosting.md) |
 | 10 | CRSA-controlled repo/cloud/secrets from day one; full exit/handover package | Proposed (contract) |
