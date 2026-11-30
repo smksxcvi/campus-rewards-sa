@@ -14,10 +14,11 @@ GitHub `campus-rewards-sa` repository as its single origin (no duplicate reposit
 | Item | Value |
 |---|---|
 | Single repository | `https://github.com/smksxcvi/campus-rewards-sa` |
-| Local working copy | `C:\Users\Victor\CRSA` (remote `origin` configured) |
-| Owner | SMKSXCVI (GitHub account `smksxcvi`) — verify the exact repo URL on first push |
-| History | Phase 0 (`fb43251`) + implementation commits; unrelated history to the README-only remote → merge, never blind force-push |
-| **Push status** | ⏳ **Not yet pushed** — requires the founder's GitHub authentication (see §3) |
+| Local working copy | `C:\Users\Victor\CRSA` (remote `origin` configured, branch `main`) |
+| Owner | SMKSXCVI (GitHub account `smksxcvi`) |
+| History | ✅ **Unified 2026-11-30** — merge `fd3be47` combined this repo's history with the GitHub `main` lineage (`--allow-unrelated-histories`); this repo's README kept as the index, the GitHub README preserved at `docs/archive/github-main-readme.md`; local `master` renamed `main` |
+| **Push status** | ✅ **Pushed 2026-11-30** — `origin/main` at `dbc1a29`, local in sync |
+| Preserved untouched | `feat/mvp-foundation` branch + **PR #9** (Next.js/Firebase scaffold) — integration decision in `docs/13-technical-audit.md` §12.1a |
 
 **Why pushes need the founder:** the only GitHub credential on this machine is a legacy
 password-type entry for a personal account, which GitHub rejects for Git operations (password
@@ -40,21 +41,20 @@ requests, receives or stores passwords, PATs or tokens. Setup is a founder-side 
 same PR as the code they describe; meaningful commit messages; no secrets ever (CI secret
 scan is a required check).
 
-## 3. One-time founder steps (only the founder can do these)
+## 3. Founder-side repository steps
 
-1. **Authenticate Git to GitHub on this machine** — either:
-   - install GitHub CLI and run `gh auth login`, **or**
-   - create a **fine-grained PAT** (repo access: this repository, read+write) in GitHub
-     → Settings → Developer settings, and store it via Windows Credential Manager when git
-     first prompts — **never paste it into chat, issues or files**.
-2. Confirm the exact repository URL if `smksxcvi/campus-rewards-sa` differs (org vs user).
-3. First push: `git push -u origin main` (after the `master`→`main` rename). If the remote
-   has an unrelated `main` containing only the README: **fetch, merge with
-   `--allow-unrelated-histories`, resolve the README conflict in favour of this repo's
-   README, then push** — no history is destroyed.
-4. Apply the branch-protection settings in §2.
-5. Verify no other copy of this repository exists (the Desktop `campus-rewards-sa` folder is a
-   code-less snapshot — delete or archive it at your discretion; it is not a git clone).
+**Already done (2026-11-30):** repository access works from this machine (stored
+credential), history unified, `main` pushed. Remaining GitHub **console** steps for the
+founder (account settings — never shared with anyone):
+
+1. Apply the branch-protection settings in §2 (Settings → Branches → `main`).
+2. Review PR #9 (`feat/mvp-foundation`) — leave open, or close with a comment pointing at
+   the integration recommendation (`docs/13-technical-audit.md` §12.1a). **Do not delete
+   the branch.**
+3. Optional hygiene: archive or delete the stale `Desktop\campus-rewards-sa` folder (it is
+   not a clone and holds no unique code).
+4. Optionally install GitHub CLI (`gh auth login`) for future releases — a Personal Access
+   Token works too; **never share tokens/passwords in chat, issues or files.**
 
 ## 4. Environment separation (recap — detail in ADR-9 / deployment guide)
 
@@ -79,7 +79,7 @@ separate buckets, separate secrets. No production personal data outside `crsa-pr
 | Operating manual | ⏳ with MVP delivery |
 | Exit plan (data export, backup transfer, credential transfer, deletion of dev copies) | ✅ described in ADR-10 + backup/secrets docs; tested at delivery |
 | Third-party dependency + cost register | ✅ `docs/legal/07-subprocessor-and-transfer-register.md` + audit §10 |
-| This repository pushed to GitHub + branch protection | ⏳ **founder steps §3** |
+| This repository pushed to GitHub + branch protection | ✅ pushed 2026-11-30 (`dbc1a29`); ⏳ branch protection is a founder console step (§2) |
 | Legal/privacy adviser engaged | ⏳ founder (launch gate) |
 
 ## 6. Ownership rules (standing)

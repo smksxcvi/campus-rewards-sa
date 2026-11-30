@@ -137,10 +137,12 @@ CRSA/
 
 - Repository, cloud, storage, domain, email, monitoring and billing are to be under
   **SMKSXCVI/CRSA control** — the founder holds owner-level access plus a backup admin.
-- **Open item:** reconcile this local repository with the GitHub `campus-rewards-sa`
-  repository referenced as transferred to SMKSXCVI (branch protection, PR workflow, env
-  separation and handover notes to be documented in the repo's settings/`.github`).
-  **No duplicate repository will be created.**
+- ✅ **Repository of record:** [`smksxcvi/campus-rewards-sa`](https://github.com/smksxcvi/campus-rewards-sa)
+  — history unified and pushed 2026-11-30; branch protection + PR workflow documented in
+  [`docs/handover-and-repository.md`](docs/handover-and-repository.md). The pre-existing
+  `feat/mvp-foundation` branch and PR #9 are preserved untouched (integration plan in
+  [`docs/13-technical-audit.md`](docs/13-technical-audit.md) §12.1a). **No duplicate
+  repositories.**
 
 ## Phase 0 exit criteria (brief §15)
 
