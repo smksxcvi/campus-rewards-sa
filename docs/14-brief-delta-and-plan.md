@@ -91,9 +91,9 @@ RVM/device APIs, marketplace, advanced analytics (per new brief §15–§16).
 | # | Decision | Why it's yours | Default if no answer |
 |---|---|---|---|
 | F-1 | **Acknowledge the scope deltas D-1…D-6** (student portal, rewards redemption, three ledgers, commercial records, public website, UP pilot) as Phase 1 | Expands cost/estimate (§12 doc re-estimate) | Work proceeds on the new brief as written (it is the governing instruction) |
-| F-2 | **Repository:** use transferred GitHub `campus-rewards-sa` as the single origin for this working repo? | Ownership/handover (R-02); must not create duplicates | Awaiting your confirmation — nothing done yet |
-| F-3 | **Remove accidental `C:\.git`** at drive root? | It's outside project scope; removal needs your stated reason | Left untouched until confirmed |
-| F-4 | **Firebase project `campus-rewards-sa`:** keep as labelled sandbox or decommission? | It's your Google account asset | Kept untouched, documented as prototype-only |
+| F-2 | **Repository:** use transferred GitHub `campus-rewards-sa` as the single origin for this working repo? | Ownership/handover (R-02); must not create duplicates | ✅ **Decided:** point this repo at it — remote configured; push/protection steps in [`handover-and-repository.md`](handover-and-repository.md) |
+| F-3 | **Remove accidental `C:\.git`** at drive root? | It's outside project scope; removal needs your stated reason | ✅ **Approved & done** (verified empty first) |
+| F-4 | **Firebase project `campus-rewards-sa`:** keep as labelled sandbox or decommission? | It's your Google account asset | ✅ **Decided:** keep as labelled prototype sandbox (synthetic data only) |
 | F-5 | **Firebase console check:** security rules state, auth users, billing tier | Only you can log in | Audit finding S-1 stays open (flagged high) |
 | F-6 | **GCP billing / hosting option A or B** (≈US$13–19/mo prod) | Paid resources need explicit approval (ADR-9) | No billing touched; dev continues free-tier/local |
 | F-7 | **External website?** Is CRSA hosted anywhere today (Wix/etc.)? URL + monthly cost | Cost register completeness | Assumed none; audit §10 marked unknown |

@@ -210,7 +210,7 @@ Cloud Firestore (project campus-rewards-sa)
 | S-4 | **No MFA, no admin concept** anywhere | High | ADR-3 |
 | S-5 | **PII (emails) stored with no privacy notice, consent receipt, retention rule or DSR path** — POPIA gap | High | `docs/legal/` drafts + DSR tooling before real data |
 | S-6 | Firebase **client config committed** (`firebase_options.dart`, `android/.../google-services.json` incl. API key + OAuth client id) | Low (client identifiers, not server secrets) — but must not be treated as secret material; ensure no server credentials ever join them | Documented; no action needed beyond classification |
-| S-7 | **Accidental `C:\.git` repository at drive root** (`worktree = C:/`) — any `git add -A` from `C:\` could sweep the entire drive (incl. Downloads full of business documents) into a repository | **Medium** | **Remove with founder's stated reason** (hygiene; not a code-deletion concern). Documented in audit as required by working agreements |
+| S-7 | **Accidental `C:\.git` repository at drive root** (`worktree = C:/`) — any `git add -A` from `C:\` could sweep the entire drive (incl. Downloads full of business documents) into a repository | **Medium** | ✅ **Resolved 2026-11-30** — removed with founder's stated reason (hygiene; prevents accidental whole-drive commits); verified empty (0 objects, 0 refs) before removal |
 | S-8 | **`Campus Rewards\` is not version-controlled at all** — no history, no backup, no review | Medium | Archive copy committed under `archive/` *or* left in place with this audit as its record — founder decision (§12) |
 | S-9 | No rate limiting, no lockout, no enumeration protection (Firebase defaults unverified) | Medium | ADR-3 controls |
 | S-10 | No `.env` discipline anywhere (nothing to discipline yet) | Low | `.env.example` already added; enforce on new code |
@@ -299,13 +299,12 @@ No paid services are active in any code. Nothing has been provisioned by this pr
    but the finding must be closed).
 3. **Decide the Firebase project's fate:** keep as labelled prototype sandbox, or decommission
    after the MVP is up (no action taken either way — documented in ADR-9 §8).
-4. **Repository reconciliation (no duplicates):** connect this working repository
-   (`C:\Users\Victor\CRSA`, currently remote-less) to the transferred GitHub
-   `campus-rewards-sa` repository as its single origin — **or** confirm a different
-   repo-to-use decision. Whichever is chosen: one repository only, branch protection + PR
-   review on `main`, documented in `.github/` and the README handover section.
+4. **Repository reconciliation (no duplicates):** ✅ *founder decision 2026-11* — this working
+   repository's `origin` now points at the transferred GitHub `campus-rewards-sa` repository;
+   push + branch protection steps are the founder's, documented in
+   [`handover-and-repository.md`](handover-and-repository.md). One repository only.
 5. **Remove `C:\.git`** with the stated reason (hygiene; prevents accidental whole-drive
-   commits).
+   commits). ✅ *done 2026-11-30 with founder approval, after verifying it was empty.*
 6. **Adopt the scope deltas** in [`14-brief-delta-and-plan.md`](14-brief-delta-and-plan.md)
    (rewards in MVP, commercial data model, student portal, public website, UP pilot) — these
    expand Phase 0 scope and need the founder's acknowledgement before Priority 2 coding starts.

@@ -211,13 +211,14 @@ system of record* — rejected: conflicts with the PostgreSQL/system-of-record d
 supplier-independence requirement (see §8); (c) *Kubernetes* — rejected: unnecessary
 microservices/infrastructure at pilot scale.
 
-## 8. Open point: the existing Firebase project
+## 8. Firebase project status
 
-The pre-existing prototype uses **Firebase (Auth + Firestore)** under Google project
-`campus-rewards-sa`. This ADR does not delete it, but the MVP system of record is **PostgreSQL on
-GCP** per the approved architecture. The Firebase project's status (retain as prototype sandbox,
-or decommission later) is a founder decision documented in the technical audit — no action taken
-without approval.
+**Founder decision (2026-11): retain as a labelled prototype sandbox.** Rules:
+- Non-production only; synthetic data only; clearly labelled as a demo if shown.
+- Not connected to, or relied on by, the MVP (PostgreSQL is the system of record).
+- The founder performs the console verification (security rules, auth users, billing tier —
+  audit finding S-1) and any eventual decommissioning; no action is taken by the
+  implementation assistant.
 
 ## 9. Manual steps only the founder can do
 
