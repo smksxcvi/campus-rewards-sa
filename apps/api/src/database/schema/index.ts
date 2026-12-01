@@ -5,3 +5,4 @@ export * from "./04-collections.js";
 export * from "./05-audit.js";
 export * from "./06-transfers.js";
 export * from "./07-recovery.js";
+export * from "./08-rewards.js";

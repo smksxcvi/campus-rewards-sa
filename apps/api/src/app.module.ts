@@ -8,6 +8,7 @@ import { CollectionsModule } from './modules/collections/collections.module.js';
 import { VerificationModule } from './modules/verification/verification.module.js';
 import { TransfersModule } from './modules/transfers/transfers.module.js';
 import { ReportingModule } from './modules/reporting/reporting.module.js';
+import { RewardsModule } from './modules/rewards/rewards.module.js';
 import { JwtAuthGuard } from './modules/identity/guards/jwt-auth.guard.js';
 import { RolesGuard } from './modules/identity/guards/roles.guard.js';
 import { OrgScopeGuard } from './modules/identity/guards/org-scope.guard.js';
@@ -16,7 +17,7 @@ import { AppService } from './app.service.js';
 import { HealthController } from './health/health.controller.js';
 
 @Module({
-  imports: [IdentityModule, OrganisationsModule, SitesModule, CollectionsModule, VerificationModule, TransfersModule, ReportingModule],
+  imports: [IdentityModule, OrganisationsModule, SitesModule, CollectionsModule, VerificationModule, TransfersModule, ReportingModule, RewardsModule],
   controllers: [AppController, HealthController],
   providers: [
     AppService,
