@@ -3,9 +3,11 @@ import { eq, sql } from "drizzle-orm";
 import { db } from "../../database/db.js";
 import { rewardRuleVersions, rewardLedgerEntries, rewardCatalogue, redemptions } from "../../database/schema/08-rewards.js";
 import { collectionEvents, eventQuantities } from "../../database/schema/04-collections.js";
+import { AuditService } from "../audit/audit.service.js";
 
 @Injectable()
 export class RewardsService {
+  constructor(private audit?: AuditService) {}
   async awardPoints(input: { orgId: string; participantRef: string; sourceEventId: string; ruleCode: string; points: number; actorId: string }) {
     // Pre-check (idempotency) before insert to avoid relying on catch.
     const [existing] = await db.select().from(rewardLedgerEntries).where(eq(rewardLedgerEntries.sourceEventId, input.sourceEventId)).limit(1);
@@ -24,6 +26,7 @@ export class RewardsService {
         actorId: input.actorId,
         reason: `awarded by rule ${input.ruleCode} v${rule.version}`,
       }).returning();
+      await this.audit?.log({ orgId: input.orgId, actorId: input.actorId, action: "reward.award", objectType: "reward_ledger_entry", objectId: entry.id, beforeAfter: { points: input.points, ruleCode: input.ruleCode, sourceEventId: input.sourceEventId } });
       return entry;
     } catch (e: any) {
       // Race-condition fallback: another insert won.
@@ -92,6 +95,7 @@ export class RewardsService {
       pointsSpent: reward.pointsCost,
       status: "requested",
     }).returning();
+    await this.audit?.log({ orgId: input.orgId, actorId: input.actorId, action: "reward.redeem", objectType: "redemption", objectId: redemption.id, beforeAfter: { rewardCode: reward.rewardCode, pointsSpent: reward.pointsCost } });
     return redemption;
   }
 
@@ -105,6 +109,7 @@ export class RewardsService {
       actorId: input.actorId,
       reason: input.reason,
     }).returning();
+    await this.audit?.log({ orgId: input.orgId, actorId: input.actorId, action: "reward.adjust", objectType: "reward_ledger_entry", objectId: entry.id, beforeAfter: { value: input.value, reason: input.reason } });
     return entry;
   }
 }

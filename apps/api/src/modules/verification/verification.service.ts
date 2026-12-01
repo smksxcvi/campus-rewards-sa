@@ -2,6 +2,7 @@ import { Injectable, BadRequestException, ForbiddenException, NotFoundException 
 import { eq } from "drizzle-orm";
 import { db } from "../../database/db.js";
 import { collectionEvents, eventQuantities, eventStatusHistory } from "../../database/schema/04-collections.js";
+import { AuditService } from "../audit/audit.service.js";
 
 const ALLOWED_TRANSITIONS: Record<string, string[]> = {
   draft: ["submitted", "cancelled_reversed"],
@@ -15,6 +16,7 @@ const ALLOWED_TRANSITIONS: Record<string, string[]> = {
 
 @Injectable()
 export class VerificationService {
+  constructor(private audit?: AuditService) {}
   async verify(eventId: string, input: { verifierId: string; acceptedQuantity: string; rejectedQuantity: string; reasonCodes?: string[]; qualityCategory?: string; contaminationPct?: number }, user: { orgId: string | null; roles: string[] }) {
     const [ev] = await db.select().from(collectionEvents).where(eq(collectionEvents.id, eventId)).limit(1);
     if (!ev) throw new NotFoundException("collection event not found");
@@ -57,6 +59,8 @@ export class VerificationService {
       reasonCode: input.reasonCodes?.[0] ?? null,
       note: `accepted=${accepted} rejected=${rejected} (submitted=${submitted})`,
     });
+
+    await this.audit?.log({ orgId: ev.orgId, actorId: input.verifierId, action: "collection.verify", objectType: "collection_event", objectId: eventId, beforeAfter: { fromStatus, toStatus, accepted, rejected } });
 
     const [updated] = await db.select().from(collectionEvents).where(eq(collectionEvents.id, eventId)).limit(1);
     return updated;

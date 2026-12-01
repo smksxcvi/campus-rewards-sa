@@ -4,9 +4,11 @@ import { db } from "../../database/db.js";
 import { transfers, transferLines, receiptConfirmations, reconciliationExceptions } from "../../database/schema/06-transfers.js";
 import { recoveryConfirmations } from "../../database/schema/07-recovery.js";
 import { collectionEvents, eventQuantities } from "../../database/schema/04-collections.js";
+import { AuditService } from "../audit/audit.service.js";
 
 @Injectable()
 export class TransfersService {
+  constructor(private audit?: AuditService) {}
   async listForUser(user: { orgId: string | null; roles: string[] }) {
     if (user.roles.includes("platform_admin")) return db.select().from(transfers);
     if (!user.orgId) return [];
@@ -52,6 +54,7 @@ export class TransfersService {
       declaredQuantity: l.declaredQuantity,
       unit: l.unit ?? "kg",
     })));
+    await this.audit?.log({ orgId: input.orgId, actorId: actorId, action: "transfer.create", objectType: "transfer", objectId: t.id, beforeAfter: { declaredTotal: input.lines.reduce((s, l) => s + Number(l.declaredQuantity), 0), lineCount: input.lines.length } });
     return t;
   }
 
@@ -92,6 +95,7 @@ export class TransfersService {
       });
     }
     await db.update(transfers).set({ status: "confirmed", receivedAt: new Date() }).where(eq(transfers.id, transferId));
+    await this.audit?.log({ orgId: t.orgId, actorId: input.receivingPartyId ?? null, action: "transfer.receipt", objectType: "transfer", objectId: transferId, beforeAfter: { receivedWeight: input.receivedWeight, acceptedAmount: input.acceptedAmount, rejectedAmount: input.rejectedAmount ?? "0", variance: (Number(input.receivedWeight) - 0) } });
     return receipt;
   }
 
@@ -111,6 +115,7 @@ export class TransfersService {
       confirmedBy: input.confirmedBy ?? null,
       note: input.note ?? null,
     }).returning();
+    await this.audit?.log({ orgId: input.orgId, actorId: input.confirmedBy ?? null, action: "transfer.recovery_confirmation", objectType: "transfer", objectId: transferId, beforeAfter: { outcome: input.outcome, confirmedAmount: input.confirmedAmount } });
     return rc;
   }
 }
