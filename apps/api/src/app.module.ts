@@ -5,6 +5,8 @@ import { IdentityModule } from './modules/identity/identity.module.js';
 import { OrganisationsModule } from './modules/organisations/organisations.module.js';
 import { SitesModule } from './modules/sites/sites.module.js';
 import { CollectionsModule } from './modules/collections/collections.module.js';
+import { VerificationModule } from './modules/verification/verification.module.js';
+import { TransfersModule } from './modules/transfers/transfers.module.js';
 import { JwtAuthGuard } from './modules/identity/guards/jwt-auth.guard.js';
 import { RolesGuard } from './modules/identity/guards/roles.guard.js';
 import { OrgScopeGuard } from './modules/identity/guards/org-scope.guard.js';
@@ -13,7 +15,7 @@ import { AppService } from './app.service.js';
 import { HealthController } from './health/health.controller.js';
 
 @Module({
-  imports: [IdentityModule, OrganisationsModule, SitesModule, CollectionsModule],
+  imports: [IdentityModule, OrganisationsModule, SitesModule, CollectionsModule, VerificationModule, TransfersModule],
   controllers: [AppController, HealthController],
   providers: [
     AppService,
