@@ -1,0 +1,22 @@
+{
+  "name": "crsa",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Campus Rewards SA — modular monolith (NestJS API + React/Vite web + shared types/schemas)",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "db:migrate": "pnpm --filter @crsa/api run db:migrate",
+    "db:seed:synthetic": "pnpm --filter @crsa/api run db:seed:synthetic"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0"
+  },
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=22"
+  }
+}
