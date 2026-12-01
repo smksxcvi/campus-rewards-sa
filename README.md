@@ -8,7 +8,7 @@ through to recovery partners, and everyone gets honest, stage-labelled reporting
 
 > Tagline: *Making recycling rewarding. Making impact measurable.*
 
-**Owner:** SMKSXCVI (Pty) Ltd · **Pilot:** University of Pretoria
+**Owner:** SMKSXCVI (Pty) Ltd · **Pilot:** University of Pretoria (not offcial)
 **Repository:** https://github.com/smksxcvi/campus-rewards-sa
 
 ---
