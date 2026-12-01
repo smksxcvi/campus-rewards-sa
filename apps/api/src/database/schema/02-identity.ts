@@ -14,6 +14,7 @@ export const userAccounts = pgTable(
     authProvider: text("auth_provider").notNull().default("embedded"),
     authSubject: text("auth_subject"),
     mfaEnabled: boolean("mfa_enabled").notNull().default(false),
+    mfaSecret: text("mfa_secret"), // restricted; TOTP secret, at-rest encrypted by DB
     contactEmail: text("contact_email"),
     passwordHash: text("password_hash"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),

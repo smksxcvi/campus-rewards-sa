@@ -1,11 +1,23 @@
 import { Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerGuard } from '@nestjs/throttler';
+import { IdentityModule } from './modules/identity/identity.module.js';
+import { JwtAuthGuard } from './modules/identity/guards/jwt-auth.guard.js';
+import { RolesGuard } from './modules/identity/guards/roles.guard.js';
+import { OrgScopeGuard } from './modules/identity/guards/org-scope.guard.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { HealthController } from './health/health.controller.js';
 
 @Module({
-  imports: [],
+  imports: [IdentityModule],
   controllers: [AppController, HealthController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+    { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: RolesGuard },
+    { provide: APP_GUARD, useClass: OrgScopeGuard },
+  ],
 })
 export class AppModule {}

@@ -1,0 +1,24 @@
+import { Module } from "@nestjs/common";
+import { JwtModule } from "@nestjs/jwt";
+import { PassportModule } from "@nestjs/passport";
+import { ThrottlerModule } from "@nestjs/throttler";
+import { AuthService } from "./auth.service.js";
+import { MfaService } from "./mfa.service.js";
+import { UsersService } from "./users.service.js";
+import { JwtStrategy } from "./strategies/jwt.strategy.js";
+import { AuthController } from "./auth.controller.js";
+import { JwtAuthGuard } from "./guards/jwt-auth.guard.js";
+import { RolesGuard } from "./guards/roles.guard.js";
+import { OrgScopeGuard } from "./guards/org-scope.guard.js";
+
+@Module({
+  imports: [
+    PassportModule.register({ defaultStrategy: "jwt" }),
+    JwtModule.register({}),
+    ThrottlerModule.forRoot([{ ttl: 60000, limit: 60 }]),
+  ],
+  controllers: [AuthController],
+  providers: [AuthService, MfaService, UsersService, JwtStrategy, JwtAuthGuard, RolesGuard, OrgScopeGuard],
+  exports: [AuthService, MfaService, UsersService, JwtAuthGuard, RolesGuard, OrgScopeGuard],
+})
+export class IdentityModule {}
