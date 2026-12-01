@@ -1,6 +1,10 @@
 # 04 — Data Dictionary
 
-**Project:** CRSA · **Phase:** 0 · **Source:** Brief Appendix B (minimum data dictionary), §5.2 (transaction fields), §5.1 (entities)
+**Project:** CRSA · **Phase:** 0 → extended for Phase 1 MVP
+**Source:** Brief Appendix B (minimum data dictionary), §5.2 (transaction fields), §5.1 (entities)
+**Extended per:** November 2026 brief §7 (three ledgers), §8 (chain of custody), §9 (devices/weights),
+§10 (rewards), §14 (commercial) — new sections 16–18; change list in
+[`14-brief-delta-and-plan.md`](14-brief-delta-and-plan.md)
 **Status:** Proposed — this dictionary is a required deliverable (§5, §14.1) and must ship with the code.
 
 **Conventions**
@@ -283,7 +287,10 @@
 | `privacy_request` | `data_subject_ref` (pseudonymous), `request_type` (`access \| correction \| deletion \| objection \| withdrawal`), `identity_verification` (`pending \| verified \| failed`), `status`, `received_at`, `due_by`, `closed_at`, `outcome`, `handled_by`, `notes` | Identity verified proportionately; outcomes recorded; deadline tracked (§10.1). |
 | `consent_record` | `data_subject_ref`, `purpose`, `notice_version`, `legal_basis`, `state` (`granted \| withdrawn`), `recorded_at`, `source`, `withdrawn_at` | Separate, timestamped, purpose-specific. Marketing consent never bundled with participation (§10.1). |
 
-## 16. Phase 2 entities (design now, build later)
+## 16. Rewards entities
+
+> **Updated for the November 2026 brief:** rewards moved from Phase 2 to **Phase 1**
+> (§15: student points ledger, reward catalogue and redemption).
 
 ### `participant_profile` ⚠
 `id`, `org_id`, `pseudonymous_ref` (**no national ID, passport or DOB by default** — §10.2),
@@ -305,16 +312,151 @@ versioned — never buried in code (§2.1).
 and reconciled to the ledger (§6.1). Material events never carry participant personal
 details — only the pseudonymous reference (§5.2).
 
+### `reward_catalogue` *(new)*
+`org_id` (sponsor, null = CRSA-funded), `reward_code` + `version`, `title`, `description`,
+`reward_type` (`practical \| experiential \| partner_funded`), **`points_cost` (never a
+rand value)**, `stock_quantity`, `redemption_limit_per_participant?`, `valid_from/to`,
+`status` (`draft \| active \| retired`). Availability must reflect real stock or a firm
+partner commitment — no unfulfillable promises (new brief §10).
+
+### `redemption` *(new)*
+`org_id`, `participant_ref`, `reward_catalogue_id`, `ledger_entry_id` (the points **debit** —
+append-only), `points_spent`, `status` (`requested \| fulfilled \| cancelled \| expired`),
+`fulfilled_by?`, `requested_at`, `fulfilled_at`, `fulfilment_note`. One redemption = one
+ledger debit + one catalogue stock decrement, in a single transaction; duplicates blocked by
+the same idempotency discipline as submissions.
+
+## 17. Chain-of-custody entities (new brief §2.2/§8/§9)
+
+### `collection_round` *(new)*
+`org_id`, `site_id`, `occurred_at`, `collected_by` (operator ref), `recorded_weight`,
+`weight_unit`, `source_channel` (`manual \| csv \| api`), `status`
+(`recorded \| consolidated \| cancelled`), `idempotency_key`, `created_at`.
+The **operator collection** stage: links many `collection_event` deposits to one physical
+pickup. Deposits↔round membership is the first reconciliation pair (deposit total vs
+round weight).
+
+### `material_batch` *(new)*
+`org_id`, `site_id`, `batch_code` (unique per org), `material_version_id`,
+`initial_weight`, `weight_unit`, `status` (`open \| sorted \| consolidated \| dispatched \|
+closed`), `created_at/by`. Consolidation unit for sorting → dispatch; a batch carries its
+own weight history via `weight_record`.
+
+### `sorting_grading` *(new)*
+`batch_id`, `org_id`, `performed_at/by`, `accepted_amount`, `rejected_amount`,
+`weight_unit`, `quality_grade`, `contamination_category?`, `contamination_pct?`,
+`reason_code` (rejections), `evidence_id?`, `note` (no PII). Records contamination and
+rejection **as reasons with evidence**, feeding contamination-rate metrics.
+
+### `inventory_movement` *(new)*
+`org_id`, `site_id`, `batch_id?`, `movement_type` (`in \| out \| adjustment \| write_off`),
+`quantity`, `weight_unit`, `reason_code`, `actor_id`, `occurred_at`, `reference_id?`.
+Stock in/out/adjustment at a location — every movement attributable and audited.
+
+### `recovery_confirmation` *(new)*
+`transfer_id`, `org_id` (confirming partner), `outcome` (`accepted \| processed \| recycled \|
+rejected \| unknown`), `confirmed_amount?`, `weight_unit`, `proof_reference`
+(weighbridge/receiving doc), `confirmed_by`, `confirmed_at`, `note`.
+**The only source for "recycled/recovered" claims** — never inferred upstream; `unknown`
+stays unknown.
+
+### `device` *(new)*
+`org_id`, `device_code` (unique; external-ref prefix), `device_type`
+(`rvm \| scale \| manual_terminal \| other`), `supplier_name`, `integration_mode`
+(`manual_import \| csv \| api \| webhook`), `status`, `registered_at`,
+`external_reference_root`. Devices are **registrable, replaceable data sources** — never
+the master record (new brief §2.1/§9).
+
+### `weight_record` *(new)*
+`org_id`, `subject_type` (`collection_event \| batch \| transfer \| receipt`),
+`subject_id`, **`measurement_source` (`device \| operator \| estimated \| reconciled`)**,
+`gross?/tare?/net?`, `weight_unit`, **`external_reference` (unique per device source —
+dedupes re-imports)**, `device_id?`, `recorded_by?`, `measured_at`,
+`verification_status` (`pending \| verified \| superseded`), `superseded_by_id?`.
+Append-only: a reconciled weight supersedes rather than overwrites (new brief §9).
+
+## 18. Commercial & funding ledger (new brief §2.3/§14 — Phase 1 structures)
+
+> **Ledger rule:** these tables hold **money**, never kilograms or points. Cross-ledger
+> links are references only (`expenditure.invoice_id?`, `funding_commitment` → programme,
+> `reward_ledger_entry.funding_source_ref`). *Accounting/tax treatment is the founder's
+> accountant's call — this is operational record-keeping, not a general ledger.*
+
+### `customer_account` *(new)*
+`institution_org_id`, `crsa_owner_id`, `account_status`
+(`prospect \| onboarding \| active \| suspended \| churned`), `onboarded_at`,
+`implementation_ref?` (onboarding fee), `created_at`. **The university as a customer.**
+
+### `contract` *(new)*
+`customer_account_id`, `org_id` (CRSA scope), `contract_type`
+(`onboarding \| subscription \| service \| programme`), `contract_ref` (unique),
+`contract_value` + `currency`, `valid_from/to`, `status`
+(`draft \| active \| expired \| terminated`), `service_entitlements jsonb`,
+`document_object_key` (private bucket), `approved_by`, `created_at`.
+
+### `subscription` *(new)*
+`contract_id`, `customer_account_id`, `plan_tier`, `campus_count`, `billing_cycle`,
+`recurring_amount` + `currency`, `current_period_from/to`, `renewal_date`, `status`
+(`active \| past_due \| cancelled`), `site_scope[]`. Drives renewal reminders and
+entitlement checks for reporting access.
+
+### `invoice` + `payment` *(new)*
+`invoice`: `contract_id?`, `subscription_id?`, `customer_account_id`, `invoice_number`
+(unique), `amount`, `currency`, `issued_at`, `due_at`, `status`
+(`draft \| issued \| paid \| partially_paid \| overdue \| void`), `amount_paid`,
+`document_object_key`.
+`payment`: `invoice_id`, `amount`, `currency`, `method`, `received_at`,
+`reference` (bank ref, **no PII**), `recorded_by`. Payments are recorded against invoices —
+never merged into the material or rewards ledgers.
+
+### `funding_commitment` *(new)*
+`funder_org_id` (PRO/brand), `programme_id?`, `commitment_ref` (unique),
+`committed_amount` + `currency`, **`restriction`
+(`restricted_programme \| restricted_rewards \| unrestricted`)**, `status`
+(`pledged \| allocated \| partially_spent \| spent \| released`), `committed_at`,
+`valid_to`, `agreement_object_key`. **Committed ≠ allocated ≠ spent ≠ remaining** — each
+state is a distinct record (new brief §2.3 "important financial distinction").
+
+### `budget_allocation` *(new)*
+`funding_commitment_id`, `org_id`, `allocation_type`
+(`programme \| reward_catalogue \| campaign \| operations`), `target_ref_id`,
+`allocated_amount` + `currency`, `status` (`allocated \| frozen \| spent \| released`),
+`allocated_at`, `approved_by`.
+
+### `expenditure` *(new)*
+`budget_allocation_id`, `org_id`, `amount` + `currency`, `category`, `spent_at`,
+`description` (no PII), `evidence_object_key` (invoice/receipt), `recorded_by`,
+`invoice_id?`. Spends draw down an allocation; sum(expenditure) ≤ sum(allocations) is a
+validation, not a report-time discovery.
+
+### `sponsorship` + `campaign` *(new)*
+`sponsorship`: `sponsor_org_id`, `sponsorship_ref`, `sponsorship_type`
+(`rewards \| campaign \| collection_drive \| activation`), `agreed_amount` + `currency`,
+`valid_from/to`, `agreed_recognition jsonb`, `status`
+(`proposed \| active \| completed \| cancelled`, `agreement_object_key`.
+`campaign`: `org_id`, `sponsorship_id?` (null = CRSA-funded), `campaign_code`, `name`,
+`objective`, `starts_at/ends_at`, `site_scope[]`, `budget_amount?` + `currency`, `status`
+(`draft \| active \| completed \| cancelled`), `created_at`. Sponsors see **only**
+aggregated, in-scope campaign performance — never personal student data (new brief §5.5).
+
 ---
 
 ## Cross-cutting rules
 
-1. **No PII duplication** — names/emails live only in `user_account` (and Phase 2
-   `participant_profile`); transactions reference IDs.
+1. **No PII duplication** — names/emails live only in `user_account` and
+   `participant_profile` (⚠); transactions reference IDs.
 2. **No personal data in**: log lines, report labels, QR payloads, URLs, filenames,
    analytics events (§10.2).
 3. **Units everywhere**; UTC in storage; Africa/Johannesburg in display.
 4. **Versioned reference data** is never edited in place.
 5. **Insert-only tables** (`audit_event`, `event_status_history`, `event_correction`,
-   `reward_ledger_entry`) have no UPDATE/DELETE grants for the application DB role.
+   `reward_ledger_entry`, `weight_record`, `expenditure`, `payment`) have no
+   UPDATE/DELETE grants for the application DB role.
 6. Every tenant-scoped read filters by `org_id` — proven by the cross-tenant test suite.
+7. **Three ledgers stay separate** (new brief §7.1): material quantities, student points,
+   and money are recorded in their own tables, connected by reference ids only — a
+   redemption never implies revenue, and funding attribution never multiplies physical kg
+   (counted once, labelled allocations only).
+8. **Stage honesty**: "recycled" appears in reports only from `recovery_confirmation`;
+   missing downstream data renders **unknown, never zero**; every report row labels its
+   measurement stage, source and methodology (new brief §11).

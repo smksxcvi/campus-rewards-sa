@@ -3,6 +3,16 @@
 **Project:** CRSA · **Phase:** 0 · **Source:** Brief §14.2 (pre-quote written response), §15 (delivery phases), §12 (non-functional targets)
 **Status:** Indicative estimate for CRSA approval — ranges are Phase 0 estimates, refined at the end of Phase 1 discovery for a fixed-price conversation.
 
+> ⚠️ **Re-estimate required (November 2026):** the new brief expands Phase 1 with student
+> portal, rewards (ledger/catalogue/redemption), commercial records, chain-of-custody stages
+> (E13–E15), portals and a public website (E16–E17) — see
+> [`14-brief-delta-and-plan.md`](14-brief-delta-and-plan.md) §2. The person-day ranges and
+> cost assumptions below **predate** that expansion and will be restated once the founder
+> acknowledges F-1. Hosting figures reference ADR-9 Option B (≈US$13–19/month production).
+> Third-party costs: none active today; any future vendor enters
+> [`legal/07-subprocessor-and-transfer-register.md`](legal/07-subprocessor-and-transfer-register.md)
+> with a cost row before adoption.
+
 > §14.2 requires this written response **before quoting a final cost or timeline**: architecture
 > and trade-offs (→ `02`), included/excluded scope (→ `01`, `10`), data model and tenant isolation
 > (→ `03`), privacy/security controls (→ `07`, `08`), ownership and hosting (→ `02` ADR-9/10),
@@ -63,7 +73,7 @@ E2E (Playwright on the §13 critical paths) · dependency & secret scanning · p
 
 | Item | Phase 1 indicative | Notes |
 |---|---|---|
-| Cloud hosting (ADR-9 choice) | **A** VPS+Docker: ~$20–80/mo · **B** AWS: ~$100–400/mo · **C** Azure (Johannesburg): ~$150–500/mo · **D** local SA provider: ZAR equivalent | Choice is CRSA's; all satisfy the brief except PaaS-for-production |
+| Cloud hosting (**ADR-9 decided: Google Cloud**) | Cloud Run + Cloud SQL + Storage + Secret Manager, `africa-south1` | **≈ US$13–19/mo** production (Option B, recommended) · ≈ US$17–20 (Option A) · dev/staging on always-free US tier = **$0** (synthetic only) · first-year ≈ US$160–250 + one-off pen test — **billing requires founder approval** (see `decisions/ADR-9-hosting.md` §5) |
 | Object storage (evidence + exports) | ~$5–25/mo | Scales with photo volume |
 | Email provider (invites, security messages) | ~$0–20/mo | Transactional only in Phase 1 |
 | Error tracking / monitoring | ~$0–50/mo, or self-hosted at ~$0 + ops time | Must sit under CRSA account; location recorded for POPIA |

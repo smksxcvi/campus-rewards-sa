@@ -5,6 +5,14 @@
 **Source:** CRSA Data-First Software Production Brief v1.0, 29 October 2026
 **Status:** Draft for CRSA approval
 
+> ⚠️ **Extended/superseded in part** by the *Product Development, Software Architecture &
+> Commercial Implementation Brief* (November 2026): named UP pilot, student portal, rewards in
+> Phase 1, three ledgers, commercial records, chain-of-custody stages, public website, EPR
+> readiness. Scope changes are catalogued in
+> [`14-brief-delta-and-plan.md`](14-brief-delta-and-plan.md) (D-1…D-11); the new brief governs
+> where the two differ. This document remains the Phase 0 specification baseline (roles,
+> workflows, exclusions) except where updated there.
+
 ---
 
 ## 1. Purpose

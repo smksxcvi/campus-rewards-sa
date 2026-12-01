@@ -49,18 +49,18 @@ planned features as live" · GCP hosting decision and approval gates (ADR-9) · 
 
 ## 2. Document update plan (docs maintained alongside code)
 
-| Document | Change needed | Priority |
-|---|---|---|
-| `README.md` | Note new brief as governing document; add doc 13/14 | Done with this commit |
-| `docs/01-discovery-brief.md` | Append "superseded in part by Nov 2026 brief; deltas in 14" note | High |
-| `docs/03-erd.md` + `04-data-dictionary.md` | Add: rewards ledger, commercial module, chain-of-custody stages, weight sources, external refs, UP pilot as first org | **Priority 2 (blocking)** |
-| `docs/09-kpi-definitions.md` | Refresh to final M1–M7 wording (Phase 0 task, still open) + note new stage metrics from §11 as future M-candidates | High |
-| `docs/10-mvp-backlog.md` | Add epics: student portal, rewards (ledger/catalogue/redemption), commercial records, public website, chain-of-custody extensions, report builder | High |
-| `docs/08-privacy-popia-review.md` + `docs/legal/*` | Replace Wits/UJ/SMU examples with UP; add sponsor/PRO visibility rules (§5.5) | Medium |
-| `docs/12-mvp-estimate.md` | Re-estimate with new Phase 1 scope (rewards + commercial + website + student portal) | Medium — founder visibility |
-| `docs/02-architecture.md` | Note new brief as source; module list grows (`rewards`, `commercial`) | Medium |
-| `prototype/` | Palette pass to brand colors; add screens for student portal, rewards, commercial admin, chain-of-custody view | Medium |
-| `docs/07-threat-model.md` | Add fraud vectors: points forgery, sponsor data exposure, attribution misuse | Medium |
+| Document | Change needed | Priority | Status |
+|---|---|---|---|
+| `README.md` | Note new brief as governing document; add doc 13/14 | High | ✅ done |
+| `docs/01-discovery-brief.md` | Append "superseded in part by Nov 2026 brief; deltas in 14" note | High | ✅ done |
+| `docs/03-erd.md` + `04-data-dictionary.md` | Add: rewards ledger, commercial module, chain-of-custody stages, weight sources, external refs, UP pilot as first org | **Priority 2 (blocking)** | ✅ done (ERD §2a/§2b + 16 entities; dict §16–§18) |
+| `docs/09-kpi-definitions.md` | Refresh to final M1–M7 wording (Phase 0 task, still open) + note new stage metrics from §11 as future M-candidates | High | ✅ done (M1–M7 marked approved; stage-metric map added) |
+| `docs/10-mvp-backlog.md` | Add epics: student portal, rewards (ledger/catalogue/redemption), commercial records, public website, chain-of-custody extensions, report builder | High | ✅ done (E13–E17 + §17 crosswalk) |
+| `docs/08-privacy-popia-review.md` + `docs/legal/*` | Replace Wits/UJ/SMU examples with UP; add sponsor/PRO visibility rules (§5.5) | Medium | ✅ done |
+| `docs/12-mvp-estimate.md` | Re-estimate with new Phase 1 scope (rewards + commercial + website + student portal) | Medium — founder visibility | ⏳ ranges restatement pending F-1 acknowledgement (note added) |
+| `docs/02-architecture.md` | Note new brief as source; module list grows (`rewards`, `commercial`) | Medium | ✅ done |
+| `prototype/` | Palette pass to brand colors; add screens for student portal, rewards, commercial admin, chain-of-custody view | Medium | ⏳ next (UI pass) |
+| `docs/07-threat-model.md` | Add fraud vectors: points forgery, sponsor data exposure, attribution misuse | Medium | ✅ done (§7, N-1…N-9) |
 
 ## 3. Revised implementation plan (priorities preserved, scope extended)
 
@@ -71,7 +71,7 @@ automation.**
 | Priority | Work | Notes |
 |---|---|---|
 | **0 (now)** | Audit ✅, decision docs ✅, security/legal docs ✅, `.env.example` ✅, this delta ✅ | Complete with this commit |
-| **1** | Docs updates per §2 above (ERD/dictionary/backlog/KPI refresh) | Unblocks coding |
+| **1** | Docs updates per §2 above (ERD/dictionary/backlog/KPI refresh) | ✅ **done** (except prototype palette pass + estimate restatement) — unblocks coding |
 | **2** | **Data architecture:** migrations for orgs/sites/users/materials + **three-ledger schema** (material, rewards, commercial skeleton), idempotency, append-only audit, RLS | Greenfield — no migration burden (audit §7) |
 | **3** | **Auth & permissions:** ADR-3 (Argon2id, TOTP MFA, default-deny RBAC, org/site scoping, cross-tenant tests) | |
 | **4** | **Core workflows:** manual intake + weighing with source attribution → verification → collection → sorting/batch → dispatch → **recovery receipt/acceptance** → reconciliation with per-stage discrepancies (§2.2 example as golden test: 100→96→94→92→90) | |

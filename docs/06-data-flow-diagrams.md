@@ -203,10 +203,13 @@ flowchart LR
     ERR -.->|"POPIA §72 review"| X
 ```
 
-- Hosting location + subprocessor list maintained as a living document (§10.1).
+- Hosting location + subprocessor list maintained as a living document (§10.1) —
+  `docs/legal/07-subprocessor-and-transfer-register.md`.
 - Any transfer of personal information outside SA is reviewed against **POPIA §72**
-  *before* the supplier or region is used — this is why `02-architecture.md` ADR-9
-  compares an in-country option (Azure Johannesburg) against non-SA options.
+  *before* the supplier or region is used — resolved for hosting by **ADR-9** (GCP
+  `africa-south1` for production = in-country; free-tier US for non-production holds
+  **synthetic data only**, so no real PI crosses the border). Email/error-monitoring
+  vendors remain unselected until their register rows are completed.
 - Developer machines hold **synthetic data only**; production data is never copied into
   development by default (§9.1 secure development).
 

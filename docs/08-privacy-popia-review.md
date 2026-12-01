@@ -5,6 +5,13 @@
 notices, PAIA, operator agreements, reward terms, retention and cross-border questions with
 its legal/privacy adviser before live personal information is collected (§10).
 
+> **November 2026 updates:** named pilot = **University of Pretoria** (material streams PET,
+> HDPE #2, metal) — apply institution-specific overlays via `legal/06`; hosting decided
+> (GCP `africa-south1`, see table in §5); new-brief visibility rules apply — **sponsors see
+> aggregated/de-identified campaign data by default** (§5.5), university dashboards are
+> aggregate-by-default (§5.2), and the eight working drafts in `docs/legal/` are the
+> operational follow-through (all `pending-qualified-review`).
+
 > "The developer must provide technical capabilities that make compliance possible;
 > software alone does not make the organisation compliant." — §10
 
@@ -80,11 +87,11 @@ Enforced as product rules — a new field falling in this list requires document
 
 | Provider category | Purpose | Data touched | Location | Contract (operator agreement) | s.72 review |
 |---|---|---|---|---|---|
-| Cloud host (ADR-9 choice) | Compute, DB, storage, backups | All classes | **TBD — C (Johannesburg) vs A/B (non-SA)** | Required | Required if non-SA |
-| Email provider | Invites, security messages | Name, email | TBD | Required | Required if non-SA |
-| Error tracking / monitoring | Reliability | Logs (no PII by allowlist) | TBD | Required | Assess |
-| Identity provider (only if SaaS/Keycloak alternative chosen) | Authentication | Credentials, email | TBD | Required | Required if non-SA |
-| Malware scanning service (if not self-hosted) | File safety | File bytes | TBD | Required | Assess |
+| Cloud host (**ADR-9 decided: Google Cloud**) | Compute, DB, storage, backups | All classes | **`africa-south1` (Johannesburg) for production** — in-country; dev/staging free-tier US holds **synthetic data only** | GCP terms + DPA | Not triggered for prod (in-country); non-prod holds no real PI by policy |
+| Email provider | Invites, security messages | Name, email | **Not selected** — row required in `legal/07-subprocessor-and-transfer-register.md` before use | Required | Required if non-SA |
+| Error tracking / monitoring | Reliability | Logs (no PII by allowlist) | **Not selected** — same gate | Required | Assess |
+| Identity provider | Authentication | — | **Not applicable** — ADR-3: embedded auth, no external IdP in MVP (university SSO path kept open) | — | — |
+| Malware scanning service (if not self-hosted) | File safety | File bytes | TBD (prefer self-hosted to avoid a transfer) | Required | Assess |
 | Messaging (Phase 3: SMS/WhatsApp/push) | Notifications | Phone numbers | TBD | Required | Required |
 
 **Rule:** no provider is enabled until access, location, security practices, retention and

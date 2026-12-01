@@ -1,6 +1,6 @@
 # 07 — Threat Model
 
-**Project:** CRSA · **Phase:** 0 · **Source:** Brief §9 (security requirements), §9.2 (mandated scenarios), §13 (launch gates)
+**Project:** CRSA · **Phase:** 0 · **Source:** Brief §9 (security requirements), §9.2 (mandated scenarios), §13 (launch gates) · **extended per** November 2026 brief §2.1/§7.1/§9/§10 (§7 below)
 **Status:** Proposed — lightweight pre-build threat model; a security review/penetration test remains a launch gate.
 **Verification benchmark:** OWASP ASVS Level 2 or a documented risk-based equivalent (§9.1).
 
@@ -140,3 +140,17 @@ loss ✅.
 | File privacy | ADR-7, D4 | File tests (T5) |
 | Third parties | Subprocessor inventory (`08` §5) | Pre-enable review |
 | Testing | Unit/integration/E2E/authz/abuse/dependency/security + pen test | §13 acceptance checklist |
+
+## 7. New-brief threat additions (November 2026)
+
+| # | Threat / abuse case | Why it's new | Control | Test |
+|---|---|---|---|---|
+| N-1 | **Points forgery** — client-side or API attempts to award/adjust points without a verified source event (the Flutter demo allowed exactly this) | Rewards now in Phase 1 (E14) | Server-side awarding only, from verified events via versioned rules; append-only ledger; no client-writable balance | E14.2/E14.3 tests; API rejects balance writes |
+| N-2 | **Duplicate rewards via re-import/retry** (same device file or event replayed) | Device imports + idempotency (E13.10) | Unique `external_reference` + `idempotency_key`; award tied to source event uniqueness | Re-import golden test creates one award |
+| N-3 | **Double-counted physical material through funding attribution** (60/40 PRO/brand split reported as 2× kg) | Three-ledger model (§7.1) | Physical kg counted once; attribution only as labelled allocation; report tests assert kg in = kg out | E15.7 golden test |
+| N-4 | **Sponsor/university over-reach** — sponsor or institution user pivots to personal student data or other tenants' commercial terms | New portals (E16) + commercial records (E15) | Aggregate-by-default dashboards; sponsor scope limited to own campaign; commercial fields hidden per direction; cross-tenant suite extended to commercial entities | E15.8 + E1.7 suite |
+| N-5 | **Stage laundering** — reporting "recycled" from deposit/collection data, or zero-filling unknown downstream | New brief §2.2/§11 honesty rules | Only `recovery_confirmation` feeds recycled; unknown ≠ zero enforced in views/exports | E13.6/E13.8 golden tests; E8.3 |
+| N-6 | **Weight-source spoofing** — labelling an estimate as device-measured, or editing weights in place | New brief §9 | `measurement_source` recorded per weight; reconciled weights supersede, originals retained | E13.9 test |
+| N-7 | **Restricted-fund misuse** — restricted programme/reward money surfaced or spent as unrestricted income | New brief §2.3 financial distinction | Restriction flag on commitments; allocations/spend draw down restricted pools; reports separate states | E15.4/E15.5 tests |
+| N-8 | **Offline sync replay/duplication** | Offline capture (E13.11) | Idempotency keys + conflict detection on sync; duplicates flagged not merged silently | Offline → sync twice test |
+| N-9 | **Website truthfulness abuse** — marketing site presents planned features as live (reputation/compliance) | New brief §6/§19 | Feature-status labels audited against implemented-and-tested list at release | E16.6 review gate |

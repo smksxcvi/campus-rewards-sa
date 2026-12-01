@@ -1,7 +1,12 @@
 # 10 — MVP Backlog (Phase 1: data-first MVP)
 
 **Project:** CRSA · **Phase:** 0 → 1 · **Source:** Brief §2.1 (in scope), §13 (acceptance criteria/launch gates), §15 (delivery phases), Appendix A (screens)
-**Status:** Proposed — CRSA approves scope and acceptance criteria at Phase 0 exit; acceptance criteria are then **fixed** (change control applies).
+**Extended per:** November 2026 brief — new epics **E13** (chain of custody), **E14** (rewards),
+**E15** (commercial records), **E16** (portals), **E17** (public website); §17 acceptance
+crosswalk added; change list in [`14-brief-delta-and-plan.md`](14-brief-delta-and-plan.md)
+**Status:** Phase 0 epics E0–E12 approved at Phase 0 exit (acceptance criteria **fixed** —
+change control applies); E13–E17 pending founder acknowledgement of the new-brief deltas
+(F-1 in doc 14).
 
 **Definition of done (every story):** server-side authorisation enforced · tenant scope tested ·
 auditable where the story touches high-impact actions · automated test written · no PII added
@@ -174,14 +179,93 @@ for a feature-rich demo.*
 
 ---
 
+## Epic E13 — Chain of custody: rounds, batches, sorting, dispatch, recovery (new brief §2.2/§8)
+
+**Goal:** the full nine-stage journey with per-stage weights, evidence and discrepancies.
+Depends on E4–E6. Acceptance criteria trace to new brief §17 "Material traceability testing".
+
+| ID | Item | Acceptance |
+|---|---|---|
+| E13.1 | `collection_round` capture: site, operator, time, recorded weight, source channel | Many deposits link to one round; round weight ≠ deposit sum surfaces a variance, not a silent merge |
+| E13.2 | `material_batch` creation from rounds/deposits; batch code unique per org; status lifecycle | Batch carries its own weight history; totals never double-count across rounds → batches |
+| E13.3 | Sorting/grading: accepted/rejected/contamination with reason codes + evidence | Rejections are visible with reasons; contamination rate computable per batch/site |
+| E13.4 | Inventory movements (in/out/adjustment/write-off) with actor + reason | Every movement attributable; stock view reconciles to batch records |
+| E13.5 | Dispatch via `transfer` (E6) with batch linkage | Declared dispatch quantity distinct from batch weight; chain renders the nine stages |
+| E13.6 | `recovery_confirmation`: partner-recorded outcome (accepted/processed/recycled/rejected/unknown) + proof | **"Recycled" appears only here** — golden test: deposit-only data can never produce a recycled figure |
+| E13.7 | Stage reconciliation pairs: deposit↔collection, collection↔dispatch, dispatch↔received, received↔accepted, recorded↔rejected/contaminated/unaccounted | Each pair computes a saved variance with reason + evidence + authorised adjustment; **originals preserved** (§17) |
+| E13.8 | 100→96→94→92→90 kg golden scenario end-to-end (new brief §8 example) | Report shows all five figures separately; recycled claim = 90 kg accepted/confirmed basis only, labelled |
+| E13.9 | `weight_record` with `measurement_source` (device/operator/estimated/reconciled) + supersession | Detail view shows source per measurement; reconciled weights supersede without deleting |
+| E13.10 | `device` registry + unique `external_reference` dedupe on imports | Re-importing the same file creates no duplicates; swapping a device supplier loses nothing |
+| E13.11 | Offline-tolerant drafts + sync conflict/duplicate handling (where practical) | Synced offline submission either deduplicates or flags a conflict — never double-counts |
+
+## Epic E14 — Rewards: points ledger, catalogue, redemption (new brief §5.1/§10/§15)
+
+**Goal:** server-awarded points traceable to verified transactions; catalogue + redemption
+with real stock. **Points have no rand value; no cash, no P2P.**
+
+| ID | Item | Acceptance |
+|---|---|---|
+| E14.1 | `participant_profile` (pseudonymous, org-scoped, no SA ID/DOB) | Privacy gate: profile creation stores only approved fields (E9.4 checklist) |
+| E14.2 | Points awarded **server-side only** from verified events via versioned `reward_rule_version` | Client cannot set points (API rejects); award = one ledger row linked to the source event (§17 duplicate test) |
+| E14.3 | Duplicate/idempotency protection on award | Same event retried → one award; reversal writes a compensating row, never an edit |
+| E14.4 | Material-specific + campaign-bonus rules engine, configurable, versioned | Rule change affects new events only; historical awards keep their rule version |
+| E14.5 | Reward catalogue: type, points cost, stock, validity, sponsor attribution, versioning | Retired/expired rewards not redeemable; stock decrements atomically with redemption |
+| E14.6 | Redemption flow: request → fulfil with ledger debit + stock decrement (single transaction) | Balance never negative; duplicate redemption blocked; fulfilment audited |
+| E14.7 | Adjustments: approved, reasoned, append-only (with separation of duties) | Adjustment shows actor/reason/approver; original entry unchanged |
+| E14.8 | Student-facing: points balance + history, browse rewards, redeem, dispute a transaction | Balance = sum of ledger (golden test); disputes land in a staff queue with audit |
+| E14.9 | Expiry rules where configured | Expiry produces explicit `expired` ledger rows, not silent deletion |
+| E14.10 | Ledger summaries for dashboards (issued/pending/redeemed/expired/reversed separately) | Categories reconcile to ledger; **no liability valuation** (M10 deferred) |
+
+## Epic E15 — Commercial records: customers, subscriptions, funding, sponsorships (new brief §2.3/§14/§15)
+
+**Goal:** the financial/funding ledger as *records* (Phase 1); full portals later.
+**Money never merges with kg or points.**
+
+| ID | Item | Acceptance |
+|---|---|---|
+| E15.1 | `customer_account` + `contract` (type, value, dates, entitlements, private document) | Contract lifecycle draft→active→expired/terminated audited; document never public |
+| E15.2 | `subscription`: tier, campus scope, cycle, period, renewal date, status | Renewal date surfaced in admin; expired subscription flags entitlements |
+| E15.3 | `invoice` + `payment` records (number unique, status machine, amount paid) | Status transitions enforced; payments reference invoices only |
+| E15.4 | `funding_commitment` with restriction flag and distinct states (pledged/allocated/partially_spent/spent/released) | **Committed ≠ allocated ≠ spent ≠ remaining** shown separately (§2.3); restricted funds never counted as unrestricted income |
+| E15.5 | `budget_allocation` + `expenditure` with evidence | Σ expenditure ≤ Σ allocations enforced; every spend has category + evidence link |
+| E15.6 | `sponsorship` + `campaign` records with budgets, dates, campus scope, recognition | Campaign spend reconciles to allocations; sponsor sees only in-scope aggregates (E15.8) |
+| E15.7 | Reporting on funding states + commercial records (definitions pending M-status) | Reports label record type; no kg/points/money cross-implication anywhere |
+| E15.8 | Access rules: customer sees own account; sponsor sees own campaign scope; no PII to sponsors | Cross-org tests extended to commercial entities (E1.7 suite) |
+| E15.9 | Accounting/tax treatment noted as *founder's accountant decision* in UI/docs | No screen claims statutory accounting compliance |
+
+## Epic E16 — Portals: student, university, operations, master admin (new brief §5)
+
+**Goal:** role-specific views over the shared system (no separate apps), palette applied.
+
+| ID | Item | Acceptance |
+|---|---|---|
+| E16.1 | Student portal (register → associate to institution/campus, history, points, rewards, disputes, notifications) | §17 student tests pass end-to-end; association requires institutional email/approval |
+| E16.2 | University portal (stage-labelled dashboards: deposited/verified/collected/dispatched/received/accepted/confirmed, contamination, participation, targets, monthly/quarterly/annual) | **Aggregate by default** — no personal student data without explicit authorised reason (§5.2) |
+| E16.3 | Operations portal (points, intake with gross/tare/net, scheduling, stock, batches, sorting, dispatch, exceptions, operator history) | Operators cannot silently alter verified deposits (E5 rules apply); mobile-usable |
+| E16.4 | Master administration portal (all reference data, devices, users/roles, records, configs, audit) | Admin actions attributable; **admin cannot bypass audit** (§5.7) |
+| E16.5 | Brand palette + design system applied (`#18365D`, `#2459C4`, `#23966B`, `#F0F3F7`, white; restrained enterprise SaaS) | Consistent across portals; contrast passes WCAG 2.2 AA |
+| E16.6 | Feature-status labelling: operational / under development / planned — never planned as live (§6) | Public + in-app surfaces reviewed against implemented-and-tested list |
+
+## Epic E17 — Public website (new brief §6)
+
+| ID | Item | Acceptance |
+|---|---|---|
+| E17.1 | Site structure: hero, how-it-works (Recycle→Verify→Reward→Recover→Measure), stakeholders, features, rewards, university services, PRO/corporate, traceability, impact, enquiries, FAQs, privacy/terms/contact | All 12 sections present, responsive, mobile-first |
+| E17.2 | Tagline + supporting message + primary CTAs (Explore the platform, Partner with CRSA, University enquiries, Student login) | As specified in §6 |
+| E17.3 | Clear labelling of what is operational vs under development vs planned | §19 truthfulness rule — auditable against the implementation list |
+| E17.4 | Accessible forms (enquiry), no stock-photo/glossy excess, restrained animation | Pa11y/axe check clean; design direction §6 respected |
+| E17.5 | Hosted under CRSA control (own domain/GCP), cost documented before enabling any paid service | Domain/DNS + hosting cost row added to the dependency register first |
+
+---
+
 ## Traceability: §13 launch gates → epics
 
 | §13 Launch gate | Covered by |
 |---|---|
-| Tenant isolation | E1.6, E1.7, E6.1, E6.4 |
+| Tenant isolation | E1.6, E1.7, E6.1, E6.4, E15.8 |
 | Collection event integrity | E4.1, E4.3, E4.4 |
 | Approval history | E5.2, E5.5, E5.6 |
-| Chain of custody | E6.2, E6.3, E8.3 |
+| Chain of custody | E6.2, E6.3, E8.3, **E13.1–E13.9** |
 | Analytics reproducibility | E8.1, E8.2, E8.7 |
 | Privacy | E9.1–E9.6 |
 | Exports | E8.4, E1.6 |
@@ -192,15 +276,38 @@ for a feature-rich demo.*
 | Ownership handover | E0.2, E0.3, E12.4, E12.6 |
 | No unresolved critical/high findings | E7/E10 + pen test (E10.6) |
 
+### New brief §17 acceptance groups → epics
+
+| §17 test group | Covered by |
+|---|---|
+| Student and rewards testing | E14.1–E14.10, E16.1 (register/associate, verified deposit → points, duplicates blocked, redemption, disputes) |
+| Material traceability testing | E13.1–E13.11 + E6.1–E6.5 (deposit→round→batch→sort→dispatch→receipt→acceptance→confirmation, variances visible, corrections preserve history, stage-labelled reports, no false "recycled") |
+| Data ownership / technology independence | E0.1–E0.5, E8.4/E8.5 (CSV/JSON export), E12.1/E12.6, E13.10 (manual + device imports without supplier lock-in), E11.3/E11.4 (tested restore) |
+| Commercial functionality testing | E15.1–E15.9 (customer, subscription, programme budget, allocations/spend, restricted vs income, scoped reports) |
+| Security and reporting testing | E1.5–E1.7, E10.4–E10.6, E8.1–E8.7, E15.8, E11.3/E11.4 |
+
 ## Explicitly not in the Phase 1 backlog
 
-Native apps · RVM/machine control · wallet/stored value/cash-out · AI waste identification ·
-public leaderboards · unrestricted public APIs · data marketplace/warehouse · automated
-environmental claims · participant accounts and reward ledger (**Phase 2**) · SSO unless a
-pilot partner requires it (**flag as scope change first**).
+Native Android/iOS apps · RVM/machine **control** (data *import* is E13.10) · wallet/stored
+value/cash withdrawals · transferable or P2P points · public material marketplace · AI
+chatbots · predictive analytics · automated carbon/environmental claims without approved
+methodology · fleet management · complex warehouse management · SAWPRS integration ·
+separate standalone applications per stakeholder · RVM-specific architecture that prevents
+supplier switching · public leaderboards · unrestricted public APIs · data
+marketplace/warehouse · SSO unless a pilot partner requires it (**flag as scope change
+first**) · PRO/brand/recovery **portals** and the configurable report-builder UI (**Phase 2**,
+per new brief §15 — their data structures are Phase 1, E15).
+
+> **Removed from this list vs Phase 0:** participant accounts, the points ledger and reward
+> redemption are **Phase 1** per the November 2026 brief (now E14/E16.1).
 
 ## Phase 2 preview (for schema compatibility only — not scheduled)
 
-Participant account/PWA · privacy settings for participants · own-activity view · reward
-eligibility + append-only ledger · redemption process · support workflow. Exit condition:
-reward rules approved, liability reconciled, disputes handled, legal review complete.
+PRO portal · brand/sponsor portal · recovery partner portal enhancements · programme &
+campaign management UI · subscription management UI · sponsorship/funding management UI ·
+configurable report builder (saved templates, PDF export, period comparison) · enhanced
+reconciliation + downstream evidence management · advanced inventory controls · offline
+sync enhancements · RVM/weighing-equipment integrations and webhooks (E13.10 is the Phase 1
+manual/CSV foundation) · material marketplace (Phase 4 per new brief §16) · M8–M10 metric
+definitions once approved. Exit conditions: reward rules approved, liability reconciled,
+disputes handled, legal review complete.

@@ -92,7 +92,8 @@ before it is built.
 2. Exact wording of the short notice at the collection point (plain-language review).
 3. Photo/evidence rules — is a model release needed if identifiable people appear?
 4. Consequences and appeal process wording for misconduct (fairness/administrative law).
-5. Any institution-specific overlays needed for Wits/UJ/SMU or other partners?
+5. Any institution-specific overlays needed for the **University of Pretoria (named Phase 1
+   pilot)** or other future partners?
 
 ---
 

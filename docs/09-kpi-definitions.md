@@ -1,8 +1,12 @@
 # 09 — KPI and Metric Definitions
 
-**Project:** CRSA · **Phase:** 0 · **Source:** Brief §6 (reporting, metrics and data products), §6.1–6.3
-**Status:** Proposed — CRSA must approve these definitions at Phase 0 exit; they become
-versioned metric definitions in the `reporting` module (ADR-5).
+**Project:** CRSA · **Phase:** 0 → governing spec for Phase 1 MVP reporting
+**Source:** Brief §6 (reporting, metrics and data products), §6.1–6.3 · **extended per**
+November 2026 brief §11 (stage-labelled reporting) and §12 (EPR readiness)
+**Status:** **M1–M7 approved by the founder for Phase 1** — implement exactly as written
+(they become versioned metric definitions in the `reporting` module, ADR-5).
+**M8–M10: deferred** (see notes at each metric). **M11: framework only — never published
+without qualified approval of the methodology.**
 
 > "Analytics are a core product, not a decorative dashboard. Every metric needs a written
 > definition, units, source fields, inclusion/exclusion rules, refresh timing, owner and
@@ -116,15 +120,45 @@ versioned metric definitions in the `reporting` module (ADR-5).
 | | |
 |---|---|
 | **Definition** | Clearly defined active-user windows; identities deduplicated carefully. Publish **aggregate cohort metrics, not individual comparisons by default**. |
-| **Status** | Phase 2+; requires pseudonymous participant model + re-identification review |
+| **Status** | Formal metric **deferred**; requires pseudonymous participant model + re-identification review. *New brief §15 puts a student portal in Phase 1 — dashboards may show basic operational counts (registered participants, submitters in period) as **ledger summaries**, explicitly not as the approved M9 metric.* |
 | **Version** | v0 (definition reserved) |
 
 ### M10 — Reward liability and redemption (later)
 | | |
 |---|---|
 | **Definition** | Rewards issued, pending, redeemed, expired and reversed **shown separately**; each category reconciled to the ledger and funding source. |
-| **Status** | Phase 2; append-only ledger (`reward_ledger_entry`) |
+| **Status** | Formal metric **deferred**; append-only ledger (`reward_ledger_entry`) exists from Phase 1 — *new brief §11 requires "points issued and redeemed" reporting in Phase 1, delivered as **ledger balance summaries** (raw categories, no derived liability valuation) until M10 is defined and approved.* |
 | **Version** | v0 (definition reserved) |
+
+### Stage-metric map (new brief §11 → approved definitions)
+
+The new brief's reporting list maps onto M1–M7 as follows. **No metric is reported without
+a row here** — anything unmapped stays out of dashboards until defined and approved.
+
+| New brief §11 metric | Maps to | Status |
+|---|---|---|
+| Total student deposits | **M1** (checkpoint: as submitted) | ✅ approved |
+| Total verified deposits | **M2** (collection-site checkpoint) | ✅ approved |
+| Total material collected (operator round) | *new —* stage view of M1/M2 grouped by `collection_round` | Phase 1 stage view; formal metric deferral noted |
+| Total sorted and accepted | *new —* `sorting_grading` accepted amounts per batch | Phase 1 stage view |
+| Total dispatched | *new —* sum of `transfer_line.declared_quantity` | Phase 1 stage view |
+| Total received by recovery partners | *new —* `receipt_confirmation.received_weight` (separate from accepted) | Phase 1 stage view |
+| Total **accepted** by recovery partners | **M2** downstream checkpoint / feeds **M3** | ✅ approved |
+| Confirmed recycling/recovery quantities | **M3** (only from `recovery_confirmation` evidence) | ✅ approved |
+| Contamination and rejection rates | **M4** (denominator stated: submitted or received basis — pick per report, label it) | ✅ approved |
+| Collection point performance | M1/M2/M4 grouped by `site` | ✅ (derived view) |
+| Student participation / active users | **M9** | deferred → ledger summaries only |
+| Points issued and redeemed | **M10** | deferred → ledger summaries only |
+| Reward sponsorship and expenditure | financial ledger (`expenditure`, `budget_allocation`) | Phase 1 records; metric definition pending |
+| Programme funding committed and utilised | financial ledger (`funding_commitment` states) | Phase 1 records; metric definition pending |
+| Cost per kg collected/accepted | **M8** | deferred |
+| Contract and campaign performance | commercial ledger records | Phase 1 records; metric definition pending |
+| EPR-reportable fields (§12: material types, quantities per stage, geography, partners, funding, evidence) | composed from M1–M7 + stage views + ledger records, filtered/exported per PRO template | configurable report builder (Phase 2 UI); data available Phase 1 |
+
+**Attribution rule (new brief §8):** where multiple organisations fund the same programme,
+physical kg is reported **once**; sponsor/PRO shares appear only as clearly labelled
+allocations. **Carbon/environmental figures are not calculated** without an approved
+methodology (§2 rules apply; new brief §11 agrees).
 
 ---
 

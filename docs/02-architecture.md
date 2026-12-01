@@ -5,6 +5,9 @@
 **Status:** Approved in principle — **ADR-3 and ADR-9 have been superseded by approved,
 founder-signed decision records** (see below). Remaining ADRs (1, 2, 4–8, 10) stand as
 proposed and are carried into implementation.
+**Also:** module list extended per the November 2026 brief (see ADR-1 note);
+[`architecture/system-architecture.md`](architecture/system-architecture.md) is the current
+implementation-facing view.
 
 Format: each decision states context, options, decision, and consequences. These are
 ADRs in a single document for review convenience; if approved they may be split into
@@ -39,6 +42,14 @@ modules can later be scaled independently."
 table access outside the owning module's service layer**. Modules communicate through
 internal interfaces, never through ad-hoc joins across module boundaries in application
 code (reporting reads only through governed views).
+
+> **Extended (November 2026 brief):** three modules added to the boundary list —
+> **`rewards`** (points ledger, rules, catalogue, redemption), **`commercial`**
+> (customers, contracts, subscriptions, invoices, funding commitments, sponsorships), and
+> **`devices`** (device registry, external-reference imports) — plus the chain-of-custody
+> entities living inside `collections`/`transfers` (`collection_round`, `material_batch`,
+> `sorting_grading`, `inventory_movement`, `recovery_confirmation`, `weight_record`).
+> Same rules apply: no cross-module table access, reporting reads governed views only.
 
 **Consequences:** simple deployment and backup; module extraction remains possible for
 the one module that proves to need independent scaling (likely `reporting` or `exports`).
