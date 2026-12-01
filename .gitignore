@@ -11,6 +11,8 @@ Desktop.ini
 # Node (used by prototype tooling / later Phase 1)
 node_modules/
 dist/
+*.tsbuildinfo
+*.log
 build/
 coverage/
 *.log
