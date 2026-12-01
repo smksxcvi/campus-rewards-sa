@@ -14,4 +14,7 @@ export class TransfersController {
   @Post(":id/receipt") receipt(@Param("id") id: string, @Body() body: any, @CurrentUser() user: any) {
     return this.svc.confirmReceipt(id, { ...body, receiverOrgId: body.receiverOrgId ?? user.orgId });
   }
+  @Post(":id/recovery") recovery(@Param("id") id: string, @Body() body: any, @CurrentUser() user: any) {
+    return this.svc.confirmRecovery(id, { ...body, orgId: body.orgId ?? user.orgId });
+  }
 }

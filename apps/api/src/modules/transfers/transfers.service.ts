@@ -2,6 +2,7 @@ import { Injectable, ForbiddenException, NotFoundException, BadRequestException 
 import { eq, sql } from "drizzle-orm";
 import { db } from "../../database/db.js";
 import { transfers, transferLines, receiptConfirmations, reconciliationExceptions } from "../../database/schema/06-transfers.js";
+import { recoveryConfirmations } from "../../database/schema/07-recovery.js";
 import { collectionEvents, eventQuantities } from "../../database/schema/04-collections.js";
 
 @Injectable()
@@ -75,7 +76,6 @@ export class TransfersService {
       discrepancyReason: input.discrepancyReason ?? null,
     }).returning();
 
-    // Declared total from lines.
     const lines = await db.select().from(transferLines).where(eq(transferLines.transferId, transferId));
     const declared = lines.reduce((s, l) => s + Number(l.declaredQuantity), 0);
     const received = Number(input.receivedWeight);
@@ -93,5 +93,24 @@ export class TransfersService {
     }
     await db.update(transfers).set({ status: "confirmed", receivedAt: new Date() }).where(eq(transfers.id, transferId));
     return receipt;
+  }
+
+  async confirmRecovery(transferId: string, input: { orgId: string; outcome: "accepted" | "processed" | "recycled" | "rejected" | "unknown"; confirmedAmount?: string; weightUnit?: string; proofReference?: string; confirmedBy?: string; note?: string }) {
+    const [t] = await db.select().from(transfers).where(eq(transfers.id, transferId)).limit(1);
+    if (!t) throw new NotFoundException("transfer not found");
+    if (t.receiverOrgId !== input.orgId && !input.orgId) throw new ForbiddenException();
+    const [existing] = await db.select().from(recoveryConfirmations).where(eq(recoveryConfirmations.transferId, transferId)).limit(1);
+    if (existing) return existing;
+    const [rc] = await db.insert(recoveryConfirmations).values({
+      transferId,
+      orgId: input.orgId,
+      outcome: input.outcome,
+      confirmedAmount: input.confirmedAmount ?? null,
+      weightUnit: input.weightUnit ?? "kg",
+      proofReference: input.proofReference ?? null,
+      confirmedBy: input.confirmedBy ?? null,
+      note: input.note ?? null,
+    }).returning();
+    return rc;
   }
 }
