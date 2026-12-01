@@ -56,7 +56,7 @@ async function main() {
       rejectedForms: ["contaminated", "mixed"],
       standardUnit: "kg",
       reportingCategory: m.code.toLowerCase(),
-      effectiveFrom: new Date("2026-01-01"),
+      effectiveFrom: "2026-01-01",
       approvalStatus: "active",
     });
   }
