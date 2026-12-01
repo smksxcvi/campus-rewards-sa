@@ -18,7 +18,8 @@ recycling operations and impact-data platform.
 | Security baseline / secrets / backups | ✅ `docs/security/` |
 | Legal working drafts (8, **not legally approved**) | ✅ `docs/legal/` — see warning there |
 | `.env.example` (placeholders only) | ✅ root |
-| Application code (NestJS API + React web) | ⏳ next — Priority 2 onward |
+| Application code (NestJS API + React web) | Done (schema, auth, chain-of-custody, reporting, rewards, audit, CSV, web UI); 21 tests green | `apps/`, `packages/` |
+| CI pipeline (GitHub Actions) | Added | `.github/workflows/ci.yml` | ⏳ next — Priority 2 onward |
 | Production hosting / billing | ❌ **not enabled** — founder approval required |
 
 > ⚠️ **No GCP billing, trial upgrade or paid deployment has been made.** Real personal data may
