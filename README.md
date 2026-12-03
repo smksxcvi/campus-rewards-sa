@@ -42,11 +42,11 @@ A working, tested software platform — not just designs:
 ## Run it locally (for developers)
 
 ```bash
-cp .env.example .env          # placeholders only — never real credentials
+cp .env.example .env          # replace local-only placeholders before starting
 pnpm install
 docker compose -f infra/docker-compose.yml up -d   # or a local PostgreSQL
 pnpm db:migrate
-pnpm db:seed                       # idempotent demo data for all six staff roles
+CRSA_DEMO_PASSWORD="choose-a-unique-local-password" pnpm db:seed:synthetic  # local demo accounts
 pnpm dev                           # api :3000 + web :5173
 ```
 
@@ -56,7 +56,7 @@ To rebuild the demo database from scratch (development only, refuses production)
 With the API and web running, `pnpm smoke` signs in as all six roles and checks
 each dashboard summary and all seven report metrics.
 
-Dev password for all seeded accounts: `DevOnly!ChangeMe-2026` (dev only).
+Set `CRSA_DEMO_PASSWORD` to a unique local-only password when seeding. The seed never prints it.
 
 Demo staff accounts (one per role): `platform.admin@crsa.invalid`, `up.admin@crsa.invalid`,
 `collector@crsa.invalid`, `verifier@crsa.invalid`, `transfers@crsa.invalid`,

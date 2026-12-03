@@ -13,7 +13,7 @@
 
 const API = (process.env.SMOKE_API_URL ?? "http://localhost:3000").replace(/\/$/, "");
 const WEB = (process.env.SMOKE_WEB_URL ?? "http://localhost:5173").replace(/\/$/, "");
-const PASSWORD = process.env.SMOKE_PASSWORD ?? "DevOnly!ChangeMe-2026";
+const PASSWORD = process.env.SMOKE_PASSWORD ?? process.env.CRSA_DEMO_PASSWORD;
 
 const ACCOUNTS = [
   ["platform.admin@crsa.invalid", "platform_admin"],
