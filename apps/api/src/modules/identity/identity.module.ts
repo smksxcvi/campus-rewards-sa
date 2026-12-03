@@ -7,6 +7,7 @@ import { MfaService } from "./mfa.service.js";
 import { UsersService } from "./users.service.js";
 import { JwtStrategy } from "./strategies/jwt.strategy.js";
 import { AuthController } from "./auth.controller.js";
+import { MfaController } from "./mfa.controller.js";
 import { JwtAuthGuard } from "./guards/jwt-auth.guard.js";
 import { RolesGuard } from "./guards/roles.guard.js";
 import { OrgScopeGuard } from "./guards/org-scope.guard.js";
@@ -24,7 +25,7 @@ if (process.env.NODE_ENV === "production" && !jwtSecret) {
     }),
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 60 }]),
   ],
-  controllers: [AuthController],
+  controllers: [AuthController, MfaController],
   providers: [AuthService, MfaService, UsersService, JwtStrategy, JwtAuthGuard, RolesGuard, OrgScopeGuard],
   exports: [AuthService, MfaService, UsersService, JwtAuthGuard, RolesGuard, OrgScopeGuard],
 })

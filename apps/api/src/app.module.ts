@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { ScheduleModule } from '@nestjs/schedule';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard } from '@nestjs/throttler';
 import { IdentityModule } from './modules/identity/identity.module.js';
@@ -11,6 +12,7 @@ import { ReportingModule } from './modules/reporting/reporting.module.js';
 import { DashboardModule } from './modules/dashboard/dashboard.module.js';
 import { RewardsModule } from './modules/rewards/rewards.module.js';
 import { PrivacyModule } from './modules/privacy/privacy.module.js';
+import { EvidenceModule } from './modules/evidence/evidence.module.js';
 import { AuditModule } from './modules/audit/audit.module.js';
 import { JwtAuthGuard } from './modules/identity/guards/jwt-auth.guard.js';
 import { RolesGuard } from './modules/identity/guards/roles.guard.js';
@@ -20,7 +22,7 @@ import { AppService } from './app.service.js';
 import { HealthController } from './health/health.controller.js';
 
 @Module({
-  imports: [IdentityModule, OrganisationsModule, SitesModule, CollectionsModule, VerificationModule, TransfersModule, ReportingModule, DashboardModule, RewardsModule, AuditModule, PrivacyModule],
+  imports: [ScheduleModule.forRoot(), IdentityModule, OrganisationsModule, SitesModule, CollectionsModule, VerificationModule, TransfersModule, ReportingModule, DashboardModule, RewardsModule, AuditModule, PrivacyModule, EvidenceModule],
   controllers: [AppController, HealthController],
   providers: [
     AppService,

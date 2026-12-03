@@ -1,4 +1,4 @@
-import { pgTable, uuid, text, timestamp, boolean, jsonb, index, uniqueIndex } from "drizzle-orm/pg-core";
+import { pgTable, uuid, text, timestamp, boolean, integer, jsonb, index, uniqueIndex } from "drizzle-orm/pg-core";
 import { organisations, sites } from "./01-tenants.js";
 
 export const userAccounts = pgTable(
@@ -15,6 +15,9 @@ export const userAccounts = pgTable(
     authSubject: text("auth_subject"),
     mfaEnabled: boolean("mfa_enabled").notNull().default(false),
     mfaSecret: text("mfa_secret"), // restricted; TOTP secret, at-rest encrypted by DB
+    failedLoginCount: integer("failed_login_count").notNull().default(0),
+    lockedUntil: timestamp("locked_until", { withTimezone: true }),
+    sessionsRevokedAt: timestamp("sessions_revoked_at", { withTimezone: true }),
     contactEmail: text("contact_email"),
     passwordHash: text("password_hash"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),

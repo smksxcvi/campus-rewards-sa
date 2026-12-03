@@ -23,8 +23,17 @@ export class AuthService {
     if (!user || !user.passwordHash || user.accountStatus !== "active") {
       throw new UnauthorizedException("invalid credentials");
     }
+    // Lockout check.
+    if (user.lockedUntil && new Date(user.lockedUntil).getTime() > Date.now()) throw new UnauthorizedException("invalid credentials");
     const ok = await argon2.verify(user.passwordHash, password);
-    if (!ok) throw new UnauthorizedException("invalid credentials");
+    if (!ok) {
+      const failed = (user.failedLoginCount ?? 0) + 1;
+      const lockedUntil = failed >= 5 ? new Date(Date.now() + 15 * 60 * 1000) : user.lockedUntil ?? null;
+      await db.update(userAccounts).set({ failedLoginCount: failed, lockedUntil }).where(eq(userAccounts.id, user.id));
+      throw new UnauthorizedException("invalid credentials");
+    }
+    // success: reset failure counter
+    await db.update(userAccounts).set({ failedLoginCount: 0, lockedUntil: null, lastLoginAt: new Date() }).where(eq(userAccounts.id, user.id));
 
     if (user.mfaEnabled || (PRIVILEGED_ROLES.has(user.role) && !DEV_MFA_BYPASS)) {
       // Privileged roles must have MFA enrolled in production; never silently skip.
@@ -75,6 +84,11 @@ export class AuthService {
     if (payload.purpose !== "refresh") throw new UnauthorizedException("invalid refresh token");
     const [user] = await db.select().from(userAccounts).where(eq(userAccounts.id, payload.sub)).limit(1);
     if (!user || user.accountStatus !== "active") throw new UnauthorizedException("invalid refresh token");
+    // Session revocation: reject tokens issued before sessions were revoked.
+    const iat = (payload as { iat?: number }).iat;
+    const iatMs = typeof iat === "number" ? iat * 1000 : 0;
+    const revokedAt = user.sessionsRevokedAt ? new Date(user.sessionsRevokedAt).getTime() : 0;
+    if (revokedAt && iatMs < revokedAt) throw new UnauthorizedException("session revoked");
     return this.issueTokens(user);
   }
 }
