@@ -21,7 +21,7 @@ const SCAN_MODE = process.env.EVIDENCE_SCAN_MODE ?? (process.env.NODE_ENV === "p
 const SECRET =
   process.env.EVIDENCE_SIGNING_KEY ??
   process.env.JWT_SIGNING_KEY ??
-  "dev-only-insecure-key-change-me-please-32chars";
+  "dev-only-insecure-key-change-me";
 
 @Injectable()
 export class EvidenceService {
