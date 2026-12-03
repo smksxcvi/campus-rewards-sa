@@ -21,11 +21,13 @@ const NAV: Record<string, NavItem[]> = {
   platform_admin: [
     { to: "/dashboard", label: "Tenant health", icon: "▦" },
     { to: "/collections", label: "Collections", icon: "▤" },
+    { to: "/transfers", label: "Transfers", icon: "⇄" },
     { to: "/reports", label: "Reports", icon: "◫" },
   ],
   org_admin: [
     { to: "/dashboard", label: "Overview", icon: "▦" },
     { to: "/collections", label: "Collections", icon: "▤" },
+    { to: "/transfers", label: "Transfers", icon: "⇄" },
     { to: "/reports", label: "Reports", icon: "◫" },
   ],
   verifier: [
@@ -41,6 +43,7 @@ const NAV: Record<string, NavItem[]> = {
   ],
   transfers_officer: [
     { to: "/dashboard", label: "Overview", icon: "▦" },
+    { to: "/transfers", label: "Transfers", icon: "⇄" },
     { to: "/collections", label: "Collections", icon: "▤" },
     { to: "/reports", label: "Reports", icon: "◫" },
   ],
@@ -89,9 +92,13 @@ export default function Layout() {
         ? { title: "Collections", crumb: "Operations" }
         : location.pathname === "/verify"
           ? { title: "Verification queue", crumb: "Operations" }
-          : location.pathname === "/reports"
-            ? { title: "Reports & exports", crumb: "Reporting" }
-            : { title: "Portal", crumb: "Campus Rewards SA" };
+          : location.pathname === "/transfers"
+            ? { title: "Transfers & reconciliation", crumb: "Operations" }
+            : location.pathname === "/account"
+              ? { title: "Your account", crumb: "Settings" }
+              : location.pathname === "/reports"
+                ? { title: "Reports & exports", crumb: "Reporting" }
+                : { title: "Portal", crumb: "Campus Rewards SA" };
 
   useEffect(() => {
     document.title = `${page.title} · Campus Rewards SA`;
@@ -103,8 +110,8 @@ export default function Layout() {
     year: "numeric",
   }).format(new Date());
 
-  const signOut = () => {
-    logout();
+  const signOut = async () => {
+    await logout();
     navigate("/login", { replace: true });
   };
 
@@ -142,7 +149,8 @@ export default function Layout() {
           </div>
           <div className="foot-links">
             <Link to="/">Back to website</Link>
-            <button type="button" onClick={signOut}>
+            <Link to="/account">Account</Link>
+            <button type="button" onClick={() => void signOut()}>
               Sign out
             </button>
           </div>

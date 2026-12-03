@@ -10,6 +10,8 @@ import Dashboard from "./pages/Dashboard";
 import Collections from "./pages/Collections";
 import Verify from "./pages/Verify";
 import Reports from "./pages/Reports";
+import Transfers from "./pages/Transfers";
+import Account from "./pages/Account";
 import { AUDIENCE_CONTENT } from "./content/site";
 
 function RequireRole({ roles, children }: { roles: string[]; children: React.ReactNode }) {
@@ -53,6 +55,15 @@ export default function App() {
           }
         />
         <Route path="/reports" element={<Reports />} />
+        <Route
+          path="/transfers"
+          element={
+            <RequireRole roles={["transfers_officer", "org_admin", "platform_admin"]}>
+              <Transfers />
+            </RequireRole>
+          }
+        />
+        <Route path="/account" element={<Account />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

@@ -1,14 +1,25 @@
-import { BadRequestException, Body, Controller, Post, UnauthorizedException } from "@nestjs/common";
-import { eq, and } from "drizzle-orm";
+import { BadRequestException, Body, Controller, Get, Post, UnauthorizedException } from "@nestjs/common";
+import { and, eq, isNull } from "drizzle-orm";
 import { db } from "../../database/db.js";
 import { userAccounts } from "../../database/schema/02-identity.js";
 import { mfaRecoveryCodes } from "../../database/schema/10-mfa.js";
 import { MfaService } from "./mfa.service.js";
 import { CurrentUser } from "./decorators/current-user.decorator.js";
 
-@Controller("auth/mfa")
+@Controller("auth/mfa/manage")
 export class MfaController {
   constructor(private mfa: MfaService) {}
+
+  @Get("status")
+  async status(@CurrentUser() u: any) {
+    const [user] = await db.select().from(userAccounts).where(eq(userAccounts.id, u.sub)).limit(1);
+    if (!user) throw new UnauthorizedException();
+    const remaining = await db
+      .select({ id: mfaRecoveryCodes.id })
+      .from(mfaRecoveryCodes)
+      .where(and(eq(mfaRecoveryCodes.userId, u.sub), isNull(mfaRecoveryCodes.usedAt)));
+    return { mfaEnabled: user.mfaEnabled, recoveryCodesRemaining: remaining.length };
+  }
 
   @Post("enrol")
   async enrol(@CurrentUser() u: any) {
@@ -23,7 +34,7 @@ export class MfaController {
   async enable(@Body() body: { code: string }, @CurrentUser() u: any) {
     const [user] = await db.select().from(userAccounts).where(eq(userAccounts.id, u.sub)).limit(1);
     if (!user?.mfaSecret) throw new BadRequestException("call /enrol first");
-    if (!this.mfa.verify(body.code, user.mfaSecret)) throw new BadRequestException("invalid code");
+    if (!(await this.mfa.verify(body.code, user.mfaSecret))) throw new BadRequestException("invalid code");
     await db.update(userAccounts).set({ mfaEnabled: true }).where(eq(userAccounts.id, user.id));
     const { plaintext, hashes } = this.mfa.generateRecoveryCodes(8);
     await db.delete(mfaRecoveryCodes).where(eq(mfaRecoveryCodes.userId, user.id));

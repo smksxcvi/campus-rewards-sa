@@ -10,10 +10,10 @@ export class MfaService {
     return { secret, otpauthUrl };
   }
 
-  verify(token: string, secret: string): boolean {
+  async verify(token: string, secret: string): Promise<boolean> {
     try {
-      const res = verify({ token, secret });
-      return (res as { valid?: boolean })?.valid === true;
+      const res = await verify({ token, secret });
+      return res?.valid === true;
     } catch {
       return false;
     }

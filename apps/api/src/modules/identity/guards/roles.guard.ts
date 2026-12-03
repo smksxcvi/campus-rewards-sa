@@ -1,16 +1,20 @@
 import { Injectable, CanActivate, ExecutionContext, ForbiddenException } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
-import { ROLES_KEY } from "../decorators/roles.decorator.js";
+import { IS_PUBLIC_KEY, ROLES_KEY } from "../decorators/roles.decorator.js";
 
 @Injectable()
 export class RolesGuard implements CanActivate {
   constructor(private reflector: Reflector) {}
+
   canActivate(ctx: ExecutionContext): boolean {
-    const required = this.reflector.getAllAndOverride<string[]>(ROLES_KEY, [ctx.getHandler(), ctx.getClass()]);
-    if (!required || required.length === 0) return true; // default-deny handled by JwtAuthGuard for authed routes; public routes skip
+    const targets = [ctx.getHandler(), ctx.getClass()];
+    if (this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, targets)) return true;
+
+    const required = this.reflector.getAllAndOverride<string[]>(ROLES_KEY, targets);
+    if (!required || required.length === 0) return true; // default-deny handled by JwtAuthGuard for authed routes
     const req = ctx.switchToHttp().getRequest();
     const user = req.user as { roles?: string[] } | undefined;
-    if (!user?.roles?.some((r) => required.includes(r))) throw new ForbiddenException();
+    if (!user?.roles?.some((role) => required.includes(role))) throw new ForbiddenException();
     return true;
   }
 }

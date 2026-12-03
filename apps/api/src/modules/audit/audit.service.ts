@@ -4,7 +4,7 @@ import { auditEvents } from "../../database/schema/05-audit.js";
 
 @Injectable()
 export class AuditService {
-  async log(input: { orgId: string | null; actorId: string | null; actorType?: "user" | "service" | "system"; action: string; objectType: string; objectId?: string | null; success?: boolean; failureReason?: string; reason?: string; beforeAfter?: unknown; correlationId?: string; sourceIp?: string }) {
+  async log(input: { orgId: string | null; actorId: string | null; actorType?: "user" | "service" | "system"; action: string; objectType: string; objectId?: string | null; success?: boolean; failureReason?: string | null; reason?: string | null; beforeAfter?: unknown; correlationId?: string; sourceIp?: string }) {
     await db.insert(auditEvents).values({
       orgId: input.orgId ?? null,
       actorId: input.actorId ?? null,

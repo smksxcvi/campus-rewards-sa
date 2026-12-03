@@ -13,6 +13,13 @@ export class OrganisationsController {
     return this.svc.listForUser(user);
   }
 
+  /** Receiver directory for transfer dispatch. Names only, active organisations. */
+  @Roles("transfers_officer", "org_admin", "platform_admin")
+  @Get("directory")
+  directory(@CurrentUser() user: any) {
+    return this.svc.directoryForUser(user);
+  }
+
   @Get(":id")
   get(@Param("id") id: string, @CurrentUser() user: any) {
     return this.svc.findById(id, user);

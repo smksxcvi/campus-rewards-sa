@@ -23,6 +23,21 @@ export class OrganisationsService {
     return org;
   }
 
+  /** Active receiver organisations for transfer dispatch. */
+  async directoryForUser(user: { orgId: string | null; roles: string[] }) {
+    if (!user.orgId && !user.roles.includes("platform_admin")) return [];
+    return db
+      .select({
+        id: organisations.id,
+        displayName: organisations.displayName,
+        orgType: organisations.orgType,
+        status: organisations.status,
+      })
+      .from(organisations)
+      .where(eq(organisations.status, "active"))
+      .orderBy(organisations.displayName);
+  }
+
   async create(input: { legalName: string; displayName: string; orgType: string }, actorId: string) {
     const [org] = await db.insert(organisations).values({
       legalName: input.legalName,

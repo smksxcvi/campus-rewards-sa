@@ -77,7 +77,7 @@ export function transferStatus(status: string): { label: string; tone: StatusTon
     case "received":
       return { label: "Received", tone: "ok" };
     case "confirmed":
-      return { label: "Recovery confirmed", tone: "ok" };
+      return { label: "Receipt confirmed", tone: "ok" };
     case "exception":
       return { label: "Exception", tone: "bad" };
     default:
