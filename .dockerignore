@@ -1,0 +1,16 @@
+**/node_modules
+**/dist
+**/.turbo
+**/*.tsbuildinfo
+.git
+.github
+.vscode
+prototype
+docs
+infra
+apps/api/test
+apps/api/err.log
+apps/api/out.log
+.env
+.env.*
+!.env.example

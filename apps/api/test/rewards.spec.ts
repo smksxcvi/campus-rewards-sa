@@ -69,7 +69,7 @@ describe("rewards (E14): server-side award, idempotency, catalogue, redemption",
     expect(bal).toBe(70);
     const cat = await svc.listCatalogue(orgId);
     const updated = cat.find((c: any) => c.id === item.id);
-    expect(updated.stockQuantity).toBe(4);
+    expect(updated?.stockQuantity).toBe(4);
   });
 
   it("redeem with insufficient points is rejected", async () => {

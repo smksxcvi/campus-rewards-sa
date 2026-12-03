@@ -1,0 +1,34 @@
+:root {
+  /* Brand */
+  --navy: #18365d;
+  --accent: #2459c4;
+  --accent-dark: #18365d;
+  --accent-soft: #edf2fc;
+  --brand-green: #23966b;
+
+  /* Surfaces */
+  --bg: #ffffff;
+  --bg-soft: #f0f3f7;
+  --bg-header: #f5f7fa;
+  --line: #e1e6ed;
+  --line-strong: #c8d1dd;
+
+  /* Text */
+  --text: #1f2328;
+  --text-soft: #4b5563;
+  --text-faint: #6b7280;
+
+  /* Semantic */
+  --ok: #1b7a56;
+  --ok-soft: #e9f6f0;
+  --amber: #8a5a00;
+  --amber-soft: #fdf6e7;
+  --red: #b3261e;
+  --red-soft: #fdf0ef;
+
+  /* Layout */
+  --radius: 6px;
+  --sidebar-w: 232px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}

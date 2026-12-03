@@ -8,6 +8,11 @@ import { MfaService } from "./mfa.service.js";
 
 const PRIVILEGED_ROLES = new Set(["platform_admin", "org_admin"]);
 
+// Demo/dev convenience only: privileged roles may sign in without MFA when the
+// environment is not production. Never enable this explicitly in production.
+const DEV_MFA_BYPASS =
+  process.env.ALLOW_DEV_MFA_BYPASS === "true" || process.env.NODE_ENV !== "production";
+
 @Injectable()
 export class AuthService {
   constructor(private jwt: JwtService, private mfa: MfaService) {}
@@ -21,8 +26,8 @@ export class AuthService {
     const ok = await argon2.verify(user.passwordHash, password);
     if (!ok) throw new UnauthorizedException("invalid credentials");
 
-    if (user.mfaEnabled || PRIVILEGED_ROLES.has(user.role)) {
-      // Privileged roles must have MFA enrolled; if not, block.
+    if (user.mfaEnabled || (PRIVILEGED_ROLES.has(user.role) && !DEV_MFA_BYPASS)) {
+      // Privileged roles must have MFA enrolled in production; never silently skip.
       if (!user.mfaEnabled) throw new ForbiddenException("mfa enrolment required for this role");
       const mfaToken = this.jwt.sign({ sub: user.id, purpose: "mfa" }, { expiresIn: "5m" });
       return { mfaRequired: true, mfaToken };

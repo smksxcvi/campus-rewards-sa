@@ -107,6 +107,10 @@ for a feature-rich demo.*
 ## Epic E7 — Dashboard & operational usability
 *Priority 5*
 
+**Status:** the role-aware staff shell and all six role dashboards are implemented against
+`GET /dashboard/summary` (loading, empty, stale and error states included). E7.2 filters and
+E7.3 offline draft persistence remain open.
+
 | ID | Story | Acceptance criteria |
 |---|---|---|
 | E7.1 | Overview: 4–6 KPIs with definitions, exceptions above trends, freshness timestamps | Each KPI links its definition; exceptions render before charts |
@@ -236,6 +240,12 @@ with real stock. **Points have no rand value; no cash, no P2P.**
 ## Epic E16 — Portals: student, university, operations, master admin (new brief §5)
 
 **Goal:** role-specific views over the shared system (no separate apps), palette applied.
+
+**Status:** the six staff roles (`platform_admin`, `org_admin`, `collector`, `verifier`,
+`transfers_officer`, `finance_reporter`) now share one sign-in and role-aware shell built on
+the brand palette. University, operations and master-admin dashboards are live; their detail
+screens remain open. The student portal (E16.1) is deferred because participant
+authentication does not exist yet.
 
 | ID | Item | Acceptance |
 |---|---|---|

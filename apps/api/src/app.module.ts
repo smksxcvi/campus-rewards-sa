@@ -8,6 +8,7 @@ import { CollectionsModule } from './modules/collections/collections.module.js';
 import { VerificationModule } from './modules/verification/verification.module.js';
 import { TransfersModule } from './modules/transfers/transfers.module.js';
 import { ReportingModule } from './modules/reporting/reporting.module.js';
+import { DashboardModule } from './modules/dashboard/dashboard.module.js';
 import { RewardsModule } from './modules/rewards/rewards.module.js';
 import { PrivacyModule } from './modules/privacy/privacy.module.js';
 import { AuditModule } from './modules/audit/audit.module.js';
@@ -19,7 +20,7 @@ import { AppService } from './app.service.js';
 import { HealthController } from './health/health.controller.js';
 
 @Module({
-  imports: [IdentityModule, OrganisationsModule, SitesModule, CollectionsModule, VerificationModule, TransfersModule, ReportingModule, RewardsModule, AuditModule, PrivacyModule],
+  imports: [IdentityModule, OrganisationsModule, SitesModule, CollectionsModule, VerificationModule, TransfersModule, ReportingModule, DashboardModule, RewardsModule, AuditModule, PrivacyModule],
   controllers: [AppController, HealthController],
   providers: [
     AppService,

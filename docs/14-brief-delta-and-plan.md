@@ -44,8 +44,9 @@ planned features as live" · GCP hosting decision and approval gates (ADR-9) · 
 - **Rewards:** points must **not** have a fixed rand value; no cash/P2P in MVP (§10) — matches
   earlier scope decisions, but redemption itself is now built.
 - **Design direction:** new palette — navy `#18365D`, cobalt `#2459C4`, green `#23966B`,
-  light grey `#F0F3F7`, white; restrained enterprise SaaS (§6). The prototype's green-forward
-  theme needs a palette pass.
+  light grey `#F0F3F7`, white; restrained enterprise SaaS (§6). This is now applied in
+  `apps/web` through `styles/tokens.css`; text green is darkened to `#1B7A56` so normal
+  text clears WCAG AA on white, while `#23966B` remains the fill colour.
 
 ## 2. Document update plan (docs maintained alongside code)
 
@@ -59,7 +60,7 @@ planned features as live" · GCP hosting decision and approval gates (ADR-9) · 
 | `docs/08-privacy-popia-review.md` + `docs/legal/*` | Replace Wits/UJ/SMU examples with UP; add sponsor/PRO visibility rules (§5.5) | Medium | ✅ done |
 | `docs/12-mvp-estimate.md` | Re-estimate with new Phase 1 scope (rewards + commercial + website + student portal) | Medium — founder visibility | ⏳ ranges restatement pending F-1 acknowledgement (note added) |
 | `docs/02-architecture.md` | Note new brief as source; module list grows (`rewards`, `commercial`) | Medium | ✅ done |
-| `prototype/` | Palette pass to brand colors; add screens for student portal, rewards, commercial admin, chain-of-custody view | Medium | ⏳ next (UI pass) |
+| `prototype/` | Palette pass to brand colors; add screens for student portal, rewards, commercial admin, chain-of-custody view | Medium | ✅ brand tokens ported into `apps/web`; remaining prototype screens are superseded by the live portal |
 | `docs/07-threat-model.md` | Add fraud vectors: points forgery, sponsor data exposure, attribution misuse | Medium | ✅ done (§7, N-1…N-9) |
 
 ## 3. Revised implementation plan (priorities preserved, scope extended)
@@ -71,16 +72,16 @@ automation.**
 | Priority | Work | Notes |
 |---|---|---|
 | **0 (now)** | Audit ✅, decision docs ✅, security/legal docs ✅, `.env.example` ✅, this delta ✅ | Complete with this commit |
-| **1** | Docs updates per §2 above (ERD/dictionary/backlog/KPI refresh) | ✅ **done** (except prototype palette pass + estimate restatement) — unblocks coding |
+| **1** | Docs updates per §2 above (ERD/dictionary/backlog/KPI refresh) | ✅ **done** (prototype palette applied in `apps/web`; estimate restatement pending) — unblocks coding |
 | **2** | **Data architecture:** migrations for orgs/sites/users/materials + **three-ledger schema** (material, rewards, commercial skeleton), idempotency, append-only audit, RLS | Greenfield — no migration burden (audit §7) |
 | **3** | **Auth & permissions:** ADR-3 (Argon2id, TOTP MFA, default-deny RBAC, org/site scoping, cross-tenant tests) | |
 | **4** | **Core workflows:** manual intake + weighing with source attribution → verification → collection → sorting/batch → dispatch → **recovery receipt/acceptance** → reconciliation with per-stage discrepancies (§2.2 example as golden test: 100→96→94→92→90) | |
 | **5** | **Rewards:** points ledger (server-side awarding, duplicate prevention), rules engine, catalogue, redemption, adjustment audit | New vs Phase 0 |
 | **6** | **Commercial records:** university customer, contracts/subscriptions/invoices, PRO programme + funding commitments, sponsorship/budget structures (data model + admin CRUD; full portals later) | New vs Phase 0 |
 | **7** | **Reporting M1–M7** with synthetic golden tests + stage-labelled metrics + CSV; suppression; attribution labels | M8–M10 deferred; M11 framework only, unpublished |
-| **8** | **Student portal + role dashboards** (university, operations, master admin) per `prototype/` + palette pass | |
+| **8** | **Student portal + role dashboards** (university, operations, master admin) per `prototype/` + palette pass | ✅ six staff dashboards and the role-aware shell are live; student portal deferred until participant auth exists |
 | **9** | **Security & privacy hardening:** baseline checklist, DSR/retention tooling, evidence handling | Launch gate |
-| **10** | **Public website** (§6 IA, truthful feature-status labelling) | Can proceed in parallel with 7–9 |
+| **10** | **Public website** (§6 IA, truthful feature-status labelling) | ✅ rebuilt in `apps/web` with a real staff sign-in path; Lovable site can redirect or retire |
 | **11** | **GCP deployment prep:** IaC + pipeline only — **no paid resources, no billing** | Founder-gated |
 
 **Phase 2+ (not now):** PRO/brand/recovery portals, report builder UI, offline sync,

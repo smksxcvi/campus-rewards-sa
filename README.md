@@ -51,6 +51,10 @@ pnpm dev                                           # api :3000 + web :5173
 
 Dev password for all seeded accounts: `DevOnly!ChangeMe-2026` (dev only).
 
+Demo staff accounts (one per role): `platform.admin@crsa.invalid`, `up.admin@crsa.invalid`,
+`collector@crsa.invalid`, `verifier@crsa.invalid`, `transfers@crsa.invalid`,
+`finance@crsa.invalid`. The public site is at `/`; staff sign-in is at `/login`.
+
 ## Key decisions (already made)
 
 - **Hosting:** Google Cloud Platform — Johannesburg region for production data,

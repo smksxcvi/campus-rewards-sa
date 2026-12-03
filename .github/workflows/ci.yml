@@ -35,6 +35,7 @@ jobs:
       - run: pnpm --filter @crsa/api db:migrate
         env:
           DATABASE_URL: postgres://crsa:crsa@localhost:5432/crsa
+      - run: pnpm --filter @crsa/shared build
       - run: pnpm --filter @crsa/api build
       - run: pnpm --filter @crsa/web build
       - run: pnpm --filter @crsa/api test

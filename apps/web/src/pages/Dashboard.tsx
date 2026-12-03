@@ -1,38 +1,83 @@
 import { useEffect, useState } from "react";
+import type { DashboardSummary } from "@crsa/shared";
 import { useAuth, apiFetch } from "../lib/auth";
+import OrgAdminDashboard from "../components/dashboards/OrgAdminDashboard";
+import VerifierDashboard from "../components/dashboards/VerifierDashboard";
+import CollectorDashboard from "../components/dashboards/CollectorDashboard";
+import TransfersDashboard from "../components/dashboards/TransfersDashboard";
+import FinanceDashboard from "../components/dashboards/FinanceDashboard";
+import PlatformDashboard from "../components/dashboards/PlatformDashboard";
+
+function Loading() {
+  return (
+    <div className="panel" aria-busy="true" aria-live="polite">
+      <div className="panel-body">
+        <p className="metric-note">Loading your dashboard…</p>
+        <div className="skeleton-row" />
+        <div className="skeleton-row" style={{ width: "72%" }} />
+        <div className="skeleton-row" style={{ width: "84%" }} />
+      </div>
+    </div>
+  );
+}
 
 export default function Dashboard() {
   const { token } = useAuth();
-  const [kpis, setKpis] = useState<any>(null);
+  const [data, setData] = useState<DashboardSummary | null>(null);
   const [err, setErr] = useState("");
+
   useEffect(() => {
-    const from = "2026-01-01"; const to = "2026-12-31";
-    Promise.all([
-      apiFetch(`/reports/m1?from=${from}T00:00:00Z&to=${to}T23:59:59Z`, token),
-      apiFetch(`/reports/m2?from=${from}T00:00:00Z&to=${to}T23:59:59Z&checkpoint=collection`, token),
-      apiFetch(`/reports/m3?from=${from}T00:00:00Z&to=${to}T23:59:59Z`, token),
-      apiFetch(`/reports/m4?from=${from}T00:00:00Z&to=${to}T23:59:59Z`, token),
-    ]).then(([m1, m2, m3, m4]) => setKpis({ m1, m2, m3, m4 })).catch((e) => setErr(String(e)));
+    let cancelled = false;
+    setData(null);
+    setErr("");
+    apiFetch("/dashboard/summary", token)
+      .then((summary: DashboardSummary) => {
+        if (!cancelled) setData(summary);
+      })
+      .catch((e) => {
+        if (!cancelled) setErr(e instanceof Error ? e.message : String(e));
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [token]);
 
-  const card = (label: string, value: any, unit = "kg") => (
-    <div style={{ background: "white", padding: 16, borderRadius: 8, minWidth: 160 }}>
-      <div style={{ fontSize: 12, color: "#555" }}>{label}</div>
-      <div style={{ fontSize: 24, fontWeight: 700, color: "#18365D", marginTop: 4 }}>{value ?? "—"} <span style={{ fontSize: 12, fontWeight: 400 }}>{unit}</span></div>
-    </div>
-  );
+  if (err) {
+    return (
+      <div className="content">
+        <div className="alert alert-bad" role="alert">
+          <span className="ico" aria-hidden="true">
+            ✕
+          </span>
+          <span>
+            <strong>The dashboard could not load.</strong>
+            {err}
+          </span>
+        </div>
+        <p className="page-foot">
+          If this is a fresh deployment, confirm the API is running and that your account has a role and organisation
+          scope.
+        </p>
+      </div>
+    );
+  }
+
+  if (!data) {
+    return (
+      <div className="content">
+        <Loading />
+      </div>
+    );
+  }
 
   return (
-    <div>
-      <h1 style={{ color: "#18365D" }}>Dashboard</h1>
-      {err && <p style={{ color: "#c00" }}>{err}</p>}
-      <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginTop: 16 }}>
-        {card("Submitted (M1)", kpis?.m1?.value)}
-        {card("Accepted, collection site (M2)", kpis?.m2?.value)}
-        {card("Downstream-confirmed (M3)", kpis?.m3?.value)}
-        {card("Rejected (M4)", kpis?.m4?.value)}
-      </div>
-      <p style={{ marginTop: 24, fontSize: 13, color: "#666" }}>Chain-of-custody quantities are never interchangeable. Missing downstream data renders as unknown, never zero.</p>
+    <div className="content">
+      {data.role === "org_admin" && <OrgAdminDashboard data={data} />}
+      {data.role === "verifier" && <VerifierDashboard data={data} />}
+      {data.role === "collector" && <CollectorDashboard data={data} />}
+      {data.role === "transfers_officer" && <TransfersDashboard data={data} />}
+      {data.role === "finance_reporter" && <FinanceDashboard data={data} />}
+      {data.role === "platform_admin" && <PlatformDashboard data={data} />}
     </div>
   );
 }

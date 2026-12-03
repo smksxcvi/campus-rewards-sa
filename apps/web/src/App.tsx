@@ -1,22 +1,57 @@
 import { Routes, Route, Navigate } from "react-router-dom";
+import SiteLayout from "./components/SiteLayout";
 import Layout from "./components/Layout";
 import Protected from "./components/Protected";
+import { useAuth } from "./lib/auth";
 import Login from "./pages/Login";
 import Landing from "./pages/Landing";
+import AudiencePage from "./pages/AudiencePage";
 import Dashboard from "./pages/Dashboard";
 import Collections from "./pages/Collections";
 import Verify from "./pages/Verify";
 import Reports from "./pages/Reports";
+import { AUDIENCE_CONTENT } from "./content/site";
+
+function RequireRole({ roles, children }: { roles: string[]; children: React.ReactNode }) {
+  const { user, loading } = useAuth();
+  if (loading) return null;
+  if (!user || !user.roles.some((role) => roles.includes(role))) {
+    return <Navigate to="/dashboard" replace />;
+  }
+  return <>{children}</>;
+}
 
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<Landing />} />
+      <Route element={<SiteLayout />}>
+        <Route path="/" element={<Landing />} />
+        <Route path="/universities" element={<AudiencePage audience={AUDIENCE_CONTENT.universities} />} />
+        <Route path="/students" element={<AudiencePage audience={AUDIENCE_CONTENT.students} />} />
+        <Route path="/brands" element={<AudiencePage audience={AUDIENCE_CONTENT.brands} />} />
+        <Route
+          path="/recovery-partners"
+          element={<AudiencePage audience={AUDIENCE_CONTENT["recovery-partners"]} />}
+        />
+      </Route>
       <Route path="/login" element={<Login />} />
-      <Route element={<Protected><Layout /></Protected>}>
+      <Route
+        element={
+          <Protected>
+            <Layout />
+          </Protected>
+        }
+      >
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/collections" element={<Collections />} />
-        <Route path="/verify" element={<Verify />} />
+        <Route
+          path="/verify"
+          element={
+            <RequireRole roles={["verifier", "org_admin", "platform_admin"]}>
+              <Verify />
+            </RequireRole>
+          }
+        />
         <Route path="/reports" element={<Reports />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

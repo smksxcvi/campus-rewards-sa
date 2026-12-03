@@ -66,7 +66,7 @@ CRSA controls everything.
 |---|---|---|
 | API | **NestJS (Node 22 LTS, TypeScript)** | Modular-by-default (fits ADR-1), guards/interceptors for RBAC + audit, OpenAPI generation for the documented-API requirement, DI, mature testing story. |
 | Frontend | **React 19 + Vite + TypeScript** | Responsive SPA (PWA-capable later); no server-rendering need for an authenticated ops tool; fast dev loop. |
-| UI | **Tailwind CSS + Radix-based accessible components** (or equivalent headless kit) | §7.1 restrained data-forward design; Radix gives focus/keyboard/screen-reader behaviour toward WCAG 2.2 AA. Tables via a data-grid component. |
+| UI | **Plain CSS + a design-token layer ported from `prototype/`** (Radix only where an interactive primitive genuinely needs it) | §7.1 restrained data-forward design without a utility-CSS or component-kit dependency; shared tokens keep the public site and staff portal visually consistent toward WCAG 2.2 AA. |
 | Data access | **Drizzle ORM + SQL migrations** | Type-safe, stays close to SQL (governed views, audit queries, reporting), no opaque query engine; migrations are plain reviewed SQL. *Alternative considered: Prisma — more polish, but its query engine and migration DSL add opacity for an audit-heavy, SQL-first product.* |
 | Database | **PostgreSQL 16+** | Brief's stated preference; integrity constraints, transactional audit relationships, window/aggregate queries for reporting views. |
 | API style | **REST + OpenAPI 3.1**, JSON | Brief: "documented REST API or equivalent standard interface"; portable and testable. |

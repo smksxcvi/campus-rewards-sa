@@ -11,10 +11,17 @@ import { JwtAuthGuard } from "./guards/jwt-auth.guard.js";
 import { RolesGuard } from "./guards/roles.guard.js";
 import { OrgScopeGuard } from "./guards/org-scope.guard.js";
 
+const jwtSecret = process.env.JWT_SIGNING_KEY;
+if (process.env.NODE_ENV === "production" && !jwtSecret) {
+  throw new Error("JWT_SIGNING_KEY is required in production");
+}
+
 @Module({
   imports: [
     PassportModule.register({ defaultStrategy: "jwt" }),
-    JwtModule.register({}),
+    JwtModule.register({
+      secret: jwtSecret ?? "dev-only-insecure-key-change-me",
+    }),
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 60 }]),
   ],
   controllers: [AuthController],
