@@ -235,8 +235,6 @@ export default function Login() {
           <div className="site-auth-foot">
             Participant accounts are not open yet.{" "}
             <Link to="/students">Read about the student model</Link>.
-            {import.meta.env.DEV && (
-            )}
           </div>
         </div>
       </main>
