@@ -11,7 +11,9 @@
     "test": "turbo run test",
     "smoke": "node scripts/smoke.mjs",
     "db:migrate": "pnpm --filter @crsa/api run db:migrate",
-    "db:seed:synthetic": "pnpm --filter @crsa/api run db:seed:synthetic"
+    "db:seed": "pnpm --filter @crsa/api run db:seed",
+    "db:seed:synthetic": "pnpm --filter @crsa/api run db:seed:synthetic",
+    "db:demo:reset": "pnpm --filter @crsa/api run db:demo:reset"
   },
   "devDependencies": {
     "turbo": "^2.0.0"

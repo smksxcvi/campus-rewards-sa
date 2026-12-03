@@ -17,13 +17,14 @@ through to recovery partners, and everyone gets honest, stage-labelled reporting
 
 A working, tested software platform — not just designs:
 
-- **Backend** (`apps/api`): a NestJS API with 19 database tables covering
+- **Backend** (`apps/api`): a NestJS API with 26 database tables covering
   organisations, sites, users, materials, collection events, transfers, receipts,
   reconciliation, recovery confirmations, rewards, audit log, privacy requests.
-- **Frontend** (`apps/web`): a React web app — public landing page, sign-in,
-  dashboard, collection capture, verification queue, reports.
+- **Frontend** (`apps/web`): a React web app — public marketing site, staff sign-in,
+  six role-specific dashboards, collection capture, verification queue, reports.
 - **Tests**: 21 automated tests (cross-tenant security, full chain-of-custody
-  golden scenario, reporting metrics, rewards). All green.
+  golden scenario, reporting metrics, rewards) plus a 67-check role smoke test
+  (`pnpm smoke`) covering every seeded account and all seven report metrics.
 - **Documentation** (`docs/`): architecture, security, privacy, legal drafts,
   KPI definitions, backlog, risk register, cost estimate.
 
@@ -44,10 +45,16 @@ A working, tested software platform — not just designs:
 cp .env.example .env          # placeholders only — never real credentials
 pnpm install
 docker compose -f infra/docker-compose.yml up -d   # or a local PostgreSQL
-pnpm --filter @crsa/api db:migrate
-pnpm --filter @crsa/api db:seed:synthetic          # synthetic UP pilot data
-pnpm dev                                           # api :3000 + web :5173
+pnpm db:migrate
+pnpm db:seed                       # idempotent demo data for all six staff roles
+pnpm dev                           # api :3000 + web :5173
 ```
+
+To rebuild the demo database from scratch (development only, refuses production):
+`pnpm db:demo:reset`.
+
+With the API and web running, `pnpm smoke` signs in as all six roles and checks
+each dashboard summary and all seven report metrics.
 
 Dev password for all seeded accounts: `DevOnly!ChangeMe-2026` (dev only).
 
@@ -68,7 +75,9 @@ Demo staff accounts (one per role): `platform.admin@crsa.invalid`, `up.admin@crs
 
 ## What's still to do
 
-- University / operations / master-admin dashboards
+- Student portal (needs participant authentication first)
+- Sponsor, recycler and auditor portals
+- Full sub-pages and a dedicated verification-detail screen
 - Retention purge jobs and data-subject request tooling
 - Security acceptance checklist + independent penetration test
 - Production deployment (founder approval required for billing)

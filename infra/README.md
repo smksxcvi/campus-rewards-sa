@@ -18,7 +18,9 @@ The API must include the web origin in `CORS_ORIGINS`.
 
 **Demo data:** the compose stack starts with an empty database. After it is healthy, seed the
 demo dataset with `docker compose -f infra/docker-compose.yml exec api node dist/database/seed.js`
-(the seed is idempotent and can be re-run).
+(the seed is idempotent and can be re-run; this is the container equivalent of `db:seed:deploy`).
+For a destructive rebuild outside the container, use `pnpm db:demo:reset`; it refuses to run
+when `NODE_ENV=production`.
 
 **Manual steps (founder only):** enable billing, create projects, grant IAM, create secrets,
 set budget alerts. See `docs/security/secrets-management.md` and

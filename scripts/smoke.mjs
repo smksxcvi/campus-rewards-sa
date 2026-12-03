@@ -53,6 +53,8 @@ async function main() {
   console.log(`API ${API}`);
   const health = await json("/healthz");
   check(health.response.ok && health.body?.status === "ok", "API health", `${health.response.status}`);
+  const anonymous = await json("/dashboard/summary");
+  check(anonymous.response.status === 401, "dashboard requires sign-in", `${anonymous.response.status}`);
 
   for (const [email, expectedRole] of ACCOUNTS) {
     console.log(`\n${expectedRole} (${email})`);
@@ -77,6 +79,22 @@ async function main() {
     check(Array.isArray(body.alerts), "alerts present");
     const bad = (body.metrics ?? []).filter((m) => m.value !== null && (typeof m.value !== "number" || Number.isNaN(m.value)));
     check(bad.length === 0, "metric values are numbers or null", bad.map((m) => m.key).join(", "));
+
+    if (expectedRole === "collector") {
+      const collections = await json("/collections", { headers });
+      const pending = Array.isArray(collections.body)
+        ? collections.body.find((item) => item.status === "pending_verification")
+        : null;
+      check(Boolean(pending), "pending collection available for role check");
+      if (pending) {
+        const attempt = await json(`/collections/${pending.id}/verify`, {
+          method: "POST",
+          headers: { ...headers, "Content-Type": "application/json" },
+          body: JSON.stringify({}),
+        });
+        check(attempt.response.status === 403, "collector blocked from verification", `${attempt.response.status}`);
+      }
+    }
   }
 
   console.log("\nreports (finance)");

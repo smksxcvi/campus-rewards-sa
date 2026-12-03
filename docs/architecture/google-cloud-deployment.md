@@ -120,7 +120,7 @@ cp .env.example .env            # placeholders only
 pnpm install
 docker compose up -d db         # local PostgreSQL
 pnpm db:migrate
-pnpm seed:synthetic             # synthetic fixtures — never real personal data
+pnpm db:seed                    # synthetic demo fixtures — never real personal data
 pnpm dev                        # api :3000 + web :5173
 ```
 

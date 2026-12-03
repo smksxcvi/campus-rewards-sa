@@ -46,8 +46,8 @@ explicit go-ahead, and **production with real data requires the separate approva
 cp .env.example .env            # placeholders only — never real credentials
 pnpm install
 docker compose -f infra/docker-compose.yml up -d
-pnpm --filter @crsa/api db:migrate
-pnpm --filter @crsa/api db:seed:synthetic     # synthetic UP pilot — dev only
+pnpm db:migrate
+pnpm db:seed                                  # synthetic demo data — dev only
 pnpm --filter @crsa/web build                 # produces apps/web/dist (static)
 ```
 
