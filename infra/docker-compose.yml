@@ -5,7 +5,7 @@ services:
     image: postgres:16
     environment:
       POSTGRES_USER: crsa
-      POSTGRES_PASSWORD: crsa
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: crsa
     ports:
       - "5432:5432"
@@ -22,9 +22,9 @@ services:
       context: ..
       dockerfile: apps/api/Dockerfile
     environment:
-      NODE_ENV: production
-      DATABASE_URL: postgres://crsa:crsa@db:5432/crsa
-      JWT_SIGNING_KEY: ${JWT_SIGNING_KEY:-dev-only-insecure-key-change-me-please-32chars}
+      NODE_ENV: development
+      DATABASE_URL: postgres://crsa:${POSTGRES_PASSWORD}@db:5432/crsa
+      JWT_SIGNING_KEY: ${JWT_SIGNING_KEY:?Set JWT_SIGNING_KEY in .env}
       CORS_ORIGINS: http://localhost:5173
       PORT: "3000"
     ports:
