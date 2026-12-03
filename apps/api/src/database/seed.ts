@@ -1,6 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import * as argon2 from "argon2";
 import { db, pool } from "./db.js";
+import { assertSafeDemoDatabase } from "./safety.js";
 import {
   organisations,
   sites,
@@ -24,7 +25,7 @@ import {
   participantProfiles,
 } from "./schema/index.js";
 
-const DEMO_PASSWORD = "DevOnly!ChangeMe-2026";
+const DEMO_PASSWORD = process.env.CRSA_DEMO_PASSWORD;
 
 /**
  * Deterministic demo dataset for the six staff dashboards.
@@ -58,8 +59,9 @@ const TRANSFER = {
 const CHECKSUM = "9f2c1e7d4b6a8c0e3f5a7b9d1c2e4f608a1b3c5d7e9f0a2b4c6d8e0f1a3b5c7d";
 
 async function main() {
-  if (process.env.NODE_ENV === "production") {
-    throw new Error("db:seed refuses to run in production");
+  assertSafeDemoDatabase();
+  if (!DEMO_PASSWORD || DEMO_PASSWORD.length < 16) {
+    throw new Error("Set CRSA_DEMO_PASSWORD to a unique local-only password of at least 16 characters before seeding.");
   }
 
   const now = new Date();
@@ -689,7 +691,7 @@ async function main() {
     console.log(`  accounts: ${platformAdmin.contactEmail}, ${orgAdmin.contactEmail}, ${collector.contactEmail}, ${verifier.contactEmail}, ${transfersUser.contactEmail}, finance@crsa.invalid`);
   });
 
-  console.log(`Dev password for all seeded accounts: ${DEMO_PASSWORD} (NEVER use in production)`);
+  console.log("Demo account password was supplied through CRSA_DEMO_PASSWORD (value not logged).");
 }
 
 main()
