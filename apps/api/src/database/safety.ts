@@ -25,7 +25,7 @@ export function assertSafeDemoDatabase(
     throw new Error("Demo database operations require a PostgreSQL DATABASE_URL.");
   }
 
-  const databaseName = decodeURIComponent(url.pathname.replace(/^\\//, ""));
+  const databaseName = decodeURIComponent(url.pathname.slice(1));
   if (!LOCAL_DATABASE_HOSTS.has(url.hostname) || !LOCAL_DATABASE_NAMES.has(databaseName)) {
     throw new Error(
       "Refusing demo database operation: DATABASE_URL must target localhost and a database named crsa, crsa_demo or crsa_test.",
