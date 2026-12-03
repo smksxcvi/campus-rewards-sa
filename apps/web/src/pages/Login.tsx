@@ -236,7 +236,6 @@ export default function Login() {
             Participant accounts are not open yet.{" "}
             <Link to="/students">Read about the student model</Link>.
             {import.meta.env.DEV && (
-              <div className="site-auth-demo">Dev seed password: DevOnly!ChangeMe-2026</div>
             )}
           </div>
         </div>

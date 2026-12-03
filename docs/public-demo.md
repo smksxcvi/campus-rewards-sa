@@ -51,7 +51,7 @@ pnpm db:seed                                  # synthetic demo data — dev only
 pnpm --filter @crsa/web build                 # produces apps/web/dist (static)
 ```
 
-- Demo password for seeded accounts: `DevOnly!ChangeMe-2026` (dev only, clearly fake).
+- Seeded accounts require an explicit local-only `CRSA_DEMO_PASSWORD` (=16 chars, never committed; see `.env.example`); it is not logged.
 - API base URL for the built web app: `VITE_API_URL`.
 
 ## Privacy/legal status for a *synthetic* public demo
