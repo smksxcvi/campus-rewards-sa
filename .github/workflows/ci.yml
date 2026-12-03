@@ -44,8 +44,9 @@ jobs:
           JWT_SIGNING_KEY: ci-test-key-not-for-production-32chars
           NODE_ENV: test
       - name: Seed demo data
-        run: pnpm db:seed
+        run: pnpm db:seed:synthetic
         env:
+          CRSA_DEMO_PASSWORD: ci-only-synthetic-password-not-for-use-2026
           DATABASE_URL: postgres://crsa:crsa@localhost:5432/crsa
       - name: Role smoke test
         run: |
@@ -58,6 +59,7 @@ jobs:
           pnpm smoke
         env:
           DATABASE_URL: postgres://crsa:crsa@localhost:5432/crsa
+          CRSA_DEMO_PASSWORD: ci-only-synthetic-password-not-for-use-2026
           JWT_SIGNING_KEY: ci-test-key-not-for-production-32chars
           NODE_ENV: test
           CORS_ORIGINS: http://localhost:5173
