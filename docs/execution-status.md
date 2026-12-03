@@ -57,3 +57,12 @@ started; nothing external was verified; no production was deployed.
 - **I cannot independently pen-test or certify.**
 - Nothing was claimed as done that wasn't built and tested; synthetic data is not real CRSA
   performance; legal drafts are not approved.
+
+
+## Reconciliation with origin/main (PR #10)
+
+- econcile/safe branch created; my snapshot + merge; **27/27 tests + API & web builds green**.
+- Adopted upstream **local-DB safety guard** + **no hardcoded secrets**: removed my hardcoded
+  DevOnly!ChangeMe-2026, committed un-dev.bat + .env.dev, aligned dev-only fallbacks;
+  upstream requires CRSA_DEMO_PASSWORD + production JWT_SIGNING_KEY.
+- **main untouched**; .data/ + *.tsbuildinfo gitignored.
