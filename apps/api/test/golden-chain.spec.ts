@@ -49,14 +49,15 @@ describe("chain of custody golden scenario (new brief §8: 100→96→94→92→
   });
 
   it("stage 1: deposit 100 kg submitted", async () => {
-    const ev = await collSvc.create({ orgId, siteId, materialVersionId: mvId, occurredAt: new Date().toISOString(), submittedQuantity: "100", unit: "kg", idempotencyKey: `golden-${Date.now()}` }, userId);
+    const principal = { sub: userId, orgId, roles: ["org_admin"] };
+    const ev = await collSvc.create({ orgId, siteId, materialVersionId: mvId, occurredAt: new Date().toISOString(), submittedQuantity: "100", unit: "kg", idempotencyKey: `golden-${Date.now()}` }, principal);
     eventId = ev.id;
-    const detail = await collSvc.findById(eventId, { orgId, roles: ["org_admin"] });
+    const detail = await collSvc.findById(eventId, { sub: userId, orgId, roles: ["org_admin"] });
     expect(Number(detail.quantity.submittedQuantity)).toBe(100);
   });
 
   it("stage 2: verify 96 accepted / 4 rejected", async () => {
-    const user = { orgId, roles: ["org_admin"] };
+    const user = { sub: userId, orgId, roles: ["org_admin"] };
     const ev = await verSvc.verify(eventId, { verifierId: userId, acceptedQuantity: "96", rejectedQuantity: "4", reasonCodes: ["contamination"] }, user);
     expect(ev.status).toBe("partially_accepted");
     const detail = await collSvc.findById(eventId, user);
