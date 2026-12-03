@@ -1,4 +1,4 @@
-const LOCAL_DATABASE_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
+const LOCAL_DATABASE_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
 const LOCAL_DATABASE_NAMES = new Set(["crsa", "crsa_demo", "crsa_test"]);
 
 /**
