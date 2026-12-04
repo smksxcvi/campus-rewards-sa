@@ -4,6 +4,7 @@ import type { NestExpressApplication } from "@nestjs/platform-express";
 import cookieParser from "cookie-parser";
 import { json, urlencoded } from "express";
 import { AppModule } from "./app.module.js";
+import { requestLogger } from "./common/request-logger.js";
 
 async function bootstrap() {
   // The JSON parser is registered below with a larger limit so that an 8 MB
@@ -11,6 +12,7 @@ async function bootstrap() {
   // disabled here; do not re-enable it or evidence uploads will 413.
   const app = await NestFactory.create<NestExpressApplication>(AppModule, { bodyParser: false });
 
+  app.use(requestLogger);
   app.use(cookieParser());
   app.use(json({ limit: "12mb" }));
   app.use(urlencoded({ extended: true, limit: "1mb" }));

@@ -19,6 +19,11 @@ technical detail lives in the sub-folders.
 - **`legal/README.md`** — index of the 8 working drafts + ground rules.
   ⚠️ None is legally approved. A qualified adviser must review before live data.
 
+## For operations
+
+- **`operations.md`** — health/readiness probes, logging and request IDs, environment
+  variables, database lifecycle, demo reset, smoke test and incident basics.
+
 ## For architecture and security
 
 - **`decisions/ADR-3-authentication.md`** — how sign-in and MFA work.

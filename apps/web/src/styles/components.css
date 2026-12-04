@@ -1304,3 +1304,23 @@ legend {
 .evidence-list a {
   margin-left: auto;
 }
+
+/* ------------------------------------------------------------------ pager */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.pager-summary {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.panel-body.flush .pager {
+  padding: 14px 20px;
+}

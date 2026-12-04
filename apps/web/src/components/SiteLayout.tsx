@@ -22,6 +22,10 @@ const TITLES: Record<string, string> = {
   "/universities": "For Universities & Institutions — Campus Rewards SA",
   "/brands": "For Brands & Strategic Partners — Campus Rewards SA",
   "/recovery-partners": "For Recovery Partners — Campus Rewards SA",
+  "/faq": "FAQs — Campus Rewards SA",
+  "/privacy": "Privacy notice — Campus Rewards SA",
+  "/terms": "Terms of use — Campus Rewards SA",
+  "/contact": "Contact — Campus Rewards SA",
 };
 
 type Theme = "light" | "dark";
@@ -181,6 +185,7 @@ export default function SiteLayout() {
                 {item.label}
               </Link>
             ))}
+            <Link to="/faq">FAQs</Link>
           </div>
 
           <div className="site-footer-col">
@@ -195,6 +200,7 @@ export default function SiteLayout() {
           <div className="site-footer-col">
             <h2>Contact</h2>
             <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>
+            <Link to="/contact">Send an enquiry</Link>
             <Link to="/login">Staff sign in</Link>
             <span className="site-footer-note">Participant accounts are not open yet.</span>
           </div>
@@ -202,7 +208,11 @@ export default function SiteLayout() {
 
         <div className="site-container site-footer-bottom">
           <span>© 2026 Campus Rewards SA</span>
-          <span>Proposed University of Pretoria pilot · Developing model</span>
+          <span className="site-footer-legal">
+            <Link to="/privacy">Privacy</Link>
+            <Link to="/terms">Terms</Link>
+            <span>Proposed University of Pretoria pilot · Developing model</span>
+          </span>
         </div>
       </footer>
     </div>

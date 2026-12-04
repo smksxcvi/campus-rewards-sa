@@ -219,26 +219,36 @@ async function main() {
         })
         .onConflictDoNothing({ target: collectionEvents.id })
         .returning();
-      if (!created) return;
+      const eventId = created?.id ?? input.id;
 
-      await tx.insert(eventQuantities).values({
-        eventId: created.id,
-        grossWeight: input.quantities.submitted,
-        netWeight: input.quantities.submitted,
-        weightUnit: "kg",
-        submittedQuantity: input.quantities.submitted,
-        acceptedQuantity: input.quantities.accepted,
-        rejectedQuantity: input.quantities.rejected,
-        quantityUnit: "kg",
-        measurementConfidence: "device",
-        qualityCategory: input.quantities.qualityCategory ?? null,
-        contaminationPct: input.quantities.contaminationPct,
-      });
+      // Re-running the seed must repair a partial event (for example, an event
+      // created by an earlier seed version before quantities were written).
+      await tx
+        .insert(eventQuantities)
+        .values({
+          eventId,
+          grossWeight: input.quantities.submitted,
+          netWeight: input.quantities.submitted,
+          weightUnit: "kg",
+          submittedQuantity: input.quantities.submitted,
+          acceptedQuantity: input.quantities.accepted,
+          rejectedQuantity: input.quantities.rejected,
+          quantityUnit: "kg",
+          measurementConfidence: "device",
+          qualityCategory: input.quantities.qualityCategory ?? null,
+          contaminationPct: input.quantities.contaminationPct,
+        })
+        .onConflictDoNothing({ target: eventQuantities.eventId });
 
-      if (input.history.length > 0) {
+      const [historyRow] = await tx
+        .select({ id: eventStatusHistory.id })
+        .from(eventStatusHistory)
+        .where(eq(eventStatusHistory.eventId, eventId))
+        .limit(1);
+      if (!historyRow && input.history.length > 0) {
         await tx.insert(eventStatusHistory).values(
           input.history.map((entry) => ({
-            eventId: created.id,
+            eventId,
             fromStatus: entry.from,
             toStatus: entry.to,
             actorId: entry.actorId,
@@ -249,21 +259,24 @@ async function main() {
       }
 
       if (input.evidenceId) {
-        await tx.insert(evidenceAttachments).values({
-          id: input.evidenceId,
-          orgId: up.id,
-          eventId: created.id,
-          attachmentType: "photo",
-          objectKey: `demo/collections/${created.id}.jpg`,
-          checksumSha256: CHECKSUM,
-          sizeBytes: 184_320,
-          contentType: "image/jpeg",
-          uploadedBy: input.submitterId,
-          uploadedAt: input.occurredAt,
-          accessClassification: "internal",
-          malwareScanStatus: "clean",
-          scannedAt: input.occurredAt,
-        });
+        await tx
+          .insert(evidenceAttachments)
+          .values({
+            id: input.evidenceId,
+            orgId: up.id,
+            eventId,
+            attachmentType: "photo",
+            objectKey: `demo/collections/${eventId}.jpg`,
+            checksumSha256: CHECKSUM,
+            sizeBytes: 184_320,
+            contentType: "image/jpeg",
+            uploadedBy: input.submitterId,
+            uploadedAt: input.occurredAt,
+            accessClassification: "internal",
+            malwareScanStatus: "clean",
+            scannedAt: input.occurredAt,
+          })
+          .onConflictDoNothing({ target: evidenceAttachments.id });
       }
     }
 
@@ -294,14 +307,21 @@ async function main() {
         })
         .onConflictDoNothing({ target: transfers.id })
         .returning();
-      if (!created) return;
-      await tx.insert(transferLines).values({
-        transferId: created.id,
-        collectionEventId: input.eventId,
-        materialVersionId: input.materialVersionId,
-        declaredQuantity: input.declaredQuantity,
-        unit: "kg",
-      });
+      const transferId = created?.id ?? input.id;
+      const [line] = await tx
+        .select({ id: transferLines.id })
+        .from(transferLines)
+        .where(eq(transferLines.transferId, transferId))
+        .limit(1);
+      if (!line) {
+        await tx.insert(transferLines).values({
+          transferId,
+          collectionEventId: input.eventId,
+          materialVersionId: input.materialVersionId,
+          declaredQuantity: input.declaredQuantity,
+          unit: "kg",
+        });
+      }
     }
 
     // ---- Tenants, sites, catalogue ----------------------------------------

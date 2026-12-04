@@ -8,3 +8,4 @@ export * from "./07-recovery.js";
 export * from "./08-rewards.js";
 export * from "./09-privacy.js";
 export * from "./10-mfa.js";
+export * from "./11-enquiries.js";

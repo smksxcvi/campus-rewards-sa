@@ -12,6 +12,11 @@ import Verify from "./pages/Verify";
 import Reports from "./pages/Reports";
 import Transfers from "./pages/Transfers";
 import Account from "./pages/Account";
+import Admin from "./pages/Admin";
+import Faq from "./pages/Faq";
+import Privacy from "./pages/Privacy";
+import Terms from "./pages/Terms";
+import Contact from "./pages/Contact";
 import { AUDIENCE_CONTENT } from "./content/site";
 
 function RequireRole({ roles, children }: { roles: string[]; children: React.ReactNode }) {
@@ -35,6 +40,10 @@ export default function App() {
           path="/recovery-partners"
           element={<AudiencePage audience={AUDIENCE_CONTENT["recovery-partners"]} />}
         />
+        <Route path="/faq" element={<Faq />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/contact" element={<Contact />} />
       </Route>
       <Route path="/login" element={<Login />} />
       <Route
@@ -64,6 +73,14 @@ export default function App() {
           }
         />
         <Route path="/account" element={<Account />} />
+        <Route
+          path="/admin"
+          element={
+            <RequireRole roles={["platform_admin", "org_admin"]}>
+              <Admin />
+            </RequireRole>
+          }
+        />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

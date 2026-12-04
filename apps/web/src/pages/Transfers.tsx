@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAuth, apiFetch } from "../lib/auth";
-import { Modal, Panel, Status } from "../components/ui";
+import { Modal, Panel, Pager, Status } from "../components/ui";
 import { fmtDateTime, transferStatus } from "../lib/format";
 
 interface Transfer {
@@ -124,6 +124,9 @@ export default function Transfers() {
   const [materials, setMaterials] = useState<Material[]>([]);
   const [feedback, setFeedback] = useState<{ tone: "info" | "bad"; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [outgoingPage, setOutgoingPage] = useState(1);
+  const [incomingPage, setIncomingPage] = useState(1);
+  const pageSize = 10;
   const [receipt, setReceipt] = useState<ReceiptDraft | null>(null);
   const [recovery, setRecovery] = useState<RecoveryDraft | null>(null);
   const [form, setForm] = useState({
@@ -262,6 +265,13 @@ export default function Transfers() {
       setBusy(false);
     }
   };
+
+  const outgoingPages = Math.max(1, Math.ceil(outgoing.length / pageSize));
+  const safeOutgoingPage = Math.min(outgoingPage, outgoingPages);
+  const outgoingItems = outgoing.slice((safeOutgoingPage - 1) * pageSize, safeOutgoingPage * pageSize);
+  const incomingPages = Math.max(1, Math.ceil(incoming.length / pageSize));
+  const safeIncomingPage = Math.min(incomingPage, incomingPages);
+  const incomingItems = incoming.slice((safeIncomingPage - 1) * pageSize, safeIncomingPage * pageSize);
 
   return (
     <div className="content">
@@ -405,7 +415,7 @@ export default function Transfers() {
                 </tr>
               </thead>
               <tbody>
-                {outgoing.map((transfer) => {
+                {outgoingItems.map((transfer) => {
                   const status = transferStatus(transfer.status);
                   return (
                     <tr key={transfer.id}>
@@ -428,6 +438,7 @@ export default function Transfers() {
             </table>
           </div>
         )}
+        <Pager page={safeOutgoingPage} pageSize={pageSize} total={outgoing.length} onPage={setOutgoingPage} />
       </Panel>
 
       <Panel
@@ -459,7 +470,7 @@ export default function Transfers() {
                 </tr>
               </thead>
               <tbody>
-                {incoming.map((transfer) => {
+                {incomingItems.map((transfer) => {
                   const status = transferStatus(transfer.status);
                   const total = declaredTotal(transfer);
                   return (
@@ -527,6 +538,7 @@ export default function Transfers() {
             </table>
           </div>
         )}
+        <Pager page={safeIncomingPage} pageSize={pageSize} total={incoming.length} onPage={setIncomingPage} />
       </Panel>
 
       <p className="page-foot">

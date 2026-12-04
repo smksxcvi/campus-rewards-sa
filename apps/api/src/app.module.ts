@@ -13,6 +13,8 @@ import { DashboardModule } from './modules/dashboard/dashboard.module.js';
 import { RewardsModule } from './modules/rewards/rewards.module.js';
 import { PrivacyModule } from './modules/privacy/privacy.module.js';
 import { EvidenceModule } from './modules/evidence/evidence.module.js';
+import { EnquiriesModule } from './modules/enquiries/enquiries.module.js';
+import { AdminModule } from './modules/admin/admin.module.js';
 import { AuditModule } from './modules/audit/audit.module.js';
 import { JwtAuthGuard } from './modules/identity/guards/jwt-auth.guard.js';
 import { RolesGuard } from './modules/identity/guards/roles.guard.js';
@@ -22,7 +24,7 @@ import { AppService } from './app.service.js';
 import { HealthController } from './health/health.controller.js';
 
 @Module({
-  imports: [ScheduleModule.forRoot(), IdentityModule, OrganisationsModule, SitesModule, CollectionsModule, VerificationModule, TransfersModule, ReportingModule, DashboardModule, RewardsModule, AuditModule, PrivacyModule, EvidenceModule],
+  imports: [ScheduleModule.forRoot(), IdentityModule, OrganisationsModule, SitesModule, CollectionsModule, VerificationModule, TransfersModule, ReportingModule, DashboardModule, RewardsModule, AuditModule, PrivacyModule, EvidenceModule, EnquiriesModule, AdminModule],
   controllers: [AppController, HealthController],
   providers: [
     AppService,

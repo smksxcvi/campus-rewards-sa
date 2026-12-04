@@ -17,14 +17,17 @@ through to recovery partners, and everyone gets honest, stage-labelled reporting
 
 A working, tested software platform — not just designs:
 
-- **Backend** (`apps/api`): a NestJS API with 26 database tables covering
+- **Backend** (`apps/api`): a NestJS API with 28 database tables covering
   organisations, sites, users, materials, collection events, transfers, receipts,
-  reconciliation, recovery confirmations, rewards, audit log, privacy requests.
-- **Frontend** (`apps/web`): a React web app — public marketing site, staff sign-in,
-  six role-specific dashboards, collection capture, verification queue, reports.
-- **Tests**: 21 automated tests (cross-tenant security, full chain-of-custody
-  golden scenario, reporting metrics, rewards) plus a 67-check role smoke test
-  (`pnpm smoke`) covering every seeded account and all seven report metrics.
+  reconciliation, recovery confirmations, rewards, audit log, privacy requests and
+  public enquiries.
+- **Frontend** (`apps/web`): a React web app - public marketing site and information
+  pages, staff sign-in, six role-specific dashboards, collection capture, CSV import,
+  verification queue, transfers, reports and a scoped administration screen.
+- **Tests**: 35 automated tests (cross-tenant security, admin scoping, public enquiries,
+  full chain-of-custody golden scenario, reporting metrics, rewards) plus a 114-check
+  role smoke test (`pnpm smoke`) covering every seeded account, all seven report
+  metrics, evidence, transfers and the public/staff routes.
 - **Documentation** (`docs/`): architecture, security, privacy, legal drafts,
   KPI definitions, backlog, risk register, cost estimate.
 
@@ -78,7 +81,7 @@ Demo staff accounts (one per role): `platform.admin@crsa.invalid`, `up.admin@crs
 - Student portal (needs participant authentication first)
 - Sponsor, recycler and auditor portals
 - Full sub-pages and a dedicated verification-detail screen
-- Retention purge jobs and data-subject request tooling
+- Privacy request and consent staff UI (backend endpoints exist)
 - Security acceptance checklist + independent penetration test
 - Production deployment (founder approval required for billing)
 - EPR report builder

@@ -32,3 +32,6 @@ tmp/
 # runtime artifacts
 .data/
 *.tsbuildinfo
+
+# Turbo cache
+.turbo/

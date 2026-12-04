@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { API_BASE, useAuth, apiFetch } from "../lib/auth";
-import { Modal, Panel, Status } from "../components/ui";
+import { Modal, Panel, Pager, Status } from "../components/ui";
 import { eventStatus, fmtDateTime } from "../lib/format";
 
 interface CollectionRow {
@@ -94,6 +94,8 @@ export default function Collections() {
   const [uploading, setUploading] = useState(false);
   const [importing, setImporting] = useState(false);
   const [importResult, setImportResult] = useState<ImportResult | null>(null);
+  const [page, setPage] = useState(1);
+  const pageSize = 10;
 
   const load = () =>
     apiFetch("/collections", token)
@@ -305,6 +307,10 @@ export default function Collections() {
     URL.revokeObjectURL(url);
   };
 
+  const pageCount = Math.max(1, Math.ceil(items.length / pageSize));
+  const safePage = Math.min(page, pageCount);
+  const pageItems = items.slice((safePage - 1) * pageSize, safePage * pageSize);
+
   return (
     <div className="content">
       <p className="page-intro">
@@ -512,7 +518,7 @@ export default function Collections() {
                 </tr>
               </thead>
               <tbody>
-                {items.map((item) => {
+                {pageItems.map((item) => {
                   const status = eventStatus(item.status);
                   return (
                     <tr key={item.id}>
@@ -552,6 +558,7 @@ export default function Collections() {
             </table>
           </div>
         )}
+        <Pager page={safePage} pageSize={pageSize} total={items.length} onPage={setPage} />
       </Panel>
 
       <p className="page-foot">

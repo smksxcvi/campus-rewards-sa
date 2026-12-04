@@ -142,6 +142,35 @@ export function Empty({
   );
 }
 
+export function Pager({
+  page,
+  pageSize,
+  total,
+  onPage,
+}: {
+  page: number;
+  pageSize: number;
+  total: number;
+  onPage: (page: number) => void;
+}) {
+  const pages = Math.max(1, Math.ceil(total / pageSize));
+  if (total <= pageSize) return null;
+  const current = Math.min(Math.max(page, 1), pages);
+  return (
+    <nav className="pager" aria-label="Pagination">
+      <button type="button" className="btn btn-sm" disabled={current <= 1} onClick={() => onPage(current - 1)}>
+        Previous
+      </button>
+      <span className="pager-summary">
+        Page {current} of {pages} · {total} items
+      </span>
+      <button type="button" className="btn btn-sm" disabled={current >= pages} onClick={() => onPage(current + 1)}>
+        Next
+      </button>
+    </nav>
+  );
+}
+
 export function Modal({
   title,
   onClose,

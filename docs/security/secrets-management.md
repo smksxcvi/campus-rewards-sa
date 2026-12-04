@@ -25,7 +25,8 @@
 |---|---|---|---|
 | `DATABASE_URL` / DB password | api | Secret Manager (prod), `.env` (local) | on staff change / annually |
 | `JWT_SIGNING_KEY` | api | Secret Manager | quarterly, or on suspected compromise |
-| `SESSION_COOKIE_SECRET` | api | Secret Manager | with JWT key |
+| `EVIDENCE_SIGNING_KEY` | api | Secret Manager | with JWT key |
+| `EVIDENCE_SCAN_SECRET` | api + malware scanner callback | Secret Manager | on scanner change |
 | `SMTP/EMAIL_API_KEY` (invites, resets) | api | Secret Manager | on vendor change |
 | GCP service account (attached) | Cloud Run | IAM, no key file | n/a (managed identity) |
 | GitHub Actions tokens | CI | GitHub secrets, scoped to least privilege | on revocation |

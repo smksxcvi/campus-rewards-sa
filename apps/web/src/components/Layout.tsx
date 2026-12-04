@@ -23,12 +23,14 @@ const NAV: Record<string, NavItem[]> = {
     { to: "/collections", label: "Collections", icon: "▤" },
     { to: "/transfers", label: "Transfers", icon: "⇄" },
     { to: "/reports", label: "Reports", icon: "◫" },
+    { to: "/admin", label: "Administration", icon: "⚙" },
   ],
   org_admin: [
     { to: "/dashboard", label: "Overview", icon: "▦" },
     { to: "/collections", label: "Collections", icon: "▤" },
     { to: "/transfers", label: "Transfers", icon: "⇄" },
     { to: "/reports", label: "Reports", icon: "◫" },
+    { to: "/admin", label: "Administration", icon: "⚙" },
   ],
   verifier: [
     { to: "/dashboard", label: "Overview", icon: "▦" },
@@ -96,7 +98,9 @@ export default function Layout() {
             ? { title: "Transfers & reconciliation", crumb: "Operations" }
             : location.pathname === "/account"
               ? { title: "Your account", crumb: "Settings" }
-              : location.pathname === "/reports"
+              : location.pathname === "/admin"
+                ? { title: "Administration", crumb: "Settings" }
+                : location.pathname === "/reports"
                 ? { title: "Reports & exports", crumb: "Reporting" }
                 : { title: "Portal", crumb: "Campus Rewards SA" };
 
